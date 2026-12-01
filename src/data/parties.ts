@@ -1218,11 +1218,11 @@ export const parties: Party[] = [
     positioning: 'Coalition de droite ; aile national-populiste dominante depuis 2024',
     electoralStatus: 'pouvoir',
     electoralStatusDetail:
-      "Contrôle la présidence (Donald Trump depuis le 20 janvier 2025) ainsi que la Chambre des représentants et le Sénat (119e Congrès, 2025-2027).",
+      "Contrôle la présidence (Donald Trump depuis le 20 janvier 2025) ainsi que la Chambre des représentants et le Sénat du 119e Congrès (2025-2027). Aux élections de mi-mandat du 3 novembre 2026, il perd la majorité dans les deux chambres pour le 120e Congrès, qui siège à partir du 3 janvier 2027.",
     electoralStatusSource: {
-      name: 'Congress.gov',
-      url: 'https://www.congress.gov',
-      accessedOn: '2026-08-18',
+      name: 'Wikipedia — 2026 United States House of Representatives elections',
+      url: 'https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections',
+      accessedOn: '2026-12-01',
     },
     officialWebsite: 'https://www.gop.com',
     socialAccounts: [
@@ -3999,11 +3999,11 @@ export const parties: Party[] = [
     positioning: 'National-populiste, droite radicale',
     electoralStatus: 'pouvoir',
     electoralStatusDetail:
-      "Partenaire de la coalition gouvernementale avec le National Party depuis les élections d'octobre 2023. Winston Peters, chef du parti, a occupé le poste de vice-Premier ministre. Des tensions existent avec son partenaire de coalition sur plusieurs aspects de la politique migratoire, à l'approche des élections générales de 2026.",
+      "Partenaire de la coalition gouvernementale avec le National Party depuis les élections d'octobre 2023 ; Winston Peters, chef du parti, a occupé le poste de vice-Premier ministre. Aux élections du 7 novembre 2026, le parti passe de 8 à 12 sièges (9,60 % des voix) ; la coalition sortante obtient 65 sièges sur 130, un de moins que la majorité, et les négociations sur le prochain gouvernement étaient en cours au 1er décembre 2026.",
     electoralStatusSource: {
-      name: 'NZ Herald',
-      url: 'https://www.nzherald.co.nz/nz/politics/new-zealand-first-national-at-odds-on-immigration-policy-whether-new-zealand-a-launch-pad-to-australia-jamie-ensor/5XMNMNSUURDOLBYMUU36ZLC5HI/',
-      accessedOn: '2026-09-07',
+      name: 'Wikipedia — 2026 New Zealand general election',
+      url: 'https://en.wikipedia.org/wiki/2026_New_Zealand_general_election',
+      accessedOn: '2026-12-01',
     },
     officialWebsite: 'https://www.nzfirst.nz',
     socialAccounts: [
@@ -4034,6 +4034,20 @@ export const parties: Party[] = [
       },
     },
     electoralHistory: [
+      {
+        label: 'Élections générales 2026',
+        chamber: 'Parlement néo-zélandais',
+        date: '2026-11-07',
+        seats: 12,
+        totalSeats: 130,
+        votePercent: 9.6,
+        source: {
+          name: 'Wikipedia — 2026 New Zealand general election',
+          url: 'https://en.wikipedia.org/wiki/2026_New_Zealand_general_election',
+          accessedOn: '2026-12-01',
+          note: "Résultats officiels déclarés le 27 novembre 2026 ; aucun siège de circonscription.",
+        },
+      },
       {
         label: 'Élections générales 2023',
         chamber: 'Parlement néo-zélandais',

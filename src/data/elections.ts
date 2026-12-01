@@ -323,11 +323,14 @@ export const elections: Election[] = [
     powers:
       "Renouvellement intégral de la Chambre des représentants et d'un tiers du Sénat, plus de nombreux postes de gouverneurs et de législatures d'État.",
     date: '2026-11-03',
-    status: 'a_venir',
+    status: 'resultat_connu',
+    result:
+      "Les démocrates prennent la majorité dans les deux chambres pour le 120e Congrès, qui siège à partir du 3 janvier 2027. Chambre des représentants : 259 à 262 sièges démocrates contre 173 à 176 républicains, deux circonscriptions de Louisiane restant à départager au second tour (décompte au 30 novembre 2026). Sénat : sur 35 sièges renouvelés, les démocrates en remportent 22 et détiennent désormais 54 sièges, plus 2 indépendants qui siègent avec eux, contre 44 républicains.",
     source: {
-      name: 'Wikipedia — List of elections in 2026',
-      url: 'https://en.wikipedia.org/wiki/List_of_elections_in_2026',
-      accessedOn: '2026-09-13',
+      name: 'Wikipedia — 2026 United States House of Representatives elections',
+      url: 'https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections',
+      accessedOn: '2026-12-01',
+      note: "Sénat : Wikipédia, 2026 United States Senate elections (https://en.wikipedia.org/wiki/2026_United_States_Senate_elections), consulté le 2026-12-01.",
     },
   },
   {
@@ -607,12 +610,14 @@ export const elections: Election[] = [
     mandateDuration: '3 ans',
     powers: 'Élection de la Chambre des représentants, qui désigne le gouvernement.',
     date: '2026-11-07',
-    status: 'a_venir',
+    status: 'resultat_connu',
+    result:
+      "Résultats officiels déclarés le 27 novembre 2026. Le Parti travailliste arrive en tête des voix de liste (29,88 %, 36 sièges), devant le Parti national (28,35 %, 40 sièges grâce aux circonscriptions). La coalition sortante National–ACT–NZ First obtient 65 sièges sur 130, un de moins que la majorité de 66 ; NZ First passe de 8 à 12 sièges (9,60 %). Le maintien du gouvernement dépend du soutien du Parti Opportunity (7 sièges) ; les négociations étaient en cours au 1er décembre 2026. Participation : 77,2 %.",
+    totalSeats: 130,
     source: {
-      name: 'Beehive.govt.nz',
-      url: 'https://www.beehive.govt.nz/release/general-election-be-held-7-november',
-      accessedOn: '2026-09-07',
-      note: 'Date fixée par le Premier ministre Christopher Luxon. NZ First fait de la politique migratoire un thème central de sa campagne.',
+      name: 'Wikipedia — 2026 New Zealand general election',
+      url: 'https://en.wikipedia.org/wiki/2026_New_Zealand_general_election',
+      accessedOn: '2026-12-01',
     },
   },
   {
