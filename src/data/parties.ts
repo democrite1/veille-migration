@@ -1292,11 +1292,11 @@ export const parties: Party[] = [
     ],
     localImplantation: {
       summary:
-        "27 gouverneurs d'État sur 50 au lendemain de l'élection de 2024, ramenés à 26 après les élections de novembre 2025 (la Virginie et le New Jersey étant repassés démocrates) — le parti reste toutefois majoritaire au niveau des exécutifs étatiques.",
+        "27 gouverneurs d'État sur 50 au lendemain de l'élection de 2024, ramenés à 26 après les élections de novembre 2025 (la Virginie et le New Jersey étant repassés démocrates). Aux élections du 3 novembre 2026, le parti tombe à 20 gouverneurs contre 30 démocrates, à compter des prises de fonction de 2027.",
       source: {
-        name: 'MultiState — 2025 Governors',
-        url: 'https://www.multistate.us/resources/2025-governors',
-        accessedOn: '2026-09-09',
+        name: 'Wikipedia — 2026 United States gubernatorial elections',
+        url: 'https://en.wikipedia.org/wiki/2026_United_States_gubernatorial_elections',
+        accessedOn: '2026-12-01',
       },
     },
     founded: 1854,
