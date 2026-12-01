@@ -5,6 +5,7 @@ import { Link } from '@/i18n/navigation';
 import { pageMetadata } from '@/lib/metadata';
 import { parties } from '@/data/parties';
 import { SCOPE, countryName } from '@/lib/scope';
+import PageHeader from '@/components/PageHeader';
 import { SOURCE_KINDS, classificationBasis, sourceBreakdown, type ClassificationBasis } from '@/lib/sourceStats';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -24,7 +25,7 @@ const BASES: ClassificationBasis[] = ['popuList', 'parlGov', 'secondary', 'progr
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="card space-y-2">
-      <h2 className="font-serif text-lg font-semibold">{title}</h2>
+      <h2 className="h-section mb-2">{title}</h2>
       {children}
     </section>
   );
@@ -50,10 +51,7 @@ function MethodologyPageInner() {
 
   return (
     <div className="prose prose-neutral max-w-none space-y-8">
-      <div>
-        <h1 className="font-serif text-3xl font-semibold tracking-tight">{t('title')}</h1>
-        <p className="mt-3 max-w-2xl text-muted">{t('intro')}</p>
-      </div>
+      <PageHeader title={t('title')} intro={t('intro')} />
 
       <Section title={t('scope.title')}>
         <p className="text-sm">{t('scope.text')}</p>

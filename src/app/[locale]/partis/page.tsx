@@ -9,6 +9,7 @@ import {
 import FlagIcon from '@/components/FlagIcon';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { pageMetadata } from '@/lib/metadata';
+import PageHeader from '@/components/PageHeader';
 import { countryName } from '@/lib/scope';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -49,12 +50,12 @@ function PartiesPageInner({
 
   return (
     <div className="space-y-8">
-      <h1 className="font-serif text-3xl font-semibold tracking-tight">{t('title')}</h1>
+      <PageHeader title={t('title')} />
 
       <nav className="flex flex-wrap gap-2 text-sm">
         <Link
           href="/partis"
-          className={`badge ${!country ? 'badge-mesures' : 'badge-programme'}`}
+          className={`chip ${!country ? 'chip-active' : ''}`}
         >
           {t('filterAll')}
         </Link>
@@ -62,7 +63,7 @@ function PartiesPageInner({
           <Link
             key={c}
             href={{ pathname: '/partis', query: { country: c } }}
-            className={`badge ${country === c ? 'badge-mesures' : 'badge-programme'}`}
+            className={`chip ${country === c ? 'chip-active' : ''}`}
           >
             <FlagIcon countryCode={c} className="h-3.5 w-auto rounded-[1px]" /> {countryName(c, locale)}
           </Link>
@@ -74,7 +75,7 @@ function PartiesPageInner({
           <li key={party.slug} className="card flex flex-col gap-3">
             <div className="flex items-start justify-between gap-2">
               <div>
-                <Link href={`/partis/${party.slug}`} className="font-serif text-lg font-semibold hover:text-accent">
+                <Link href={`/partis/${party.slug}`} className="h-item hover:text-accent">
                   {party.name}
                 </Link>
                 <p className="flex items-center gap-1.5 text-sm text-muted">

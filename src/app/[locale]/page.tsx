@@ -1,9 +1,15 @@
-import { useLocale, useTranslations } from 'next-intl';
+import { useFormatter, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
-import { getParties } from '@/lib/queries';
 import { setRequestLocale } from 'next-intl/server';
 import { pageMetadata } from '@/lib/metadata';
-import { countryName } from '@/lib/scope';
+import { parties } from '@/data/parties';
+import { elections } from '@/data/elections';
+import { legislation } from '@/data/legislation';
+import { SOURCE_KINDS, sourceBreakdown } from '@/lib/sourceStats';
+import { CONTENT_UPDATED, isoDay } from '@/lib/freshness';
+import PageHeader from '@/components/PageHeader';
+import Cartogram from '@/components/Cartogram';
+import { DotKey, YearTimeline } from '@/components/ElectionTimeline';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -13,48 +19,176 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const parties = await getParties();
-  return <HomePageInner countries={Array.from(new Set(parties.map((p) => p.countryCode)))} />;
+  return <HomePageInner />;
 }
 
-function HomePageInner({ countries }: { countries: string[] }) {
+// Every figure on this page is counted from src/data at build time.
+function HomePageInner() {
   const t = useTranslations('home');
-  const locale = useLocale();
+  const tm = useTranslations('methodology');
+  const tp = useTranslations('parties');
+  const format = useFormatter();
+
+  const perCountry: Record<string, number> = {};
+  for (const p of parties) perCountry[p.countryCode] = (perCountry[p.countryCode] ?? 0) + 1;
+  const sources = sourceBreakdown();
+  const year = Number(CONTENT_UPDATED.slice(0, 4));
+  const ofYear = elections.filter((e) => e.date.startsWith(String(year)));
+  const count = (f: (p: (typeof parties)[number]) => boolean) => parties.filter(f).length;
+  const rows: [string, number][] = [
+    [t('rowReduction'), count((p) => p.intention.tag === 'reduction')],
+    [t('rowRemigration'), count((p) => p.intention.tag === 'remigration')],
+    [t('rowProgramme'), count((p) => p.actionStatus.tag === 'programme')],
+    [t('rowMeasures'), count((p) => p.actionStatus.tag === 'mesures_concretes')],
+    [t('rowRepealed'), count((p) => p.actionStatus.tag === 'mesures_concretes_abrogee')],
+    [t('rowPower'), count((p) => p.electoralStatus === 'pouvoir')],
+    [t('rowOpposition'), count((p) => p.electoralStatus === 'opposition')],
+    [t('rowExtra'), count((p) => p.electoralStatus === 'extra-parlementaire')],
+  ];
+  const stats: [number, string][] = [
+    [parties.length, t('statParties', { count: parties.length })],
+    [Object.keys(perCountry).length, t('statCountries', { count: Object.keys(perCountry).length })],
+    [elections.length, t('statElections', { count: elections.length })],
+    [legislation.length, t('statLaws', { count: legislation.length })],
+    [sources.total, t('statSources', { count: sources.total })],
+  ];
+  const maxShare = 0.4;
 
   return (
-    <div className="space-y-12">
-      <section>
-        <h1 className="font-serif text-3xl font-semibold tracking-tight sm:text-4xl">
-          {t('title')}
-        </h1>
-        <p className="mt-3 max-w-2xl text-muted">{t('subtitle')}</p>
-      </section>
-
-      <section className="card">
-        <h2 className="font-serif text-lg font-semibold">{t('scopeTitle')}</h2>
-        <p className="mt-2 text-sm text-muted">{t('scopeText')}</p>
-      </section>
-
-      <section>
-        <h2 className="font-serif text-lg font-semibold">{t('countriesLive')}</h2>
-        <ul className="mt-3 flex flex-wrap gap-3">
-          {[...countries]
-            .sort((a, b) => countryName(a, locale).localeCompare(countryName(b, locale), locale))
-            .map((c) => (
-            <li key={c} className="badge badge-programme">
-              {countryName(c, locale)}
-            </li>
+    <div>
+      <PageHeader kicker={t('kicker')} title={t('title')} intro={t('subtitle')}>
+        <dl className="mt-7 flex flex-wrap justify-center gap-x-10 gap-y-4">
+          {stats.map(([n, label]) => (
+            <div key={label} className="flex min-w-[6.5rem] flex-col-reverse">
+              <dt className="smallcaps text-muted">{label}</dt>
+              <dd className="num m-0 font-serif text-[2.4rem] leading-none">{n}</dd>
+            </div>
           ))}
-        </ul>
+        </dl>
+        <p className="mt-5 text-sm text-muted">
+          {t.rich('updated', { date: () => <time dateTime={CONTENT_UPDATED}>{format.dateTime(isoDay(CONTENT_UPDATED), { dateStyle: 'long' })}</time> })}
+        </p>
+      </PageHeader>
+
+      <section aria-labelledby="h-scope" className="card">
+        <h2 id="h-scope" className="h-section mb-5">{t('scopeTitle')}</h2>
+        <div className="flex flex-wrap items-start gap-10">
+          <div className="min-w-0 max-w-measure flex-[1_1_22rem] space-y-3">
+            <p>{tm('scope.text')}</p>
+            <p className="text-muted">{tm('directory.notJudgment')}</p>
+            <p>
+              <Link href="/methodologie" className="text-accent underline underline-offset-2">
+                {t('readMethodology')}
+              </Link>
+            </p>
+          </div>
+          <div className="min-w-0 flex-[1_1_20rem]">
+            <Cartogram counts={perCountry} />
+          </div>
+        </div>
       </section>
 
-      <section className="flex flex-col gap-2 text-sm">
-        <Link href="/partis" className="font-medium hover:text-accent">
-          {t('explorePartiesLink')}
-        </Link>
-        <Link href="/methodologie" className="font-medium hover:text-accent">
-          {t('readMethodology')}
-        </Link>
+      <section aria-labelledby="h-calendar" className="card">
+        <h2 id="h-calendar" className="h-section mb-2">{t('calendarTitle', { year })}</h2>
+        <p className="mb-4 max-w-measure text-muted">{t('calendarIntro', { count: ofYear.length, year })}</p>
+        <figure className="m-0">
+          <YearTimeline elections={elections} year={year} today={CONTENT_UPDATED} label={t('timelineLabel', { count: ofYear.length, year })} />
+          <div className="legend mt-3">
+            <span className="inline-flex items-center gap-1.5">
+              <DotKey upcoming={false} />
+              {t('legendKnown')}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <DotKey upcoming />
+              {t('legendUpcoming')}
+            </span>
+            <span>{t('legendCodes')}</span>
+          </div>
+          <figcaption className="fig-caption">
+            {t('calendarCaption', { year })}{' '}
+            <Link href="/elections" className="not-italic text-accent underline underline-offset-2">
+              {t('calendarLink')}
+            </Link>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="h-table" className="card">
+        <h2 id="h-table" className="h-section mb-5">{t('tableTitle')}</h2>
+        <div className="flex flex-wrap gap-10">
+          <table className="num min-w-0 flex-[1_1_20rem] border-collapse font-sans">
+            <caption className="smallcaps pb-2 text-left text-muted">{t('tableCaption', { count: parties.length })}</caption>
+            <tbody className="border-y border-ink">
+              {rows.map(([label, n]) => (
+                <tr key={label} className="border-t border-line first:border-t-0">
+                  <th scope="row" className="py-1.5 text-left font-normal">
+                    {label}
+                  </th>
+                  <td className="py-1.5 text-right">{n}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <figure className="m-0 min-w-0 flex-[1_1_22rem]">
+            <p className="smallcaps mb-2 text-muted">{t('sourcesTitle', { total: sources.total })}</p>
+            <ul className="num m-0 list-none space-y-2.5 p-0 font-sans text-sm">
+              {SOURCE_KINDS.map((k) => {
+                const share = sources.counts[k] / sources.total;
+                return (
+                  <li key={k} className="grid grid-cols-[minmax(0,10rem)_minmax(0,1fr)_5.5rem] items-center gap-2.5">
+                    <span>{tm(`sources.kind.${k}`)}</span>
+                    <span className="relative h-2 border-l border-ink">
+                      <span className="absolute left-0 top-0 h-2 bg-accent" style={{ width: `${Math.min(100, (share / maxShare) * 100)}%` }} />
+                    </span>
+                    <span className="text-right">
+                      {sources.counts[k]} · {format.number(share, { style: 'percent' })}
+                    </span>
+                  </li>
+                );
+              })}
+              <li aria-hidden="true" className="grid grid-cols-[minmax(0,10rem)_minmax(0,1fr)_5.5rem] gap-2.5 text-xs text-muted">
+                <span />
+                <span className="flex justify-between border-t border-muted pt-0.5">
+                  <span>0</span>
+                  <span>10</span>
+                  <span>20</span>
+                  <span>30</span>
+                  <span>40 %</span>
+                </span>
+                <span />
+              </li>
+            </ul>
+            <figcaption className="fig-caption">{t('sourcesCaption', { count: sources.unverified })}</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-read" className="card">
+        <h2 id="h-read" className="h-section mb-5">{t('readTitle')}</h2>
+        <div className="flex flex-wrap gap-x-12 gap-y-7">
+          <div className="min-w-0 flex-[1_1_18rem]">
+            <p className="smallcaps mb-2 text-muted">{t('axis1')}</p>
+            <p className="mb-2 flex flex-wrap gap-2.5">
+              <span className="badge badge-reduction">{tp('intentionReduction')}</span>
+              <span className="badge badge-remigration">{tp('intentionRemigration')}</span>
+            </p>
+            <p className="text-muted">{t('axis1Text')}</p>
+          </div>
+          <div className="min-w-0 flex-[1_1_18rem]">
+            <p className="smallcaps mb-2 text-muted">{t('axis2')}</p>
+            <p className="mb-2 flex flex-wrap gap-2.5">
+              <span className="badge badge-programme">{tp('actionProgramme')}</span>
+              <span className="badge badge-mesures">{tp('actionMeasures')}</span>
+              <span className="badge badge-mesures-abrogee">{tp('actionMeasuresRepealed')}</span>
+            </p>
+            <p className="text-muted">{t('axis2Text')}</p>
+          </div>
+        </div>
+        <p className="mt-8">
+          <Link href="/partis" className="text-accent underline underline-offset-2">
+            {t('explorePartiesLink')}
+          </Link>
+        </p>
       </section>
     </div>
   );

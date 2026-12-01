@@ -28,7 +28,7 @@ export default function LocaleSwitcher() {
       type="button"
       lang={other}
       onClick={switchLocale}
-      className="rounded border border-line px-2 py-1 text-xs uppercase tracking-wide hover:border-accent hover:text-accent"
+      className="py-2 sm:py-3 uppercase tracking-[0.12em] text-accent hover:underline"
       aria-label={`${other.toUpperCase()} — ${NATIVE_NAME[other]}`}
     >
       {other}

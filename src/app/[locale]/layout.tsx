@@ -7,6 +7,7 @@ import { routing } from '@/i18n/routing';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { SITE_URL } from '@/lib/metadata';
+import { fontVariables } from '../fonts';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -39,14 +40,14 @@ export default async function LocaleLayout({
   const tc = await getTranslations('common');
 
   return (
-    <html lang={locale}>
-      <body className="min-h-screen font-sans">
+    <html lang={locale} className={fontVariables}>
+      <body className="min-h-screen">
         <NextIntlClientProvider locale={locale} messages={messages}>
           <a href="#main-content" className="skip-link">
             {tc('skipLink')}
           </a>
           <Header />
-          <main id="main-content" className="mx-auto max-w-5xl px-4 py-10">
+          <main id="main-content" className="mx-auto max-w-6xl px-4 pb-16 sm:px-8">
             {children}
           </main>
           <Footer />

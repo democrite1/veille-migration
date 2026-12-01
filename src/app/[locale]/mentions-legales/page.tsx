@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { pageMetadata } from '@/lib/metadata';
+import PageHeader from '@/components/PageHeader';
 import { HOST, PUBLISHER, isNamed } from '@/lib/publisher';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -15,10 +16,10 @@ export default async function LegalNoticePage({ params }: { params: Promise<{ lo
 
   return (
     <div className="space-y-8">
-      <h1 className="font-serif text-3xl font-semibold tracking-tight">{t('title')}</h1>
+      <PageHeader title={t('title')} />
 
       <section className="card space-y-2">
-        <h2 className="font-serif text-lg font-semibold">{t('publisherHeading')}</h2>
+        <h2 className="h-section mb-2">{t('publisherHeading')}</h2>
         <p className="text-sm">
           {isNamed()
             ? t('publisherNamed', { name: PUBLISHER.name!, address: PUBLISHER.address!, phone: PUBLISHER.phone! })
@@ -27,7 +28,7 @@ export default async function LegalNoticePage({ params }: { params: Promise<{ lo
       </section>
 
       <section className="card space-y-2">
-        <h2 className="font-serif text-lg font-semibold">{t('contactHeading')}</h2>
+        <h2 className="h-section mb-2">{t('contactHeading')}</h2>
         <p className="text-sm">
           {PUBLISHER.email ? (
             <a href={`mailto:${PUBLISHER.email}`} className="text-accent underline">
@@ -40,7 +41,7 @@ export default async function LegalNoticePage({ params }: { params: Promise<{ lo
       </section>
 
       <section className="card space-y-2">
-        <h2 className="font-serif text-lg font-semibold">{t('hostHeading')}</h2>
+        <h2 className="h-section mb-2">{t('hostHeading')}</h2>
         <p className="text-sm">{t('hostText', { name: HOST.name, address: HOST.address })}</p>
       </section>
 

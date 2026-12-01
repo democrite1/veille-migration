@@ -48,5 +48,5 @@ export function ElectoralStatusBadge({ status }: { status: 'pouvoir' | 'oppositi
         ? t('electoralStatusOpposition')
         : t('electoralStatusExtra');
 
-  return <span className="badge badge-programme">{label}</span>;
+  return <span className="badge badge-status">{label}</span>;
 }

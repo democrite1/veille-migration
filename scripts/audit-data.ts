@@ -20,6 +20,7 @@ import { SCOPE, countryName } from '../src/lib/scope';
 import { englishPairs, hasEnglish, sourceNamePairs, translatable } from '../src/data/i18n';
 import { allSources } from '../src/lib/sourceStats';
 import { usedFlagCodes } from '../src/lib/flags';
+import { missingTiles } from '../src/lib/cartogram';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { Source } from '../src/data/types';
@@ -382,6 +383,9 @@ for (const cc of usedCodes) {
     if (countryName(cc, locale) === cc) err('pays', `aucun nom ${locale} pour le code ${cc}`);
   }
 }
+
+// The home page cartogram needs a tile for every country in scope (lot 3).
+for (const cc of missingTiles()) err('cartogramme', `${cc} n'a pas de case dans src/lib/cartogram.ts`);
 
 // Flags are served from public/flags (J3): a new country needs `npm run flags`.
 for (const code of usedFlagCodes()) {

@@ -6,7 +6,7 @@ export default function NotFound() {
 
   return (
     <div className="space-y-4">
-      <h1 className="font-serif text-3xl font-semibold tracking-tight">{t('title')}</h1>
+      <h1 className="h-page">{t('title')}</h1>
       <p className="text-muted">{t('text')}</p>
       <p>
         <Link href="/" className="text-accent underline">

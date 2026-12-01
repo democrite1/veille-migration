@@ -1,12 +1,13 @@
 /**
- * Country label above a party fiche. Deliberately bare since the October
- * 2026 audit (decision 4): no editorial tagline, no decorative motifs, no
- * colour wash, not sticky. Lot 3's graphic charter will restyle it.
+ * Country label above a party profile. Deliberately bare since the October
+ * 2026 audit (decision 4): no editorial tagline, no decorative motif, not
+ * sticky at any width (P7). Lot 3 sets it as a small-caps kicker.
  */
-export default function CountryBanner({ countryLabel }: { countryLabel: string }) {
+export default function CountryBanner({ countryLabel, kind }: { countryLabel: string; kind?: string }) {
   return (
-    <p className="border-b border-line pb-3 text-sm font-medium uppercase tracking-widest text-muted">
+    <p className="kicker text-[1.05rem]">
       {countryLabel}
+      {kind ? ` · ${kind}` : ''}
     </p>
   );
 }

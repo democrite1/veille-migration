@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { getPartyBySlug, getParties } from '@/lib/queries';
@@ -44,143 +45,192 @@ export default async function PartyPage({
   return <PartyPageInner party={party} />;
 }
 
+/** A numbered section: main column, and its sources as margin notes. */
+function Section({ id, title, notes, children }: { id: string; title: string; notes?: ReactNode; children: ReactNode }) {
+  return (
+    <section aria-labelledby={id} className="card atlas-row">
+      <div className="min-w-0 max-w-measure">
+        <h2 id={id} className="h-section mb-4">
+          {title}
+        </h2>
+        {children}
+      </div>
+      {notes ? <aside className="atlas-notes self-start lg:mt-12">{notes}</aside> : null}
+    </section>
+  );
+}
+
+const Ref = ({ n }: { n: number }) => <sup className="num ml-0.5 font-sans text-xs text-accent">{n}</sup>;
+
 function PartyPageInner({ party }: { party: Party }) {
   const t = useTranslations('parties');
-  const tc = useTranslations('common');
   const format = useFormatter();
   const locale = useLocale();
   const checked = lastChecked(party);
-  const day = (d: string) => (
-    <time dateTime={d}>{format.dateTime(isoDay(d), { dateStyle: 'long' })}</time>
-  );
+  const day = (d: string) => <time dateTime={d}>{format.dateTime(isoDay(d), { dateStyle: 'medium' })}</time>;
+  const pct = (v: number) => format.number(v / 100, { style: 'percent', maximumFractionDigits: 2 });
   const eu = party.europeanRepresentation;
+  const history = party.electoralHistory ?? [];
+  const firstRef = 1;
 
   return (
-    <article className="space-y-8">
-      <CountryBanner countryLabel={countryName(party.countryCode, locale)} />
-
-      <header className="space-y-3">
-        <h1 className="font-serif text-3xl font-semibold tracking-tight">{party.name}</h1>
-        <p className="text-muted">{party.positioning}</p>
-        <div className="flex flex-wrap gap-2 pt-1">
+    <article>
+      <header className="border-b border-line pb-8 pt-10 text-center">
+        <CountryBanner countryLabel={countryName(party.countryCode, locale)} kind={t('profileKind')} />
+        <h1 className="h-page mt-1">{party.name}</h1>
+        <p className="mt-2 italic text-muted">{party.positioning}</p>
+        <div className="mt-5 flex flex-wrap justify-center gap-2.5">
           <ElectoralStatusBadge status={party.electoralStatus} />
           <IntentionBadge classification={party.intention} />
           <ActionStatusBadge classification={party.actionStatus} />
         </div>
         {checked ? (
-          <p className="text-xs text-muted">{t('lastChecked', { date: format.dateTime(isoDay(checked), { dateStyle: 'long' }) })}</p>
+          <p className="mt-4 text-sm text-muted">
+            {t.rich('lastCheckedRich', { date: () => day(checked) })}
+          </p>
         ) : null}
       </header>
 
-      <section className="card space-y-2">
-        <h2 className="font-serif text-lg font-semibold">{t('sectionElectoral')}</h2>
-        <p className="text-sm">{party.electoralStatusDetail}</p>
-        <SourceCite source={party.electoralStatusSource} />
-      </section>
+      <Section id="s-status" title={t('sectionElectoral')} notes={<SourceCite source={party.electoralStatusSource} refNo={firstRef} />}>
+        <p>
+          {party.electoralStatusDetail}
+          <Ref n={firstRef} />
+        </p>
+      </Section>
 
-      {party.electoralHistory && party.electoralHistory.length > 0 ? (
-        <section className="card space-y-4">
-          <h2 className="font-serif text-lg font-semibold">{t('sectionHistory')}</h2>
-          <ul className="space-y-3">
-            {party.electoralHistory.map((r, i) => {
-              const pct = Math.min(100, Math.round((r.seats / r.totalSeats) * 100));
-              return (
-                <li key={i} className="space-y-1">
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 text-sm">
-                    <span className="font-medium">
+      {history.length > 0 ? (
+        <Section
+          id="s-history"
+          title={t('sectionHistory')}
+          notes={history.map((r, i) => (
+            <SourceCite key={i} source={r.source} refNo={firstRef + 1 + i} hideNote />
+          ))}
+        >
+          <p className="mb-4 text-sm text-muted">{t('historyIntro')}</p>
+          <figure className="m-0">
+            <div aria-hidden="true" className="num flex justify-between border-b border-ink pb-1 font-sans text-xs text-muted">
+              <span>0 %</span>
+              <span>25</span>
+              <span>50</span>
+              <span>75</span>
+              <span>100 %</span>
+            </div>
+            <ol className="m-0 list-none p-0">
+              {history.map((r, i) => (
+                <li key={i} className="border-b border-line py-3">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                    <span className="font-semibold">
                       {r.label}
-                      {r.chamber ? ` (${r.chamber})` : ''}
+                      <Ref n={firstRef + 1 + i} />
                     </span>
-                    <span className="text-muted">{day(r.date)}</span>
+                    <span className="text-sm text-muted">{day(r.date)}</span>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-black/[0.06]">
-                      <div className="h-full rounded-full bg-accent/70" style={{ width: `${pct}%` }} />
-                    </div>
-                    <span className="whitespace-nowrap text-xs text-muted">
+                  <div className="relative my-2 h-2 border-l border-ink">
+                    <span className="absolute left-0 top-0 h-2 bg-accent" style={{ width: `${Math.min(100, (r.seats / r.totalSeats) * 100)}%` }} />
+                    <span className="absolute left-1/2 top-[-4px] h-4 border-l border-dashed border-muted" />
+                  </div>
+                  <div className="num flex flex-wrap justify-between gap-x-4 font-sans text-sm">
+                    <span className="text-muted">{r.chamber}</span>
+                    <span>
                       {t('seats', { seats: r.seats, total: r.totalSeats })}
-                      {r.votePercent != null ? ` — ${format.number(r.votePercent / 100, { style: 'percent', maximumFractionDigits: 2 })}` : ''}
+                      {r.votePercent != null ? ` · ${t('votes', { pct: pct(r.votePercent) })}` : ''}
                     </span>
                   </div>
-                  <SourceCite source={r.source} />
+                  {r.source.note ? <p className="mt-1 text-sm italic text-muted">{r.source.note}</p> : null}
                 </li>
-              );
-            })}
-          </ul>
-        </section>
+              ))}
+            </ol>
+            <figcaption className="fig-caption">{t('historyCaption')}</figcaption>
+          </figure>
+        </Section>
       ) : null}
 
       {eu || party.localImplantation ? (
-        <section className="card space-y-4">
-          <h2 className="font-serif text-lg font-semibold">{t('sectionPresence')}</h2>
+        <Section
+          id="s-presence"
+          title={t('sectionPresence')}
+          notes={
+            <>
+              {eu ? <SourceCite source={eu.source} hideNote refNo={firstRef + history.length + 1} /> : null}
+              {party.localImplantation ? (
+                <SourceCite source={party.localImplantation.source} refNo={firstRef + history.length + (eu ? 2 : 1)} />
+              ) : null}
+            </>
+          }
+        >
           {eu ? (
-            <div className="space-y-1">
-              <p className="text-sm">
-                <span className="font-medium">{tc('field', { label: t('europeanParliament') })}</span>
-                {eu.totalCountryMeps
-                  ? t('mepsOfTotal', { count: eu.meps, total: eu.totalCountryMeps })
-                  : t('meps', { count: eu.meps })}
+            <div className="mb-6">
+              <p className="smallcaps mb-1 text-muted">{t('europeanParliament')}</p>
+              {eu.totalCountryMeps ? (
+                <div aria-hidden="true" className="relative my-2 h-2 max-w-md border-l border-ink">
+                  <span className="absolute left-0 top-0 h-2 bg-accent" style={{ width: `${(eu.meps / eu.totalCountryMeps) * 100}%` }} />
+                </div>
+              ) : null}
+              <p className="num font-sans">
+                {eu.totalCountryMeps ? t('mepsOfTotal', { count: eu.meps, total: eu.totalCountryMeps }) : t('meps', { count: eu.meps })}
                 {eu.europeanGroup ? ` — ${t('europeanGroup', { group: eu.europeanGroup })}` : ''}
+                <Ref n={firstRef + history.length + 1} />
               </p>
-              <SourceCite source={eu.source} />
+              {eu.source.note ? <p className="mt-1 text-sm italic text-muted">{eu.source.note}</p> : null}
             </div>
           ) : null}
           {party.localImplantation ? (
-            <div className="space-y-1">
-              <p className="text-sm">
-                <span className="font-medium">{tc('field', { label: t('localPresence') })}</span>
+            <div>
+              <p className="smallcaps mb-1 text-muted">{t('localPresence')}</p>
+              <p>
                 {party.localImplantation.summary}
-                {party.localImplantation.mayors != null
-                  ? ` (${t('mayors', { count: party.localImplantation.mayors })})`
-                  : ''}
+                {party.localImplantation.mayors != null ? ` (${t('mayors', { count: party.localImplantation.mayors })})` : ''}
+                <Ref n={firstRef + history.length + (eu ? 2 : 1)} />
               </p>
-              <SourceCite source={party.localImplantation.source} />
             </div>
           ) : null}
-        </section>
+        </Section>
       ) : null}
 
-      <section className="card space-y-2">
-        <h2 className="font-serif text-lg font-semibold">{t('intention')}</h2>
-        <SourceCite source={party.intention.source} />
-      </section>
+      <Section id="s-intention" title={t('intention')} notes={<SourceCite source={party.intention.source} hideNote />}>
+        <p className="mb-3">
+          <IntentionBadge classification={party.intention} />
+        </p>
+        {party.intention.source.note ? <p>{party.intention.source.note}</p> : null}
+      </Section>
 
-      <section className="card space-y-2">
-        <h2 className="font-serif text-lg font-semibold">{t('actionStatus')}</h2>
-        <SourceCite source={party.actionStatus.source} />
-      </section>
+      <Section id="s-action" title={t('actionStatus')} notes={<SourceCite source={party.actionStatus.source} hideNote />}>
+        <p className="mb-3">
+          <ActionStatusBadge classification={party.actionStatus} />
+        </p>
+        {party.actionStatus.source.note ? <p>{party.actionStatus.source.note}</p> : null}
+      </Section>
 
       {party.actionStatusHistory && party.actionStatusHistory.length > 0 ? (
-        <section className="card space-y-3">
-          <h2 className="font-serif text-lg font-semibold">{t('history')}</h2>
-          <ul className="space-y-2 text-sm">
+        <Section id="s-status-history" title={t('history')}>
+          <ol className="m-0 list-none space-y-4 p-0">
             {party.actionStatusHistory.map((h, i) => (
-              <li key={i} className="border-l-2 border-line pl-3">
-                <p className="font-medium">{day(h.date)} — {h.note}</p>
+              <li key={i} className="border-l-2 border-line pl-4">
+                <p className="text-sm text-muted">{day(h.date)}</p>
+                <p>{h.note}</p>
                 {h.source ? <SourceCite source={h.source} /> : null}
               </li>
             ))}
-          </ul>
-        </section>
+          </ol>
+        </Section>
       ) : null}
 
-      <section className="card space-y-3">
-        <h2 className="font-serif text-lg font-semibold">{t('sectionProfile')}</h2>
-        <p className="text-sm">{party.description}</p>
-        <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
-          <dt className="text-muted">{t('officialSite')}</dt>
-          <dd>
-            <a href={party.officialWebsite} target="_blank" rel="nofollow noopener noreferrer" className="text-accent hover:underline">
-              {party.officialWebsite}
+      <Section id="s-profile" title={t('sectionProfile')} notes={<SourceCite source={party.classificationSource} label={t('classificationSource')} />}>
+        <p className="mb-5">{party.description}</p>
+        <dl className="grid grid-cols-[minmax(0,10rem)_minmax(0,1fr)] gap-x-5 gap-y-2">
+          <dt className="smallcaps text-muted">{t('officialSite')}</dt>
+          <dd className="m-0 break-words font-mono text-sm">
+            <a href={party.officialWebsite} target="_blank" rel="nofollow noopener noreferrer" className="text-accent underline underline-offset-2">
+              {party.officialWebsite.replace(/^https?:\/\//, '')}
             </a>
           </dd>
           {party.socialAccounts.length ? (
             <>
-              <dt className="text-muted">{t('socialAccounts')}</dt>
-              <dd className="flex flex-wrap gap-x-4 gap-y-1">
+              <dt className="smallcaps text-muted">{t('socialAccounts')}</dt>
+              <dd className="m-0 flex flex-wrap gap-x-4 gap-y-1">
                 {party.socialAccounts.map((s) => (
                   <span key={s.url}>
-                    <a href={s.url} target="_blank" rel="nofollow noopener noreferrer" className="text-accent hover:underline">
+                    <a href={s.url} target="_blank" rel="nofollow noopener noreferrer" className="text-accent underline underline-offset-2">
                       {s.platform}
                     </a>
                     {s.leader ? <span className="text-muted"> · {t('leaderAccount', { name: s.leader })}</span> : null}
@@ -191,13 +241,12 @@ function PartyPageInner({ party }: { party: Party }) {
           ) : null}
           {party.founded ? (
             <>
-              <dt className="text-muted">{t('founded')}</dt>
-              <dd>{party.founded}</dd>
+              <dt className="smallcaps text-muted">{t('founded')}</dt>
+              <dd className="m-0 font-mono text-sm">{party.founded}</dd>
             </>
           ) : null}
         </dl>
-        <SourceCite source={party.classificationSource} label={t('classificationSource')} />
-      </section>
+      </Section>
     </article>
   );
 }

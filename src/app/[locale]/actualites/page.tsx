@@ -4,6 +4,7 @@ import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { pageMetadata } from '@/lib/metadata';
 import SourceCite from '@/components/SourceCite';
 import FlagIcon from '@/components/FlagIcon';
+import PageHeader from '@/components/PageHeader';
 import { isoDay } from '@/lib/freshness';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -26,16 +27,13 @@ function NewsPageInner({ sorted }: { sorted: Awaited<ReturnType<typeof getNews>>
 
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="font-serif text-3xl font-semibold tracking-tight">{t('title')}</h1>
-        <p className="mt-2 max-w-2xl text-muted">{t('intro')}</p>
-      </div>
+      <PageHeader title={t('title')} intro={t('intro')} />
 
       <ul className="space-y-6">
         {sorted.map((n) => (
           <li key={n.id} className="card space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="flex flex-wrap items-center gap-2 font-serif text-lg font-semibold">
+              <h2 className="h-item flex flex-wrap items-center gap-2">
                 {n.countries.length > 0 && (
                   <span className="inline-flex gap-1">
                     {n.countries.map((c) => (

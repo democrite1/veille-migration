@@ -4,15 +4,16 @@ import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { pageMetadata } from '@/lib/metadata';
 import SourceCite from '@/components/SourceCite';
 import { isoDay } from '@/lib/freshness';
+import PageHeader from '@/components/PageHeader';
 import { countryName } from '@/lib/scope';
 
 // A struck-down or repealed text must never read as being in force.
 const STATUS_STYLES: Record<string, string> = {
-  promulguee: 'badge-mesures',
-  en_discussion: 'badge-programme',
-  invalidee: 'badge-mesures-abrogee',
-  abrogee: 'badge-mesures-abrogee',
-  caduque: 'badge-mesures-abrogee',
+  promulguee: '',
+  en_discussion: 'border-dashed',
+  invalidee: 'text-muted line-through',
+  abrogee: 'text-muted line-through',
+  caduque: 'text-muted line-through',
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -35,19 +36,16 @@ function LegislationPageInner({ sorted }: { sorted: Awaited<ReturnType<typeof ge
 
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="font-serif text-3xl font-semibold tracking-tight">{t('title')}</h1>
-        <p className="mt-2 max-w-2xl text-muted">{t('intro')}</p>
-      </div>
+      <PageHeader title={t('title')} intro={t('intro')} />
 
       <ul className="space-y-4">
         {sorted.map((l) => (
           <li key={l.id} className="card space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-serif text-lg font-semibold">{l.title}</h2>
-              <div className="flex gap-2">
-                <span className="badge badge-programme">{countryName(l.countryOrLevel, locale)}</span>
-                <span className={`badge ${STATUS_STYLES[l.status] ?? 'badge-programme'}`}>
+              <h2 className="h-item">{l.title}</h2>
+              <div className="flex flex-wrap gap-2">
+                <span className="tag">{countryName(l.countryOrLevel, locale)}</span>
+                <span className={`tag ${STATUS_STYLES[l.status] ?? ''}`}>
                   {t(`status.${l.status}`)}
                 </span>
               </div>
