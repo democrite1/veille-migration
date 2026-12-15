@@ -2,6 +2,43 @@ import type { Election } from './types';
 
 export const elections: Election[] = [
   {
+    id: 'es-elecciones-generales-2026',
+    countryCode: 'ES',
+    level: 'national',
+    scopeName: 'Elecciones generales (Congreso de los Diputados)',
+    mandateDuration: '4 ans',
+    powers: 'Élection du Congreso de los Diputados, qui vote les lois et désigne le gouvernement.',
+    date: '2026-11-29',
+    status: 'resultat_connu',
+    result:
+      "Élections anticipées, convoquées par Pedro Sánchez après le rejet de son plan pour le logement par le PP, Vox et Junts en octobre 2026. Le PP d'Alberto Núñez Feijóo arrive en tête (33,0 %, 134 sièges avec l'UPN), devant le PSOE (28,9 %, 117 sièges). Vox obtient 16,1 % des voix, son meilleur pourcentage à des élections générales, et 52 sièges (+19), autant qu'en novembre 2019. Se Acabó La Fiesta (1,6 %) n'obtient aucun siège. Le PP et Vox détiennent ensemble la majorité absolue (186 sièges sur 350). Pedro Sánchez a reconnu sa défaite ; le PP et Vox négocient un gouvernement de coalition, Vox conditionnant sa participation à un accord programmatique. Les nouvelles Cortes se réunissent le 23 décembre 2026.",
+    totalSeats: 350,
+    source: {
+      name: "Wikipedia — 2026 Spanish general election",
+      url: "https://en.wikipedia.org/wiki/2026_Spanish_general_election",
+      accessedOn: '2026-12-15',
+      note: "Résultats provisoires du dépouillement (99,99 % des bureaux) publiés par le ministère de l'Intérieur dans la nuit du 29 au 30 novembre, tels que repris par Wikipedia. Le site officiel des résultats refuse les accès automatisés et n'a pas pu être consulté directement.",
+    },
+  },
+  {
+    id: 'bg-presidentielle-2026',
+    countryCode: 'BG',
+    level: 'national',
+    scopeName: "Prezidentski izbori (élection présidentielle)",
+    mandateDuration: '5 ans',
+    powers: "Élection au suffrage direct du président et du vice-président de la République, chef de l'État dans un régime parlementaire.",
+    date: '2026-10-25',
+    status: 'resultat_connu',
+    result:
+      "Premier tour (25 octobre) : la présidente sortante Iliana Iotova, candidate indépendante soutenue notamment par Progressive Bulgarie et le BSP, arrive en tête (34,8 %), devant Andrey Gurov, soutenu par PP-DB (32,0 %). Le président de Vazrazhdane, Kostadin Kostadinov, est troisième avec 12,5 % des voix. Second tour (1er novembre) : Iliana Iotova est élue avec 57,6 % des voix contre 39,5 % à Andrey Gurov. Participation inférieure à 30 % aux deux tours.",
+    source: {
+      name: "Commission électorale centrale de Bulgarie (ЦИК) — résultats du premier tour",
+      url: 'https://results.cik.bg/pvr202610/tur1/rezultati/index.html',
+      accessedOn: '2026-12-15',
+      note: "Second tour : ЦИК, https://results.cik.bg/pvr202610/tur2/rezultati/index.html, consulté le 2026-12-15. Soutiens des candidats : Wikipédia, 2026 Bulgarian presidential election (https://en.wikipedia.org/wiki/2026_Bulgarian_presidential_election), consulté le 2026-12-15.",
+    },
+  },
+  {
     id: 'de-landtagswahl-mecklenburg-vorpommern-2026',
     countryCode: 'DE',
     level: 'regional',
@@ -595,11 +632,12 @@ export const elections: Election[] = [
     date: '2026-04-19',
     status: 'resultat_connu',
     result:
-      "Vazrazhdane recule fortement (12 sièges, 4,19% des voix), contre 33 sièges dans la précédente Assemblée où il était la deuxième force politique du pays. Gouvernement de coalition à former entre GERB, PP-DB et d'autres forces pro-européennes.",
+      "Vazrazhdane recule fortement : 12 sièges (4,19 % des voix), contre 33 sièges à la précédente élection d'octobre 2024, où il était la troisième force politique du pays. Progressive Bulgarie, la coalition de l'ancien président Roumen Radev, obtient la majorité absolue (131 sièges sur 240, 43,9 %) ; le gouvernement Radev, formé de ce seul parti, est investi le 8 mai 2026.",
     source: {
       name: 'Wikipedia — 2026 Bulgarian parliamentary election',
       url: 'https://en.wikipedia.org/wiki/2026_Bulgarian_parliamentary_election',
-      accessedOn: '2026-09-07',
+      accessedOn: '2026-12-15',
+      note: "Investiture du gouvernement : Wikipédia, Radev government (https://en.wikipedia.org/wiki/Radev_government), consulté le 2026-12-15.",
     },
   },
   {

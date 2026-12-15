@@ -112,4 +112,5 @@ export const SOURCE_NAMES_EN: Pair[] = [
   ["Représentation de la Commission européenne en France", "European Commission Representation in France"],
   ["Confédération suisse", "Swiss Confederation"],
   ["Independent Ireland — Immigration (programme du parti)", "Independent Ireland — Immigration (party programme)"],
+  ["Commission électorale centrale de Bulgarie (ЦИК) — résultats du premier tour", "Central Election Commission of Bulgaria (ЦИК) — first-round results"],
 ];

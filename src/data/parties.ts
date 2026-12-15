@@ -1512,11 +1512,11 @@ export const parties: Party[] = [
     positioning: 'National-conservateur, droite radicale',
     electoralStatus: 'opposition',
     electoralStatusDetail:
-      "33 députés sur 350 au Congreso de los Diputados, quatrième force politique du pays, dans l'opposition depuis sa création au niveau national. A rompu ses pactes de gouvernement régionaux avec le Parti populaire (PP) en juillet 2024 sur la question de l'accueil des mineurs étrangers non accompagnés, mais a depuis progressé dans quatre scrutins régionaux successifs (Estrémadure, Aragon, Castille-et-León, Andalousie, décembre 2025 - mai 2026), redevenant l'arbitre de plusieurs gouvernements régionaux du PP.",
+      "52 députés sur 350 au Congreso de los Diputados depuis les élections générales anticipées du 29 novembre 2026 (16,1 %, +19 sièges), troisième force du pays derrière le PP et le PSOE. Le PP (134 sièges avec l'UPN) et Vox détiennent ensemble la majorité absolue ; les deux partis négocient un gouvernement de coalition, Vox conditionnant sa participation à un accord programmatique. Le parti reste dans l'opposition tant que le nouveau gouvernement n'est pas formé.",
     electoralStatusSource: {
-      name: 'Congreso de los Diputados',
-      url: 'https://en.wikipedia.org/wiki/Vox_(political_party)',
-      accessedOn: '2026-08-18',
+      name: "Wikipedia — 2026 Spanish general election",
+      url: "https://en.wikipedia.org/wiki/2026_Spanish_general_election",
+      accessedOn: '2026-12-15',
     },
     officialWebsite: 'https://www.voxespana.es',
     socialAccounts: [
@@ -1547,6 +1547,20 @@ export const parties: Party[] = [
       },
     },
     electoralHistory: [
+      {
+        label: "Élections générales 2026",
+        chamber: 'Congreso de los Diputados',
+        date: '2026-11-29',
+        seats: 52,
+        totalSeats: 350,
+        votePercent: 16.1,
+        source: {
+          name: "Wikipedia — 2026 Spanish general election",
+          url: "https://en.wikipedia.org/wiki/2026_Spanish_general_election",
+          accessedOn: '2026-12-15',
+          note: "Élections anticipées. Gain de 19 sièges ; résultats provisoires (99,99 % des bureaux dépouillés).",
+        },
+      },
       {
         label: 'Élections générales 2023',
         chamber: 'Congreso de los Diputados',
@@ -1660,11 +1674,12 @@ export const parties: Party[] = [
     positioning: 'National-populiste, droite radicale',
     electoralStatus: 'extra-parlementaire',
     electoralStatusDetail:
-      "Créé en 2024 par la personnalité des réseaux sociaux Luis « Alvise » Pérez comme simple groupement électoral pour les européennes de juin 2024, où il obtient 3 sièges. Formellement enregistré comme parti politique le 31 janvier 2025 puis officiellement lancé comme force nationale le 12 octobre 2025 ; ne s'est pas encore présenté à des élections législatives espagnoles et ne siège donc pas au Congreso de los Diputados.",
+      "Créé en 2024 par la personnalité des réseaux sociaux Luis « Alvise » Pérez comme simple groupement électoral pour les européennes de juin 2024, où il obtient 3 sièges. Formellement enregistré comme parti politique le 31 janvier 2025 puis officiellement lancé comme force nationale le 12 octobre 2025. À sa première participation à des élections générales, le 29 novembre 2026, il obtient 1,64 % des voix et aucun siège : il ne siège donc pas au Congreso de los Diputados.",
     electoralStatusSource: {
-      name: 'France 24 — Spanish social media star launches new far-right party',
-      url: 'https://www.france24.com/en/live-news/20251012-spanish-social-media-star-launches-new-far-right-party',
-      accessedOn: '2026-09-09',
+      name: 'Wikipedia — 2026 Spanish general election',
+      url: 'https://en.wikipedia.org/wiki/2026_Spanish_general_election',
+      accessedOn: '2026-12-15',
+      note: "Création, enregistrement et lancement du parti : France 24, « Spanish social media star launches new far-right party » (https://www.france24.com/en/live-news/20251012-spanish-social-media-star-launches-new-far-right-party), consulté le 2026-09-09.",
     },
     officialWebsite: 'https://www.seacabolafiesta.com',
     socialAccounts: [
@@ -1694,6 +1709,20 @@ export const parties: Party[] = [
       },
     },
     electoralHistory: [
+      {
+        label: "Élections générales 2026",
+        chamber: 'Congreso de los Diputados',
+        date: '2026-11-29',
+        seats: 0,
+        totalSeats: 350,
+        votePercent: 1.64,
+        source: {
+          name: "Wikipedia — 2026 Spanish general election",
+          url: "https://en.wikipedia.org/wiki/2026_Spanish_general_election",
+          accessedOn: '2026-12-15',
+          note: "Première participation du parti à des élections générales ; résultats provisoires (99,99 % des bureaux dépouillés).",
+        },
+      },
       {
         label: 'Élections européennes 2024',
         chamber: 'Parlement européen (liste espagnole)',
@@ -3917,11 +3946,11 @@ export const parties: Party[] = [
     positioning: 'National-populiste, pro-russe, droite radicale',
     electoralStatus: 'opposition',
     electoralStatusDetail:
-      "Recul électoral marqué aux élections législatives du 19 avril 2026 : 12 sièges (4,19% des voix), contre 33 sièges lors de la précédente Assemblée nationale où le parti était la deuxième force politique du pays. Reste dans l'opposition, n'ayant jamais participé à un gouvernement.",
+      "Recul électoral marqué aux élections législatives du 19 avril 2026 : 12 sièges (4,19 % des voix), contre 33 sièges à la précédente élection d'octobre 2024, où le parti était la troisième force politique du pays. Reste dans l'opposition, n'ayant jamais participé à un gouvernement.",
     electoralStatusSource: {
       name: 'Wikipedia — 2026 Bulgarian parliamentary election',
       url: 'https://en.wikipedia.org/wiki/2026_Bulgarian_parliamentary_election',
-      accessedOn: '2026-09-07',
+      accessedOn: '2026-12-15',
     },
     officialWebsite: 'https://vazrazhdane.bg',
     socialAccounts: [
