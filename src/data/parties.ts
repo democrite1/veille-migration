@@ -1938,10 +1938,10 @@ export const parties: Party[] = [
     actionStatus: {
       tag: 'mesures_concretes',
       source: {
-        name: "Migri — Longer period of residence required for citizenship as of 1 October 2024",
-        url: "https://migri.fi/en/-/longer-period-of-residence-required-for-citizenship-as-of-1-october-2024",
-        accessedOn: '2026-10-21',
-        note: "Réforme de la loi sur la nationalité adoptée sous le gouvernement Orpo, dont le parti est membre : durée de résidence requise portée à huit ans en règle générale à partir du 1er octobre 2024. Les étapes suivantes de la réforme sont en cours.",
+        name: 'Migri — Information on Finnish citizenship',
+        url: 'https://migri.fi/en/information-on-finnish-citizenship',
+        accessedOn: '2026-12-15',
+        note: "Loi sur la nationalité modifiée pendant la participation du parti au gouvernement Orpo : depuis le 1er octobre 2024, la durée de résidence requise est de huit ans en règle générale (cinq ans notamment pour les demandeurs justifiant des compétences linguistiques requises). Étape suivante, en vigueur le 1er janvier 2027 : une exigence de connaissances civiques, attestée notamment par un test de citoyenneté, pour les demandes déposées à partir du 1er mars 2027.",
       },
     },
     electoralHistory: [
