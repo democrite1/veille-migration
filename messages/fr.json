@@ -66,14 +66,11 @@
     "archive": "archive",
     "lastChecked": "Sources vérifiées pour la dernière fois le {date}.",
     "leaderAccount": "compte personnel : {name}, à la tête du parti",
-    "sectionElectoral": "Statut électoral",
     "sectionHistory": "Résultats électoraux",
-    "sectionPresence": "Élus et ancrage local",
+    "sectionPresence": "Ancrage local",
     "europeanParliament": "Parlement européen",
     "meps": "{count, plural, one {# député européen} other {# députés européens}}",
-    "mepsOfTotal": "{count, plural, one {# député européen} other {# députés européens}} sur {total} pour le pays",
     "europeanGroup": "groupe {group}",
-    "localPresence": "Maillage local",
     "mayors": "{count, plural, one {# maire} other {# maires}}",
     "seats": "{seats, plural, one {# siège} other {# sièges}} sur {total} ({share})",
     "sectionProfile": "Carte d'identité",
@@ -105,7 +102,25 @@
     "sectionAction": "Action : mise en œuvre",
     "sectionSteps": "Étapes de la mise en œuvre",
     "historyNational": "Scrutins nationaux et européens",
-    "historyRegional": "Scrutins régionaux et locaux"
+    "historyRegional": "Scrutins régionaux et locaux",
+    "sectionNow": "Situation actuelle",
+    "now": {
+      "pouvoir": "Au pouvoir au niveau national",
+      "opposition": "Dans l'opposition au niveau national",
+      "extra-parlementaire": "Sans élu au parlement national"
+    },
+    "level": {
+      "national": "Parlement national",
+      "european": "Parlement européen",
+      "regional": "Échelon régional",
+      "local": "Échelon local"
+    },
+    "nowCaption": "Sièges obtenus au dernier scrutin de chaque assemblée ; le trait sous chaque disque marque la moitié des sièges. Scrutins précédents en section « Résultats électoraux ».",
+    "mepsOfTotalShare": "{count, plural, one {# député européen} other {# députés européens}} sur {total} pour le pays ({share})",
+    "regionalCouncillorsTitle": "Conseils régionaux",
+    "regionalCouncillors": "{count, plural, one {# conseiller régional} other {# conseillers régionaux}}",
+    "mayorsTitle": "Mairies",
+    "heldOn": "Scrutin du <date></date>"
   },
   "methodology": {
     "title": "Méthodologie",

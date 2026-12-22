@@ -66,14 +66,11 @@
     "archive": "archived copy",
     "lastChecked": "Sources last checked on {date}.",
     "leaderAccount": "personal account: {name}, party leader",
-    "sectionElectoral": "Electoral status",
     "sectionHistory": "Election results",
-    "sectionPresence": "Elected officials and local presence",
+    "sectionPresence": "Local presence",
     "europeanParliament": "European Parliament",
     "meps": "{count, plural, one {# MEP} other {# MEPs}}",
-    "mepsOfTotal": "{count, plural, one {# MEP} other {# MEPs}} of the country's {total}",
     "europeanGroup": "group: {group}",
-    "localPresence": "Local presence",
     "mayors": "{count, plural, one {# mayor} other {# mayors}}",
     "seats": "{seats, plural, one {# seat} other {# seats}} of {total} ({share})",
     "sectionProfile": "Fact file",
@@ -105,7 +102,25 @@
     "sectionAction": "Action: implementation",
     "sectionSteps": "Implementation timeline",
     "historyNational": "National and European elections",
-    "historyRegional": "Regional and local elections"
+    "historyRegional": "Regional and local elections",
+    "sectionNow": "Current situation",
+    "now": {
+      "pouvoir": "In power at national level",
+      "opposition": "In opposition at national level",
+      "extra-parlementaire": "No seat in the national parliament"
+    },
+    "level": {
+      "national": "National parliament",
+      "european": "European Parliament",
+      "regional": "Regional level",
+      "local": "Local level"
+    },
+    "nowCaption": "Seats won at the latest election to each assembly; the tick under each disc marks half of the seats. Earlier elections under “Election results”.",
+    "mepsOfTotalShare": "{count, plural, one {# MEP} other {# MEPs}} of the country's {total} ({share})",
+    "regionalCouncillorsTitle": "Regional councils",
+    "regionalCouncillors": "{count, plural, one {# regional councillor} other {# regional councillors}}",
+    "mayorsTitle": "Mayors",
+    "heldOn": "Election of <date></date>"
   },
   "methodology": {
     "title": "Methodology",
