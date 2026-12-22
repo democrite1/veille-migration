@@ -76,7 +76,6 @@
     "sectionProfile": "Carte d'identité",
     "founded": "Fondation",
     "viewProfile": "Voir la fiche →",
-    "profileKind": "fiche de parti",
     "lastCheckedRich": "Sources vérifiées pour la dernière fois le <date></date>",
     "historyIntro": "Chaque disque montre la part des sièges obtenus dans l'assemblée ; le trait sous le disque marque la moitié des sièges.",
     "historyCaption": "Camemberts : sièges obtenus rapportés aux sièges de l’assemblée, du scrutin le plus récent au plus ancien.",
@@ -120,7 +119,8 @@
     "regionalCouncillorsTitle": "Conseils régionaux",
     "regionalCouncillors": "{count, plural, one {# conseiller régional} other {# conseillers régionaux}}",
     "mayorsTitle": "Mairies",
-    "heldOn": "Scrutin du <date></date>"
+    "heldOn": "Scrutin du <date></date>",
+    "breadcrumb": "Fil d'Ariane"
   },
   "methodology": {
     "title": "Méthodologie",

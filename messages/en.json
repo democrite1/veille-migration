@@ -76,7 +76,6 @@
     "sectionProfile": "Fact file",
     "founded": "Founded",
     "viewProfile": "View profile →",
-    "profileKind": "party profile",
     "lastCheckedRich": "Sources last checked on <date></date>",
     "historyIntro": "Each disc shows the share of the seats won in the assembly; the tick under the disc marks half of the seats.",
     "historyCaption": "Pie charts: seats won as a share of the assembly’s seats, from the most recent election to the oldest.",
@@ -120,7 +119,8 @@
     "regionalCouncillorsTitle": "Regional councils",
     "regionalCouncillors": "{count, plural, one {# regional councillor} other {# regional councillors}}",
     "mayorsTitle": "Mayors",
-    "heldOn": "Election of <date></date>"
+    "heldOn": "Election of <date></date>",
+    "breadcrumb": "Breadcrumb"
   },
   "methodology": {
     "title": "Methodology",
