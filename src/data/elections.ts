@@ -362,12 +362,12 @@ export const elections: Election[] = [
     date: '2026-11-03',
     status: 'resultat_connu',
     result:
-      "Les démocrates prennent la majorité dans les deux chambres pour le 120e Congrès, qui siège à partir du 3 janvier 2027. Chambre des représentants : 259 à 262 sièges démocrates contre 173 à 176 républicains, deux circonscriptions de Louisiane restant à départager au second tour (décompte au 30 novembre 2026). Sénat : sur 35 sièges renouvelés, les démocrates en remportent 22 et détiennent désormais 54 sièges, plus 2 indépendants qui siègent avec eux, contre 44 républicains.",
+      "Les démocrates prennent la majorité dans les deux chambres pour le 120e Congrès, qui siège à partir du 3 janvier 2027. Chambre des représentants : 260 sièges démocrates contre 175 républicains, résultat définitif après les seconds tours de Louisiane. Sénat : sur 35 sièges renouvelés, les démocrates en remportent 22 et détiennent désormais 54 sièges, plus 2 indépendants qui siègent avec eux, contre 44 républicains.",
     source: {
       name: 'Wikipedia — 2026 United States House of Representatives elections',
       url: 'https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections',
-      accessedOn: '2026-12-01',
-      note: "Sénat : Wikipédia, 2026 United States Senate elections (https://en.wikipedia.org/wiki/2026_United_States_Senate_elections), consulté le 2026-12-01.",
+      accessedOn: '2026-12-22',
+      note: "Sénat : Wikipédia, 2026 United States Senate elections (https://en.wikipedia.org/wiki/2026_United_States_Senate_elections), consulté le 2026-12-22.",
     },
   },
   {

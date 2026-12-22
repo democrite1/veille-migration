@@ -1294,6 +1294,35 @@ export const parties: Party[] = [
     ],
     electoralHistory: [
       {
+        label: "Élections de mi-mandat 2026 — Chambre des représentants",
+        chamber: 'Chambre des représentants',
+        level: 'national',
+        date: '2026-11-03',
+        seats: 175,
+        totalSeats: 435,
+        votePercent: 42.1,
+        source: {
+          name: "Wikipedia — 2026 United States House of Representatives elections",
+          url: "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections",
+          accessedOn: '2026-12-22',
+          note: "Résultat définitif après les seconds tours de Louisiane : 260 sièges démocrates, 175 républicains, pour le 120e Congrès qui siège à partir du 3 janvier 2027.",
+        },
+      },
+      {
+        label: "Élections de mi-mandat 2026 — Sénat",
+        chamber: 'Sénat',
+        level: 'national',
+        date: '2026-11-03',
+        seats: 44,
+        totalSeats: 100,
+        source: {
+          name: "Wikipedia — 2026 United States Senate elections",
+          url: "https://en.wikipedia.org/wiki/2026_United_States_Senate_elections",
+          accessedOn: '2026-12-22',
+          note: "Composition du Sénat à partir du 3 janvier 2027, un tiers des sièges ayant été renouvelé : 44 républicains, 54 démocrates et 2 indépendants qui siègent avec eux.",
+        },
+      },
+      {
         label: 'Élections au Congrès 2024 — Chambre des représentants',
         chamber: 'Chambre des représentants',
         level: 'national',
