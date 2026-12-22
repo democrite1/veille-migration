@@ -62,7 +62,7 @@
     "officialSite": "Site officiel",
     "socialAccounts": "Comptes officiels",
     "verifiedOn": "vérifié le {date}",
-    "unverified": "non vérifié : {reason}",
+    "unverified": "source non vérifiée",
     "archive": "archive",
     "lastChecked": "Sources vérifiées pour la dernière fois le {date}.",
     "leaderAccount": "compte personnel : {name}, à la tête du parti",

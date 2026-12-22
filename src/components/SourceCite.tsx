@@ -6,9 +6,11 @@ import { isoDay } from '@/lib/freshness';
 const archiveUrl = (url: string, date: string) => `https://web.archive.org/web/${date.replace(/-/g, '')}/${url}`;
 
 /**
- * A cited source: title, check date and archive link, or the reason it could
- * not be checked. `refNo` numbers it as a margin note; `hideNote` leaves the
- * source's note out when the page already shows it in the main column.
+ * A cited source: title, check date and archive link, or a short "source not
+ * verified" flag whose reason opens on demand (lot 4, F5: the flag stays
+ * visible, the technical detail no longer takes over the margin). `refNo`
+ * numbers it as a margin note; `hideNote` leaves the source's note out when
+ * the page already shows it in the main column.
  */
 export default function SourceCite({
   source,
@@ -26,7 +28,7 @@ export default function SourceCite({
   const format = useFormatter();
 
   return (
-    <p className="source-cite">
+    <div className="source-cite">
       {refNo != null ? <span className="num mr-1.5 font-sans text-accent">{refNo}</span> : null}
       {tc('field', { label: label ?? t('source') })}
       <a href={source.url} target="_blank" rel="nofollow noopener noreferrer">
@@ -41,9 +43,12 @@ export default function SourceCite({
           )
         </>
       ) : (
-        <span className="mt-1 block border-l-2 border-dashed border-ochre pl-2 text-ink">{t('unverified', { reason: source.unverified ?? '' })}</span>
+        <details className="source-unverified">
+          <summary>{t('unverified')}</summary>
+          <span className="mt-1 block border-l border-dashed border-ochre pl-2">{source.unverified}</span>
+        </details>
       )}
       {source.note && !hideNote ? <span className="mt-1 block italic">{source.note}</span> : null}
-    </p>
+    </div>
   );
 }

@@ -215,4 +215,9 @@
   .source-cite a {
     @apply underline decoration-line underline-offset-2 hover:text-accent;
   }
+  /* Unverified source: a short flag, dashed ochre like the unverified badges;
+     the reason opens on demand. */
+  .source-unverified summary {
+    @apply mt-0.5 w-fit cursor-pointer underline decoration-ochre decoration-dashed underline-offset-4;
+  }
 }
