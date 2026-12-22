@@ -16,6 +16,7 @@ import { setRequestLocale } from 'next-intl/server';
 import { pageMetadata } from '@/lib/metadata';
 import { isoDay, lastChecked } from '@/lib/freshness';
 import { countryName } from '@/lib/scope';
+import { useProse } from '@/lib/prose';
 
 export async function generateStaticParams() {
   const parties = await getParties();
@@ -90,7 +91,8 @@ function PartyPageInner({ party }: { party: Party }) {
   const format = useFormatter();
   const locale = useLocale();
   const checked = lastChecked(party);
-  const day = (d: string) => <time dateTime={d}>{format.dateTime(isoDay(d), { dateStyle: 'medium' })}</time>;
+  const prose = useProse();
+  const day = (d: string) => <time dateTime={d}>{format.dateTime(isoDay(d), { dateStyle: 'long' })}</time>;
   const pct = (v: number) => format.number(v / 100, { style: 'percent', maximumFractionDigits: 2 });
   const share = (seats: number, total: number) => format.number(seats / total, { style: 'percent', maximumFractionDigits: 1 });
   const eu = party.europeanRepresentation;
@@ -141,7 +143,7 @@ function PartyPageInner({ party }: { party: Party }) {
                 ...(eu.europeanGroup ? [t('europeanGroup', { group: eu.europeanGroup })] : []),
               ],
               source: eu.source,
-              note: eu.source.note,
+              note: eu.source.note && prose(eu.source.note),
             },
           ]
         : latest(['european']).map(resultItem),
@@ -197,7 +199,7 @@ function PartyPageInner({ party }: { party: Party }) {
                 {r.votePercent != null ? ` · ${t('votes', { pct: pct(r.votePercent) })}` : ''}
               </span>
             </div>
-            {r.source.note ? <p className="mt-1 text-sm italic text-muted">{r.source.note}</p> : null}
+            {r.source.note ? <p className="mt-1 text-sm italic text-muted">{prose(r.source.note)}</p> : null}
           </div>
         </li>
       ))}
@@ -210,7 +212,7 @@ function PartyPageInner({ party }: { party: Party }) {
         <CountryBanner countryLabel={countryName(party.countryCode, locale)} kind={t('profileKind')} />
         <h1 className="h-page mt-1">{party.name}</h1>
         <p className="mt-2 italic text-muted">{party.positioning}</p>
-        <p className="mx-auto mt-5 max-w-measure text-[1.05rem] leading-relaxed">{party.description}</p>
+        <p className="mx-auto mt-5 max-w-measure text-[1.05rem] leading-relaxed">{prose(party.description)}</p>
         <div className="mt-6 flex flex-wrap justify-center gap-2.5">
           <ElectoralStatusBadge status={party.electoralStatus} />
           <IntentionBadge classification={party.intention} />
@@ -268,7 +270,7 @@ function PartyPageInner({ party }: { party: Party }) {
           </figure>
         ) : null}
         <p className="mt-6">
-          {party.electoralStatusDetail}
+          {prose(party.electoralStatusDetail)}
           <Ref n={refOf(party.electoralStatusSource)} />
         </p>
       </Section>
@@ -279,7 +281,7 @@ function PartyPageInner({ party }: { party: Party }) {
         </p>
         {party.intention.source.note ? (
           <p>
-            {party.intention.source.note}
+            {prose(party.intention.source.note)}
             <Ref n={refOf(party.intention.source)} />
           </p>
         ) : null}
@@ -291,7 +293,7 @@ function PartyPageInner({ party }: { party: Party }) {
         </p>
         {party.actionStatus.source.note ? (
           <p>
-            {party.actionStatus.source.note}
+            {prose(party.actionStatus.source.note)}
             <Ref n={refOf(party.actionStatus.source)} />
           </p>
         ) : null}
@@ -303,7 +305,7 @@ function PartyPageInner({ party }: { party: Party }) {
             {steps.map((h, i) => (
               <li key={i} className="border-l-2 border-line pl-4">
                 <p className="text-sm text-muted">{day(h.date)}</p>
-                <p>{h.note}</p>
+                <p>{prose(h.note)}</p>
                 {h.source ? <SourceCite source={h.source} refNo={refOf(h.source)} /> : null}
               </li>
             ))}
@@ -341,7 +343,7 @@ function PartyPageInner({ party }: { party: Party }) {
       {local ? (
         <Section id="s-presence" title={t('sectionPresence')} notes={<SourceCite source={local.source} refNo={refOf(local.source)} />}>
           <p>
-            {local.summary}
+            {prose(local.summary)}
             <Ref n={refOf(local.source)} />
           </p>
         </Section>

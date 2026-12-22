@@ -1,6 +1,7 @@
 import { useFormatter, useTranslations } from 'next-intl';
 import type { Source } from '@/data/types';
 import { isoDay } from '@/lib/freshness';
+import { useProse } from '@/lib/prose';
 
 /** Wayback Machine copy closest to the day the source was checked (scripts/archive-sources.ts keeps them). */
 const archiveUrl = (url: string, date: string) => `https://web.archive.org/web/${date.replace(/-/g, '')}/${url}`;
@@ -26,6 +27,7 @@ export default function SourceCite({
   const t = useTranslations('parties');
   const tc = useTranslations('common');
   const format = useFormatter();
+  const prose = useProse();
 
   return (
     <div className="source-cite">
@@ -36,7 +38,7 @@ export default function SourceCite({
       </a>
       {source.accessedOn ? (
         <>
-          {` (${t('verifiedOn', { date: format.dateTime(isoDay(source.accessedOn), { dateStyle: 'medium' }) })} · `}
+          {` (${t('verifiedOn', { date: format.dateTime(isoDay(source.accessedOn), { dateStyle: 'long' }) })} · `}
           <a href={archiveUrl(source.url, source.accessedOn)} target="_blank" rel="nofollow noopener noreferrer">
             {t('archive')}
           </a>
@@ -45,10 +47,10 @@ export default function SourceCite({
       ) : (
         <details className="source-unverified">
           <summary>{t('unverified')}</summary>
-          <span className="mt-1 block border-l border-dashed border-ochre pl-2">{source.unverified}</span>
+          <span className="mt-1 block border-l border-dashed border-ochre pl-2">{prose(source.unverified ?? '')}</span>
         </details>
       )}
-      {source.note && !hideNote ? <span className="mt-1 block italic">{source.note}</span> : null}
+      {source.note && !hideNote ? <span className="mt-1 block italic">{prose(source.note)}</span> : null}
     </div>
   );
 }
