@@ -53,6 +53,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2024',
         chamber: 'Assemblée nationale',
+        level: 'national',
         date: '2024-07-07',
         seats: 126,
         totalSeats: 577,
@@ -66,6 +67,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2022',
         chamber: 'Assemblée nationale',
+        level: 'national',
         date: '2022-06-19',
         seats: 89,
         totalSeats: 577,
@@ -146,6 +148,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2024',
         chamber: 'Assemblée nationale',
+        level: 'national',
         date: '2024-06-30',
         seats: 0,
         totalSeats: 577,
@@ -159,6 +162,7 @@ export const parties: Party[] = [
       {
         label: 'Élections européennes 2024 (liste « La France fière »)',
         chamber: 'Parlement européen',
+        level: 'european',
         date: '2024-06-09',
         seats: 5,
         totalSeats: 81,
@@ -295,6 +299,7 @@ export const parties: Party[] = [
       {
         label: "Élection régionale de Mecklembourg-Poméranie-Occidentale 2026",
         chamber: "Landtag de Mecklembourg-Poméranie-Occidentale",
+        level: 'regional',
         date: '2026-09-20',
         seats: 32,
         totalSeats: 71,
@@ -309,6 +314,7 @@ export const parties: Party[] = [
       {
         label: "Élection au Parlement de Berlin 2026",
         chamber: "Abgeordnetenhaus de Berlin",
+        level: 'regional',
         date: '2026-09-20',
         seats: 29,
         totalSeats: 158,
@@ -323,6 +329,7 @@ export const parties: Party[] = [
       {
         label: 'Élection régionale de Saxe-Anhalt 2026',
         chamber: 'Landtag de Saxe-Anhalt',
+        level: 'regional',
         date: '2026-09-06',
         seats: 39,
         totalSeats: 83,
@@ -337,6 +344,7 @@ export const parties: Party[] = [
       {
         label: 'Élection régionale de Rhénanie-Palatinat 2026',
         chamber: 'Landtag de Rhénanie-Palatinat',
+        level: 'regional',
         date: '2026-03-22',
         seats: 24,
         totalSeats: 105,
@@ -351,6 +359,7 @@ export const parties: Party[] = [
       {
         label: 'Élection régionale du Bade-Wurtemberg 2026',
         chamber: 'Landtag du Bade-Wurtemberg',
+        level: 'regional',
         date: '2026-03-08',
         seats: 35,
         totalSeats: 157,
@@ -365,6 +374,7 @@ export const parties: Party[] = [
       {
         label: 'Élections fédérales 2025',
         chamber: 'Bundestag',
+        level: 'national',
         date: '2025-02-23',
         seats: 152,
         totalSeats: 630,
@@ -378,6 +388,7 @@ export const parties: Party[] = [
       {
         label: 'Élections fédérales 2021',
         chamber: 'Bundestag',
+        level: 'national',
         date: '2021-09-26',
         seats: 83,
         totalSeats: 736,
@@ -459,6 +470,7 @@ export const parties: Party[] = [
       {
         label: "Élection régionale de Mecklembourg-Poméranie-Occidentale 2026",
         chamber: "Landtag de Mecklembourg-Poméranie-Occidentale",
+        level: 'regional',
         date: '2026-09-20',
         seats: 0,
         totalSeats: 71,
@@ -473,6 +485,7 @@ export const parties: Party[] = [
       {
         label: "Élection au Parlement de Berlin 2026",
         chamber: "Abgeordnetenhaus de Berlin",
+        level: 'regional',
         date: '2026-09-20',
         seats: 0,
         totalSeats: 158,
@@ -487,6 +500,7 @@ export const parties: Party[] = [
       {
         label: 'Élection régionale de Saxe-Anhalt 2026',
         chamber: 'Landtag de Saxe-Anhalt',
+        level: 'regional',
         date: '2026-09-06',
         seats: 5,
         totalSeats: 83,
@@ -500,6 +514,7 @@ export const parties: Party[] = [
       {
         label: 'Élections fédérales 2025',
         chamber: 'Bundestag',
+        level: 'national',
         date: '2025-02-23',
         seats: 0,
         totalSeats: 630,
@@ -572,6 +587,7 @@ export const parties: Party[] = [
       {
         label: 'Élections du Senedd gallois 2026',
         chamber: 'Senedd (Parlement gallois)',
+        level: 'regional',
         date: '2026-05-07',
         seats: 34,
         totalSeats: 96,
@@ -586,6 +602,7 @@ export const parties: Party[] = [
       {
         label: 'Élections du Parlement écossais (Holyrood) 2026',
         chamber: 'Scottish Parliament',
+        level: 'regional',
         date: '2026-05-07',
         seats: 17,
         totalSeats: 129,
@@ -600,6 +617,7 @@ export const parties: Party[] = [
       {
         label: 'Élections générales 2024',
         chamber: 'Chambre des Communes',
+        level: 'national',
         date: '2024-07-04',
         seats: 5,
         totalSeats: 650,
@@ -672,6 +690,7 @@ export const parties: Party[] = [
       {
         label: 'Élection partielle à la mairie du Grand Manchester 2026',
         chamber: 'Maire de la Greater Manchester Combined Authority',
+        level: 'regional',
         date: '2026-07-30',
         seats: 0,
         totalSeats: 1,
@@ -686,6 +705,7 @@ export const parties: Party[] = [
       {
         label: 'Élection législative partielle de Makerfield 2026',
         chamber: 'Chambre des communes',
+        level: 'national',
         date: '2026-06-18',
         seats: 0,
         totalSeats: 650,
@@ -757,6 +777,7 @@ export const parties: Party[] = [
       {
         label: 'Élections générales 2022',
         chamber: 'Camera dei Deputati',
+        level: 'national',
         date: '2022-09-25',
         seats: 119,
         totalSeats: 400,
@@ -838,6 +859,7 @@ export const parties: Party[] = [
       {
         label: 'Élections générales 2022',
         chamber: 'Camera dei Deputati',
+        level: 'national',
         date: '2022-09-25',
         seats: 65,
         totalSeats: 400,
@@ -987,6 +1009,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives anticipées 2025',
         chamber: 'Tweede Kamer',
+        level: 'national',
         date: '2025-10-29',
         seats: 26,
         totalSeats: 150,
@@ -1001,6 +1024,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2023',
         chamber: 'Tweede Kamer',
+        level: 'national',
         date: '2023-11-22',
         seats: 37,
         totalSeats: 150,
@@ -1081,6 +1105,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives anticipées 2025',
         chamber: 'Tweede Kamer',
+        level: 'national',
         date: '2025-10-29',
         seats: 9,
         totalSeats: 150,
@@ -1094,6 +1119,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2023',
         chamber: 'Tweede Kamer',
+        level: 'national',
         date: '2023-11-22',
         seats: 1,
         totalSeats: 150,
@@ -1165,6 +1191,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives anticipées 2025',
         chamber: 'Tweede Kamer',
+        level: 'national',
         date: '2025-10-29',
         seats: 7,
         totalSeats: 150,
@@ -1178,6 +1205,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2023',
         chamber: 'Tweede Kamer',
+        level: 'national',
         date: '2023-11-22',
         seats: 3,
         totalSeats: 150,
@@ -1268,6 +1296,7 @@ export const parties: Party[] = [
       {
         label: 'Élections au Congrès 2024 — Chambre des représentants',
         chamber: 'Chambre des représentants',
+        level: 'national',
         date: '2024-11-05',
         seats: 220,
         totalSeats: 435,
@@ -1280,6 +1309,7 @@ export const parties: Party[] = [
       {
         label: 'Élections au Congrès 2024 — Sénat',
         chamber: 'Sénat',
+        level: 'national',
         date: '2024-11-05',
         seats: 53,
         totalSeats: 100,
@@ -1348,6 +1378,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2026',
         chamber: 'Riksdag',
+        level: 'national',
         date: '2026-09-13',
         seats: 62,
         totalSeats: 349,
@@ -1362,6 +1393,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2022',
         chamber: 'Riksdag',
+        level: 'national',
         date: '2022-09-11',
         seats: 73,
         totalSeats: 349,
@@ -1376,6 +1408,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2018',
         chamber: 'Riksdag',
+        level: 'national',
         date: '2018-09-09',
         seats: 62,
         totalSeats: 349,
@@ -1455,6 +1488,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2024',
         chamber: 'Nationalrat',
+        level: 'national',
         date: '2024-09-29',
         seats: 57,
         totalSeats: 183,
@@ -1469,6 +1503,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2019',
         chamber: 'Nationalrat',
+        level: 'national',
         date: '2019-09-29',
         seats: 31,
         totalSeats: 183,
@@ -1550,6 +1585,7 @@ export const parties: Party[] = [
       {
         label: "Élections générales 2026",
         chamber: 'Congreso de los Diputados',
+        level: 'national',
         date: '2026-11-29',
         seats: 52,
         totalSeats: 350,
@@ -1564,6 +1600,7 @@ export const parties: Party[] = [
       {
         label: 'Élections générales 2023',
         chamber: 'Congreso de los Diputados',
+        level: 'national',
         date: '2023-07-23',
         seats: 33,
         totalSeats: 350,
@@ -1577,6 +1614,7 @@ export const parties: Party[] = [
       {
         label: 'Élections générales de novembre 2019',
         chamber: 'Congreso de los Diputados',
+        level: 'national',
         date: '2019-11-10',
         seats: 52,
         totalSeats: 350,
@@ -1591,6 +1629,7 @@ export const parties: Party[] = [
       {
         label: 'Élections régionales d\'Andalousie 2026',
         chamber: 'Parlamento de Andalucía',
+        level: 'regional',
         date: '2026-05-17',
         seats: 15,
         totalSeats: 109,
@@ -1605,6 +1644,7 @@ export const parties: Party[] = [
       {
         label: 'Élections régionales de Castille-et-León 2026',
         chamber: 'Cortes de Castilla y León',
+        level: 'regional',
         date: '2026-03-15',
         seats: 14,
         totalSeats: 82,
@@ -1618,6 +1658,7 @@ export const parties: Party[] = [
       {
         label: 'Élections régionales d\'Aragon 2026',
         chamber: 'Cortes de Aragón',
+        level: 'regional',
         date: '2026-02-08',
         seats: 14,
         totalSeats: 67,
@@ -1631,6 +1672,7 @@ export const parties: Party[] = [
       {
         label: 'Élections régionales d\'Estrémadure 2025',
         chamber: 'Asamblea de Extremadura',
+        level: 'regional',
         date: '2025-12-21',
         seats: 11,
         totalSeats: 65,
@@ -1712,6 +1754,7 @@ export const parties: Party[] = [
       {
         label: "Élections générales 2026",
         chamber: 'Congreso de los Diputados',
+        level: 'national',
         date: '2026-11-29',
         seats: 0,
         totalSeats: 350,
@@ -1726,6 +1769,7 @@ export const parties: Party[] = [
       {
         label: 'Élections européennes 2024',
         chamber: 'Parlement européen (liste espagnole)',
+        level: 'european',
         date: '2024-06-09',
         seats: 3,
         totalSeats: 61,
@@ -1797,6 +1841,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2026',
         chamber: 'Országgyűlés (Assemblée nationale)',
+        level: 'national',
         date: '2026-04-12',
         seats: 52,
         totalSeats: 199,
@@ -1811,6 +1856,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2022',
         chamber: 'Országgyűlés (Assemblée nationale)',
+        level: 'national',
         date: '2022-04-03',
         seats: 135,
         totalSeats: 199,
@@ -1892,6 +1938,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2026',
         chamber: 'Országgyűlés',
+        level: 'national',
         date: '2026-04-12',
         seats: 6,
         totalSeats: 199,
@@ -1905,6 +1952,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2022',
         chamber: 'Országgyűlés',
+        level: 'national',
         date: '2022-04-03',
         seats: 6,
         totalSeats: 199,
@@ -1977,6 +2025,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2023',
         chamber: 'Eduskunta',
+        level: 'national',
         date: '2023-04-02',
         seats: 46,
         totalSeats: 200,
@@ -1990,6 +2039,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2019',
         chamber: 'Eduskunta',
+        level: 'national',
         date: '2019-04-14',
         seats: 39,
         totalSeats: 200,
@@ -2070,6 +2120,7 @@ export const parties: Party[] = [
       {
         label: 'Élections fédérales 2024',
         chamber: 'Chambre des représentants',
+        level: 'national',
         date: '2024-06-09',
         seats: 20,
         totalSeats: 150,
@@ -2083,6 +2134,7 @@ export const parties: Party[] = [
       {
         label: 'Élections fédérales 2019',
         chamber: 'Chambre des représentants',
+        level: 'national',
         date: '2019-05-26',
         seats: 18,
         totalSeats: 150,
@@ -2164,6 +2216,7 @@ export const parties: Party[] = [
       {
         label: 'Élections fédérales 2023',
         chamber: 'Conseil national',
+        level: 'national',
         date: '2023-10-22',
         seats: 62,
         totalSeats: 200,
@@ -2178,6 +2231,7 @@ export const parties: Party[] = [
       {
         label: 'Élections fédérales 2019',
         chamber: 'Conseil national',
+        level: 'national',
         date: '2019-10-20',
         seats: 53,
         totalSeats: 200,
@@ -2248,6 +2302,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives anticipées 2025',
         chamber: 'Assembleia da República',
+        level: 'national',
         date: '2025-05-18',
         seats: 60,
         totalSeats: 230,
@@ -2262,6 +2317,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2024',
         chamber: 'Assembleia da República',
+        level: 'national',
         date: '2024-03-10',
         seats: 50,
         totalSeats: 230,
@@ -2365,6 +2421,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2023',
         chamber: 'Sejm',
+        level: 'national',
         date: '2023-10-15',
         seats: 194,
         totalSeats: 460,
@@ -2379,6 +2436,7 @@ export const parties: Party[] = [
       {
         label: 'Élections sénatoriales 2023',
         chamber: 'Sénat',
+        level: 'national',
         date: '2023-10-15',
         seats: 34,
         totalSeats: 100,
@@ -2393,6 +2451,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2019',
         chamber: 'Sejm',
+        level: 'national',
         date: '2019-10-13',
         seats: 235,
         totalSeats: 460,
@@ -2476,6 +2535,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2023',
         chamber: 'Sejm',
+        level: 'national',
         date: '2023-10-15',
         seats: 18,
         totalSeats: 460,
@@ -2489,6 +2549,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2019',
         chamber: 'Sejm',
+        level: 'national',
         date: '2019-10-13',
         seats: 11,
         totalSeats: 460,
@@ -2626,6 +2687,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2025',
         chamber: 'Storting',
+        level: 'national',
         date: '2025-09-08',
         seats: 47,
         totalSeats: 169,
@@ -2640,6 +2702,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2021',
         chamber: 'Storting',
+        level: 'national',
         date: '2021-09-13',
         seats: 21,
         totalSeats: 169,
@@ -2710,6 +2773,7 @@ export const parties: Party[] = [
       {
         label: 'Élections sénatoriales 2026',
         chamber: 'Sénat',
+        level: 'national',
         date: '2026-10-09',
         seats: 0,
         totalSeats: 81,
@@ -2724,6 +2788,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2025',
         chamber: 'Chambre des députés',
+        level: 'national',
         date: '2025-10-03',
         seats: 15,
         totalSeats: 200,
@@ -2737,6 +2802,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2021',
         chamber: 'Chambre des députés',
+        level: 'national',
         date: '2021-10-09',
         seats: 20,
         totalSeats: 200,
@@ -2807,6 +2873,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives de juin 2023',
         chamber: 'Vouli ton Ellinon',
+        level: 'national',
         date: '2023-06-25',
         seats: 12,
         totalSeats: 300,
@@ -2820,6 +2887,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives de mai 2023',
         chamber: 'Vouli ton Ellinon',
+        level: 'national',
         date: '2023-05-21',
         seats: 16,
         totalSeats: 300,
@@ -2890,6 +2958,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives de juin 2023',
         chamber: 'Vouli ton Ellinon',
+        level: 'national',
         date: '2023-06-25',
         seats: 10,
         totalSeats: 300,
@@ -2962,6 +3031,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives de juin 2023',
         chamber: 'Vouli ton Ellinon',
+        level: 'national',
         date: '2023-06-25',
         seats: 12,
         totalSeats: 300,
@@ -3032,6 +3102,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2024',
         chamber: 'Chambre des députés',
+        level: 'national',
         date: '2024-12-01',
         seats: 63,
         totalSeats: 331,
@@ -3103,6 +3174,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2024',
         chamber: 'Chambre des députés',
+        level: 'national',
         date: '2024-12-01',
         seats: 28,
         totalSeats: 331,
@@ -3173,6 +3245,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2023',
         chamber: 'Národná rada (Conseil national)',
+        level: 'national',
         date: '2023-09-30',
         seats: 10,
         totalSeats: 150,
@@ -3243,6 +3316,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2023',
         chamber: 'Národná rada (Conseil national)',
+        level: 'national',
         date: '2023-09-30',
         seats: 0,
         totalSeats: 150,
@@ -3314,6 +3388,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2026',
         chamber: 'Folketing',
+        level: 'national',
         date: '2026-03-24',
         seats: 10,
         totalSeats: 179,
@@ -3327,6 +3402,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2022',
         chamber: 'Folketing',
+        level: 'national',
         date: '2022-11-01',
         seats: 14,
         totalSeats: 179,
@@ -3399,6 +3475,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2026',
         chamber: 'Folketing',
+        level: 'national',
         date: '2026-03-24',
         seats: 16,
         totalSeats: 179,
@@ -3413,6 +3490,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2022',
         chamber: 'Folketing',
+        level: 'national',
         date: '2022-11-01',
         seats: 5,
         totalSeats: 179,
@@ -3484,6 +3562,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2026',
         chamber: 'Folketing',
+        level: 'national',
         date: '2026-03-24',
         seats: 4,
         totalSeats: 179,
@@ -3545,6 +3624,7 @@ export const parties: Party[] = [
       {
         label: 'Élection partielle fédérale de Farrer 2026',
         chamber: 'Chambre des représentants',
+        level: 'national',
         date: '2026-05-09',
         seats: 1,
         totalSeats: 150,
@@ -3559,6 +3639,7 @@ export const parties: Party[] = [
       {
         label: "Élection générale d'Australie-Méridionale 2026",
         chamber: "House of Assembly d'Australie-Méridionale",
+        level: 'regional',
         date: '2026-03-21',
         seats: 4,
         totalSeats: 47,
@@ -3573,6 +3654,7 @@ export const parties: Party[] = [
       {
         label: 'Élections fédérales 2025',
         chamber: 'Sénat australien',
+        level: 'national',
         date: '2025-05-03',
         seats: 4,
         totalSeats: 76,
@@ -3586,6 +3668,7 @@ export const parties: Party[] = [
       {
         label: 'Élections fédérales 2022',
         chamber: 'Sénat australien',
+        level: 'national',
         date: '2022-05-21',
         seats: 2,
         totalSeats: 76,
@@ -3655,6 +3738,7 @@ export const parties: Party[] = [
       {
         label: 'Élections fédérales 2025',
         chamber: 'Chambre des communes',
+        level: 'national',
         date: '2025-04-28',
         seats: 0,
         totalSeats: 343,
@@ -3669,6 +3753,7 @@ export const parties: Party[] = [
       {
         label: 'Élections fédérales 2021',
         chamber: 'Chambre des communes',
+        level: 'national',
         date: '2021-09-20',
         seats: 0,
         totalSeats: 338,
@@ -3729,6 +3814,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2024',
         chamber: 'Sabor',
+        level: 'national',
         date: '2024-04-17',
         seats: 14,
         totalSeats: 151,
@@ -3808,6 +3894,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2024',
         chamber: 'Sabor',
+        level: 'national',
         date: '2024-04-17',
         seats: 2,
         totalSeats: 151,
@@ -3822,6 +3909,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2020',
         chamber: 'Sabor',
+        level: 'national',
         date: '2020-07-05',
         seats: 4,
         totalSeats: 151,
@@ -3901,6 +3989,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2026',
         chamber: 'Assemblée nationale (Državni zbor)',
+        level: 'national',
         date: '2026-03-22',
         seats: 28,
         totalSeats: 90,
@@ -3914,6 +4003,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2022',
         chamber: 'Assemblée nationale (Državni zbor)',
+        level: 'national',
         date: '2022-04-24',
         seats: 27,
         totalSeats: 90,
@@ -3983,6 +4073,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2026',
         chamber: 'Assemblée nationale (Narodno sabranie)',
+        level: 'national',
         date: '2026-04-19',
         seats: 12,
         totalSeats: 240,
@@ -3996,6 +4087,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives précédentes',
         chamber: 'Assemblée nationale (Narodno sabranie)',
+        level: 'national',
         date: '2024-10-27',
         seats: 33,
         totalSeats: 240,
@@ -4066,6 +4158,7 @@ export const parties: Party[] = [
       {
         label: 'Élections générales 2026',
         chamber: 'Parlement néo-zélandais',
+        level: 'national',
         date: '2026-11-07',
         seats: 12,
         totalSeats: 130,
@@ -4080,6 +4173,7 @@ export const parties: Party[] = [
       {
         label: 'Élections générales 2023',
         chamber: 'Parlement néo-zélandais',
+        level: 'national',
         date: '2023-10-14',
         seats: 8,
         totalSeats: 123,
@@ -4149,6 +4243,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2023',
         chamber: 'Riigikogu',
+        level: 'national',
         date: '2023-03-05',
         seats: 17,
         totalSeats: 101,
@@ -4163,6 +4258,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2019',
         chamber: 'Riigikogu',
+        level: 'national',
         date: '2019-03-03',
         seats: 19,
         totalSeats: 101,
@@ -4233,6 +4329,7 @@ export const parties: Party[] = [
       {
         label: "Élections législatives 2026",
         chamber: "Saeima",
+        level: 'national',
         date: '2026-10-03',
         seats: 10,
         totalSeats: 100,
@@ -4246,6 +4343,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2022',
         chamber: 'Saeima',
+        level: 'national',
         date: '2022-10-01',
         seats: 13,
         totalSeats: 100,
@@ -4317,6 +4415,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2023',
         chamber: 'Chambre des députés',
+        level: 'national',
         date: '2023-10-08',
         seats: 5,
         totalSeats: 60,
@@ -4389,6 +4488,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2026',
         chamber: 'Chambre des représentants',
+        level: 'national',
         date: '2026-05-24',
         seats: 8,
         totalSeats: 56,
@@ -4403,6 +4503,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2021',
         chamber: 'Chambre des représentants',
+        level: 'national',
         date: '2021-05-30',
         seats: 4,
         totalSeats: 56,
@@ -4474,6 +4575,7 @@ export const parties: Party[] = [
       {
         label: 'Élections municipales de Reykjavik 2026',
         chamber: 'Conseil municipal de Reykjavik',
+        level: 'local',
         date: '2026-05-16',
         seats: 3,
         totalSeats: 23,
@@ -4536,6 +4638,7 @@ export const parties: Party[] = [
       {
         label: 'Élections générales anticipées 2026',
         chamber: 'Chambre des représentants (Shūgiin)',
+        level: 'national',
         date: '2026-02-08',
         seats: 15,
         totalSeats: 465,
@@ -4550,6 +4653,7 @@ export const parties: Party[] = [
       {
         label: 'Élections à la Chambre des conseillers 2025',
         chamber: 'Chambre des conseillers (Sangiin)',
+        level: 'national',
         date: '2025-07-20',
         seats: 14,
         totalSeats: 248,
@@ -4564,6 +4668,7 @@ export const parties: Party[] = [
       {
         label: 'Élections à la Chambre des conseillers 2022',
         chamber: 'Chambre des conseillers (Sangiin)',
+        level: 'national',
         date: '2022-07-10',
         seats: 1,
         totalSeats: 248,
