@@ -10,6 +10,7 @@ import { CONTENT_UPDATED, isoDay } from '@/lib/freshness';
 import PageHeader from '@/components/PageHeader';
 import Cartogram from '@/components/Cartogram';
 import { DotKey, YearTimeline } from '@/components/ElectionTimeline';
+import { ActionStatusBadge, IntentionBadge } from '@/components/ClassificationBadges';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -26,7 +27,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 function HomePageInner() {
   const t = useTranslations('home');
   const tm = useTranslations('methodology');
-  const tp = useTranslations('parties');
   const format = useFormatter();
 
   const perCountry: Record<string, number> = {};
@@ -169,17 +169,17 @@ function HomePageInner() {
           <div className="min-w-0 flex-[1_1_18rem]">
             <p className="smallcaps mb-2 text-muted">{t('axis1')}</p>
             <p className="mb-2 flex flex-wrap gap-2.5">
-              <span className="badge badge-reduction">{tp('intentionReduction')}</span>
-              <span className="badge badge-remigration">{tp('intentionRemigration')}</span>
+              <IntentionBadge classification={{ tag: 'reduction' }} />
+              <IntentionBadge classification={{ tag: 'remigration' }} />
             </p>
             <p className="text-muted">{t('axis1Text')}</p>
           </div>
           <div className="min-w-0 flex-[1_1_18rem]">
             <p className="smallcaps mb-2 text-muted">{t('axis2')}</p>
             <p className="mb-2 flex flex-wrap gap-2.5">
-              <span className="badge badge-programme">{tp('actionProgramme')}</span>
-              <span className="badge badge-mesures">{tp('actionMeasures')}</span>
-              <span className="badge badge-mesures-abrogee">{tp('actionMeasuresRepealed')}</span>
+              <ActionStatusBadge classification={{ tag: 'programme' }} />
+              <ActionStatusBadge classification={{ tag: 'mesures_concretes' }} />
+              <ActionStatusBadge classification={{ tag: 'mesures_concretes_abrogee' }} />
             </p>
             <p className="text-muted">{t('axis2Text')}</p>
           </div>

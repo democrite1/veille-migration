@@ -104,25 +104,39 @@
      (outline or fill, plain, dotted or double rule). "Remigration" never takes
      the accent colour. */
   .badge {
-    @apply inline-flex items-center border px-2.5 py-0.5 font-sans text-sm leading-snug tracking-[0.03em];
+    @apply inline-flex items-baseline gap-1.5 border px-2.5 py-0.5 font-sans text-sm leading-snug tracking-[0.03em] text-ink;
+  }
+  /* The criterion, before the value: "Intention : remigration". */
+  .badge-key {
+    @apply text-muted;
+    font-variant-caps: all-small-caps;
+  }
+  .badge-key::after {
+    content: '\00a0:';
+  }
+  :lang(en) .badge-key::after {
+    content: ':';
   }
   .badge-reduction {
-    @apply border-muted bg-transparent text-ink;
+    @apply border-muted bg-transparent;
   }
+  /* A heavier rule, not a fill: a filled grey badge read as a disabled button. */
   .badge-remigration {
-    @apply border-muted bg-muted text-paper;
+    @apply border-2 border-ink bg-transparent px-2 py-px font-semibold;
   }
   .badge-programme {
-    @apply border-dashed border-muted bg-transparent text-ink;
+    @apply border-dashed border-muted bg-transparent;
   }
   .badge-mesures {
-    @apply border-[3px] border-double border-ink bg-transparent px-2 py-0 text-ink;
+    @apply border-[3px] border-double border-ink bg-transparent px-2 py-0;
   }
   .badge-mesures-abrogee {
-    @apply border-dashed border-muted bg-transparent text-muted line-through decoration-1;
+    @apply border-dashed border-muted bg-transparent text-muted;
   }
+  /* Rounded, so the electoral status is not mistaken for a classification
+     (and no longer underlined like a link). */
   .badge-status {
-    @apply border-0 border-b border-ink px-1;
+    @apply rounded-full border-ink px-3;
   }
   /* Neutral labels (country, level) and filters. */
   .tag {

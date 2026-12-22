@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
+import { Link } from '@/i18n/navigation';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { getPartyBySlug, getParties } from '@/lib/queries';
 import type { Party } from '@/data/types';
@@ -84,6 +85,11 @@ function PartyPageInner({ party }: { party: Party }) {
           <IntentionBadge classification={party.intention} />
           <ActionStatusBadge classification={party.actionStatus} />
         </div>
+        <p className="mt-2 text-sm">
+          <Link href={{ pathname: '/methodologie', hash: 'grille' }} className="text-accent underline underline-offset-2">
+            {t('badge.legend')}
+          </Link>
+        </p>
         {checked ? (
           <p className="mt-4 text-sm text-muted">
             {t.rich('lastCheckedRich', { date: () => day(checked) })}
