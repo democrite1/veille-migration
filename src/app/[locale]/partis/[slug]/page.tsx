@@ -11,6 +11,7 @@ import {
 } from '@/components/ClassificationBadges';
 import SourceCite from '@/components/SourceCite';
 import CountryBanner from '@/components/CountryBanner';
+import SeatPie from '@/components/SeatPie';
 import { setRequestLocale } from 'next-intl/server';
 import { pageMetadata } from '@/lib/metadata';
 import { isoDay, lastChecked } from '@/lib/freshness';
@@ -70,6 +71,7 @@ function PartyPageInner({ party }: { party: Party }) {
   const checked = lastChecked(party);
   const day = (d: string) => <time dateTime={d}>{format.dateTime(isoDay(d), { dateStyle: 'medium' })}</time>;
   const pct = (v: number) => format.number(v / 100, { style: 'percent', maximumFractionDigits: 2 });
+  const share = (seats: number, total: number) => format.number(seats / total, { style: 'percent', maximumFractionDigits: 1 });
   const eu = party.europeanRepresentation;
   const history = party.electoralHistory ?? [];
   const firstRef = 1;
@@ -114,35 +116,27 @@ function PartyPageInner({ party }: { party: Party }) {
         >
           <p className="mb-4 text-sm text-muted">{t('historyIntro')}</p>
           <figure className="m-0">
-            <div aria-hidden="true" className="num flex justify-between border-b border-ink pb-1 font-sans text-xs text-muted">
-              <span>0 %</span>
-              <span>25</span>
-              <span>50</span>
-              <span>75</span>
-              <span>100 %</span>
-            </div>
-            <ol className="m-0 list-none p-0">
+            <ol className="m-0 list-none border-t border-ink p-0">
               {history.map((r, i) => (
-                <li key={i} className="border-b border-line py-3">
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                    <span className="font-semibold">
-                      {r.label}
-                      <Ref n={firstRef + 1 + i} />
-                    </span>
-                    <span className="text-sm text-muted">{day(r.date)}</span>
+                <li key={i} className="flex gap-4 border-b border-line py-3">
+                  <SeatPie seats={r.seats} total={r.totalSeats} />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                      <span className="font-semibold">
+                        {r.label}
+                        <Ref n={firstRef + 1 + i} />
+                      </span>
+                      <span className="text-sm text-muted">{day(r.date)}</span>
+                    </div>
+                    <div className="num flex flex-wrap justify-between gap-x-4 font-sans text-sm">
+                      <span className="text-muted">{r.chamber}</span>
+                      <span>
+                        {t('seats', { seats: r.seats, total: r.totalSeats, share: share(r.seats, r.totalSeats) })}
+                        {r.votePercent != null ? ` · ${t('votes', { pct: pct(r.votePercent) })}` : ''}
+                      </span>
+                    </div>
+                    {r.source.note ? <p className="mt-1 text-sm italic text-muted">{r.source.note}</p> : null}
                   </div>
-                  <div className="relative my-2 h-2 border-l border-ink">
-                    <span className="absolute left-0 top-0 h-2 bg-accent" style={{ width: `${Math.min(100, (r.seats / r.totalSeats) * 100)}%` }} />
-                    <span className="absolute left-1/2 top-[-4px] h-4 border-l border-dashed border-muted" />
-                  </div>
-                  <div className="num flex flex-wrap justify-between gap-x-4 font-sans text-sm">
-                    <span className="text-muted">{r.chamber}</span>
-                    <span>
-                      {t('seats', { seats: r.seats, total: r.totalSeats })}
-                      {r.votePercent != null ? ` · ${t('votes', { pct: pct(r.votePercent) })}` : ''}
-                    </span>
-                  </div>
-                  {r.source.note ? <p className="mt-1 text-sm italic text-muted">{r.source.note}</p> : null}
                 </li>
               ))}
             </ol>
@@ -167,16 +161,14 @@ function PartyPageInner({ party }: { party: Party }) {
           {eu ? (
             <div className="mb-6">
               <p className="smallcaps mb-1 text-muted">{t('europeanParliament')}</p>
-              {eu.totalCountryMeps ? (
-                <div aria-hidden="true" className="relative my-2 h-2 max-w-md border-l border-ink">
-                  <span className="absolute left-0 top-0 h-2 bg-accent" style={{ width: `${(eu.meps / eu.totalCountryMeps) * 100}%` }} />
-                </div>
-              ) : null}
+              <div className="flex items-center gap-4">
+              {eu.totalCountryMeps ? <SeatPie seats={eu.meps} total={eu.totalCountryMeps} /> : null}
               <p className="num font-sans">
                 {eu.totalCountryMeps ? t('mepsOfTotal', { count: eu.meps, total: eu.totalCountryMeps }) : t('meps', { count: eu.meps })}
                 {eu.europeanGroup ? ` — ${t('europeanGroup', { group: eu.europeanGroup })}` : ''}
                 <Ref n={firstRef + history.length + 1} />
               </p>
+              </div>
               {eu.source.note ? <p className="mt-1 text-sm italic text-muted">{eu.source.note}</p> : null}
             </div>
           ) : null}
