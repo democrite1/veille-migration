@@ -26,7 +26,7 @@
     "mapLegend": "Partis suivis par pays :",
     "mapThreePlus": "3 et plus",
     "mapNone": "aucun à ce jour",
-    "mapCaption": "Fig. 1 — Cartogramme : un carré par pays du périmètre, placé selon sa position approximative.",
+    "mapCaption": "Fig. 1 — Cartogramme : un carré par pays du périmètre, placé selon sa position approximative. Cliquez sur un pays pour voir ses partis.",
     "calendarTitle": "Calendrier électoral {year}",
     "calendarIntro": "{count, plural, one {# scrutin suivi} other {# scrutins suivis}} en {year}, nationaux, régionaux, locaux et partiels. Les scrutins proches dans le temps sont empilés.",
     "timelineLabel": "Frise chronologique des {count} scrutins suivis en {year}",

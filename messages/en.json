@@ -26,7 +26,7 @@
     "mapLegend": "Parties tracked per country:",
     "mapThreePlus": "3 or more",
     "mapNone": "none yet",
-    "mapCaption": "Fig. 1 — Cartogram: one square per country in scope, placed by its approximate position.",
+    "mapCaption": "Fig. 1 — Cartogram: one square per country in scope, placed by its approximate position. Click a country to see its parties.",
     "calendarTitle": "{year} election calendar",
     "calendarIntro": "{count, plural, one {# election} other {# elections}} tracked in {year}: national, regional, local and by-elections. Elections close in time are stacked.",
     "timelineLabel": "Timeline of the {count} elections tracked in {year}",
