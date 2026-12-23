@@ -275,11 +275,12 @@ export const parties: Party[] = [
     positioning: 'Droite radicale, national-conservateur',
     electoralStatus: 'opposition',
     electoralStatusDetail:
-      "Deuxième force politique du Bundestag depuis les élections fédérales du 23 février 2025 (20,8% des voix, 152 sièges). Coprésidence de groupe : Alice Weidel et Tino Chrupalla. Aucun parti n'accepte de coalition avec l'AfD au niveau fédéral (« Brandmauer »). En 2026, le parti est arrivé en tête de deux élections régionales, en Saxe-Anhalt (43,8 %) et en Mecklembourg-Poméranie-Occidentale (38,2 %), sans accéder au pouvoir dans aucun Land.",
+      "Deuxième force politique du Bundestag depuis les élections fédérales du 23 février 2025 (20,8% des voix, 152 sièges). Coprésidence de groupe : Alice Weidel et Tino Chrupalla. Aucun parti n'accepte de coalition avec l'AfD au niveau fédéral (« Brandmauer »). En 2026, le parti est arrivé en tête de deux élections régionales, en Saxe-Anhalt (43,8 %) et en Mecklembourg-Poméranie-Occidentale (38,2 %) ; il gouverne la Saxe-Anhalt depuis le 8 décembre 2026, son premier Land.",
     electoralStatusSource: {
       name: 'Die Bundeswahlleiterin — résultat définitif Bundestagswahl 2025',
       url: 'https://www.bundeswahlleiterin.de/info/presse/mitteilungen/bundestagswahl-2025/29_25_endgueltiges-ergebnis.html',
-      accessedOn: '2026-08-18',
+      accessedOn: '2026-12-23',
+      note: "Chiffres fédéraux revérifiés le 2026-12-23. Gouvernement de Saxe-Anhalt : The Guardian, « Far-right politician elected as German state premier for first time since 1945 », 8 décembre 2026 (https://www.theguardian.com/world/2026/dec/08/far-right-afd-ulrich-siegmund-elected-germany-saxony-anhalt), consulté le 2026-12-23.",
     },
     officialWebsite: 'https://www.afd.de',
     socialAccounts: [
@@ -352,7 +353,15 @@ export const parties: Party[] = [
           name: 'ZDFheute — Wahl in Sachsen-Anhalt: AfD liegt klar vor CDU',
           url: 'https://www.zdfheute.de/politik/deutschland/landtagswahl-sachsen-anhalt-wahlergebnisse-cdu-afd-schulze-siegmund-100.html',
           accessedOn: '2026-09-10',
-          note: "Meilleur score régional de l'histoire du parti ; à 3 sièges seulement de la majorité absolue (42), mais toujours écartée du pouvoir par le refus de tout autre parti de gouverner avec elle.",
+          note: "Meilleur score régional de l'histoire du parti ; à 3 sièges seulement de la majorité absolue (42).",
+        },
+        government: {
+          summary: "Au pouvoir dans le Land depuis le 8 décembre 2026 : Ulrich Siegmund est le premier ministre-président issu de l'AfD. Il a été élu par le Landtag au second tour, à bulletin secret, avec la majorité absolue des voix, ce qui supposait au moins trois voix venues d'autres groupes que le sien.",
+          source: {
+            name: 'The Guardian — Far-right politician elected as German state premier for first time since 1945',
+            url: 'https://www.theguardian.com/world/2026/dec/08/far-right-afd-ulrich-siegmund-elected-germany-saxony-anhalt',
+            accessedOn: '2026-12-23',
+          },
         },
       },
       {

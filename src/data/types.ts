@@ -105,6 +105,8 @@ export interface ElectoralResult {
   totalSeats: number; // size of the assembly, so dominance is legible at a glance
   votePercent?: number;
   source: Source;
+  /** The party's place in the executive formed after this election, when it governs (lot 5). */
+  government?: { summary: string; source: Source };
 }
 
 /** European Parliament representation, tracked separately from national assemblies. */

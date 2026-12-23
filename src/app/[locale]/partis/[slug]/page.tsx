@@ -127,7 +127,8 @@ function PartyPageInner({ party }: { party: Party }) {
         {t.rich('heldOn', { date: () => day(r.date) })}
       </span>,
     ],
-    sources: [r.source],
+    note: r.government?.summary,
+    sources: r.government ? [r.source, r.government.source] : [r.source],
   });
   // Elected officials counted in the profile's local presence: a pie when the
   // whole is sourced too (communes, regional seats), a bare count otherwise.
