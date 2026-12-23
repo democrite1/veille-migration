@@ -23,6 +23,36 @@ export interface Correction {
 
 export const corrections: Correction[] = [
   {
+    id: '2026-12-23-vox-gouvernements-regionaux',
+    date: '2026-12-23',
+    kind: 'correction',
+    page: '/partis/vox',
+    summary: {
+      fr: "Vox : la fiche indiquait que le parti siégeait au gouvernement de Castille-et-León « depuis 2022 », en ne citant que la page d'accueil d'El País. Vox a quitté le 11 juillet 2024 tous ses gouvernements régionaux, Castille-et-León comprise, avant d'y revenir en 2026 en Estrémadure, en Aragon et en Castille-et-León.",
+      en: "Vox: the entry said the party had sat in the government of Castile and León \"since 2022\", citing only El País's home page. On 11 July 2024 Vox left all its regional governments, Castile and León included, before returning in 2026 in Extremadura, Aragon and Castile and León.",
+    },
+    source: {
+      name: "El Debate — Vox pierde cuatro vicepresidencias, once consejerías e influencia sobre 11,5 millones de españoles",
+      url: 'https://www.eldebate.com/espana/20240711/vox-pierde-cuatro-vicepresidencias-once-consejerias-abandonar-gobiernos-pp_212495.html',
+      accessedOn: '2026-12-23',
+    },
+  },
+  {
+    id: '2026-12-23-bsw-mesures-regionales',
+    date: '2026-12-23',
+    kind: 'reclassement',
+    page: '/partis/bsw',
+    summary: {
+      fr: "BSW : le statut d'action passe de « programme » à « mesures concrètes », en application de la règle sur les gouvernements régionaux précisée le même jour. La fiche indiquait que les mesures adoptées dans les Länder n'avaient pas été examinées. En Thuringe, le gouvernement CDU–BSW–SPD, où le BSW détenait trois ministères jusqu'en septembre 2026, a ouvert en août 2025 le premier centre de rétention administrative du Land, à Arnstadt, toujours en service.",
+      en: "BSW: the action status moves from \"programme\" to \"concrete measures\", applying the rule on regional governments clarified the same day. The entry said that measures adopted in the states had not been examined. In Thuringia, the CDU–BSW–SPD government, in which the BSW held three ministries until September 2026, opened the state's first immigration detention centre, in Arnstadt, in August 2025; it is still in operation.",
+    },
+    source: {
+      name: "Ministère de la Justice, des Migrations et de la Protection des consommateurs de Thuringe — Abschiebungshaft hat Priorität",
+      url: 'https://justiz.thueringen.de/aktuelles/veranstaltungen/detailseite/abschiebungshaft-hat-prioritaet',
+      accessedOn: '2026-12-23',
+    },
+  },
+  {
     id: '2026-12-23-fr-legislatives',
     date: '2026-12-23',
     kind: 'correction',

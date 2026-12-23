@@ -14,7 +14,6 @@ export const SOURCE_NAMES_EN: Pair[] = [
   ["Die Bundeswahlleiterin — résultat définitif Bundestagswahl 2025", "Die Bundeswahlleiterin — final result, Bundestagswahl 2025"],
   ["The PopuList 4.0 — entrée « Alternative für Deutschland » (Allemagne)", "The PopuList 4.0 — entry \"Alternative für Deutschland\" (Germany)"],
   ["The PopuList 4.0 — entrée « Bündnis Sahra Wagenknecht » (Allemagne)", "The PopuList 4.0 — entry \"Bündnis Sahra Wagenknecht\" (Germany)"],
-  ["Bundestag — registre DIP", "Bundestag — DIP register"],
   ["The PopuList 4.0 — entrée « Brexit Party / Reform » (Royaume-Uni)", "The PopuList 4.0 — entry \"Brexit Party / Reform\" (United Kingdom)"],
   ["Reform UK — Our Contract with You (programme des élections générales de 2024)", "Reform UK — Our Contract with You (2024 general election programme)"],
   ["UK Parliament — Rupert Lowe, fiche de député", "UK Parliament — Rupert Lowe, MP profile"],
@@ -122,4 +121,6 @@ export const SOURCE_NAMES_EN: Pair[] = [
   ["Parlement européen — résultats des élections européennes 2024, Luxembourg", "European Parliament — 2024 European election results, Luxembourg"],
   ["Parlement européen — résultats des élections européennes 2024, Chypre", "European Parliament — 2024 European election results, Cyprus"],
   ["Wikipédia — Élections régionales françaises de 2021", "Wikipedia (French) — 2021 French regional elections"],
+  ["Ministère de la Justice, des Migrations et de la Protection des consommateurs de Thuringe — Abschiebungshaft hat Priorität", "Thuringian Ministry of Justice, Migration and Consumer Protection — Abschiebungshaft hat Priorität"],
+  ["El Debate — Vox pierde cuatro vicepresidencias, once consejerías e influencia sobre 11,5 millones de españoles", "El Debate — Vox pierde cuatro vicepresidencias, once consejerías e influencia sobre 11,5 millones de españoles"],
 ];
