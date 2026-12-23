@@ -128,7 +128,7 @@ function PartyPageInner({ party }: { party: Party }) {
       </span>,
     ],
     note: r.government?.summary,
-    sources: r.government ? [r.source, r.government.source] : [r.source],
+    sources: !r.government ? [r.source] : r.government.source.url === r.source.url ? [r.government.source] : [r.source, r.government.source],
   });
   // Elected officials counted in the profile's local presence: a pie when the
   // whole is sourced too (communes, regional seats), a bare count otherwise.
@@ -146,6 +146,7 @@ function PartyPageInner({ party }: { party: Party }) {
     lines: [of && withTotal ? withTotal(n, of) : bare(n)],
     sources: of && local?.totalsSource ? [local.source, local.totalsSource] : local ? [local.source] : [],
   });
+  const euVote = latest(['european'])[0];
   const nowGroups: { level: ResultLevel; items: NowItem[] }[] = [
     { level: 'national' as const, items: latest(['national']).map(resultItem) },
     {
@@ -161,8 +162,18 @@ function PartyPageInner({ party }: { party: Party }) {
                   ? t('mepsOfTotalShare', { count: eu.meps, total: eu.totalCountryMeps, share: share(eu.meps, eu.totalCountryMeps) })
                   : t('meps', { count: eu.meps }),
                 ...(eu.europeanGroup ? [t('europeanGroup', { group: eu.europeanGroup })] : []),
+                // The party's own list at the last European election, when it ran (lot 5).
+                ...(euVote?.votePercent != null ? [t('votes', { pct: pct(euVote.votePercent) })] : []),
+                ...(euVote
+                  ? [
+                      <span key="when" className="text-muted">
+                        {t.rich('heldOn', { date: () => day(euVote.date) })}
+                      </span>,
+                    ]
+                  : []),
               ],
-              sources: [eu.source],
+              // One note when both figures come from the same results page.
+              sources: !euVote ? [eu.source] : euVote.source.url === eu.source.url ? [euVote.source] : [eu.source, euVote.source],
               note: eu.source.note && prose(eu.source.note),
             },
           ]

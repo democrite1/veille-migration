@@ -117,4 +117,8 @@ export const SOURCE_NAMES_EN: Pair[] = [
   ["Chancellerie fédérale — Nationalratswahlen 2027", "Swiss Federal Chancellery — Nationalratswahlen 2027"],
   ["OFGL / DGCL — Annexe 6 : le périmètre des communes et des EPCI au 1er janvier 2026", "OFGL / DGCL — Annex 6: communes and inter-municipal bodies on 1 January 2026"],
   ["Wikipédia — Prochaines élections législatives françaises", "Wikipedia (French) — Next French legislative elections"],
+  ["Parlement européen — résultats des élections européennes 2024, Allemagne", "European Parliament — 2024 European election results, Germany"],
+  ["Parlement européen — résultats des élections européennes 2024, Estonie", "European Parliament — 2024 European election results, Estonia"],
+  ["Parlement européen — résultats des élections européennes 2024, Luxembourg", "European Parliament — 2024 European election results, Luxembourg"],
+  ["Parlement européen — résultats des élections européennes 2024, Chypre", "European Parliament — 2024 European election results, Cyprus"],
 ];
