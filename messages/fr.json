@@ -197,7 +197,7 @@
   },
   "elections": {
     "title": "Suivi électoral",
-    "intro": "Élections nationales, régionales, locales et partielles, tous niveaux confondus.",
+    "intro": "Élections nationales, régionales, locales et partielles, tous niveaux confondus : les résultats connus et les scrutins des douze prochains mois.",
     "level": {
       "national": "National",
       "regional": "Régional",
@@ -225,14 +225,18 @@
     "legendUpcoming": "à venir ({count})",
     "legendScale": "une graduation par année civile",
     "timelineCaption": "Fig. 1 — Les {count} scrutins suivis, par niveau et par date.",
-    "listTitle": "Tous les scrutins, des échéances à venir aux plus anciens",
+    "listTitle": "Résultats, du scrutin le plus récent au plus ancien",
     "pieKey": "Camemberts des sièges :",
     "pieRemigration": "partis suivis classés remigration",
     "pieReduction": "partis suivis classés réduction",
     "pieOthers": "autres sièges",
     "partySeats": "{seats, plural, one {# siège} other {# sièges}} ({share})",
     "votes": "{pct} des voix",
-    "otherSeats": "{count, plural, one {# autre siège} other {# autres sièges}} ({share})"
+    "otherSeats": "{count, plural, one {# autre siège} other {# autres sièges}} ({share})",
+    "listTitleUpcoming": "Scrutins des douze prochains mois",
+    "listFilter": "Scrutins à afficher",
+    "showResults": "{count, plural, one {Résultat connu (#)} other {Résultats connus (#)}}",
+    "showUpcoming": "À venir ({count})"
   },
   "legislation": {
     "title": "Suivi législatif",

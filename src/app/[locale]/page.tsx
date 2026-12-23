@@ -7,7 +7,7 @@ import { elections } from '@/data/elections';
 import { localize } from '@/data/i18n';
 import { legislation } from '@/data/legislation';
 import { SOURCE_KINDS, sourceBreakdown } from '@/lib/sourceStats';
-import { CONTENT_UPDATED, isoDay } from '@/lib/freshness';
+import { CONTENT_UPDATED, isoDay, monthStart, UPCOMING_UNTIL } from '@/lib/freshness';
 import PageHeader from '@/components/PageHeader';
 import Cartogram from '@/components/Cartogram';
 import { DotKey, WindowTimeline } from '@/components/ElectionTimeline';
@@ -36,13 +36,8 @@ function HomePageInner() {
   for (const p of parties) perCountry[p.countryCode] = (perCountry[p.countryCode] ?? 0) + 1;
   const sources = sourceBreakdown();
   // Fig. 2 window: six months back, twelve ahead (lot 5, G4).
-  const shift = (months: number) => {
-    const d = isoDay(`${CONTENT_UPDATED.slice(0, 7)}-01`);
-    d.setUTCMonth(d.getUTCMonth() + months);
-    return d.toISOString().slice(0, 10);
-  };
-  const windowFrom = shift(-6);
-  const windowTo = shift(13);
+  const windowFrom = monthStart(CONTENT_UPDATED, -6);
+  const windowTo = UPCOMING_UNTIL;
   const recent = elections.filter((e) => e.date >= windowFrom && e.date <= CONTENT_UPDATED).length;
   const coming = elections.filter((e) => e.date > CONTENT_UPDATED && e.date < windowTo).length;
   const count = (f: (p: (typeof parties)[number]) => boolean) => parties.filter(f).length;

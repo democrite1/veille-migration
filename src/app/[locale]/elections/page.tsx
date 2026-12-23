@@ -10,7 +10,7 @@ import SourceCite from '@/components/SourceCite';
 import FlagIcon from '@/components/FlagIcon';
 import PageHeader from '@/components/PageHeader';
 import { DotKey, LaneTimeline } from '@/components/ElectionTimeline';
-import { CONTENT_UPDATED, isoDay } from '@/lib/freshness';
+import { CONTENT_UPDATED, isoDay, isShownUpcoming } from '@/lib/freshness';
 import { countryName } from '@/lib/scope';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -19,13 +19,23 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageMetadata({ locale, path: '/elections', title: t('title'), description: t('intro') });
 }
 
-export default async function ElectionsPage({ params }: { params: Promise<{ locale: string }> }) {
+type View = 'results' | 'upcoming';
+
+export default async function ElectionsPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const sorted = await getElections(locale);
+  const view: View = (await searchParams).show === 'upcoming' ? 'upcoming' : 'results';
+  // Past elections, plus those of the coming twelve months (lot 5).
+  const sorted = (await getElections(locale)).filter((e) => e.status !== 'a_venir' || isShownUpcoming(e));
   const parties = await getParties(locale);
   const results = Object.fromEntries(sorted.map((e) => [e.id, trackedResults(e, parties)]));
-  return <ElectionsPageInner sorted={sorted} results={results} />;
+  return <ElectionsPageInner sorted={sorted} results={results} view={view} />;
 }
 
 /** One assembly: the pie and, beside it, every slice named with its figures (lot 5, G5). */
@@ -65,12 +75,23 @@ function Chamber({ c }: { c: ChamberResult }) {
   );
 }
 
-function ElectionsPageInner({ sorted, results }: { sorted: Awaited<ReturnType<typeof getElections>>; results: Record<string, ChamberResult[]> }) {
+function ElectionsPageInner({
+  sorted,
+  results,
+  view,
+}: {
+  sorted: Awaited<ReturnType<typeof getElections>>;
+  results: Record<string, ChamberResult[]>;
+  view: View;
+}) {
   const t = useTranslations('elections');
   const tc = useTranslations('common');
   const format = useFormatter();
   const locale = useLocale();
   const upcoming = sorted.filter((e) => e.status === 'a_venir').length;
+  // Results newest first; upcoming soonest first.
+  const listed =
+    view === 'upcoming' ? sorted.filter((e) => e.status === 'a_venir').reverse() : sorted.filter((e) => e.status !== 'a_venir');
 
   return (
     <div>
@@ -102,7 +123,19 @@ function ElectionsPageInner({ sorted, results }: { sorted: Awaited<ReturnType<ty
       </section>
 
       <section aria-labelledby="h-list" className="card">
-        <h2 id="h-list" className="h-section mb-2">{t('listTitle')}</h2>
+        <h2 id="h-list" className="h-section mb-2">{view === 'upcoming' ? t('listTitleUpcoming') : t('listTitle')}</h2>
+        <nav aria-label={t('listFilter')} className="mb-4 flex flex-wrap gap-2">
+          <Link href={{ pathname: '/elections', hash: 'h-list' }} className={`chip ${view === 'results' ? 'chip-active' : ''}`} aria-current={view === 'results' ? 'page' : undefined}>
+            {t('showResults', { count: sorted.length - upcoming })}
+          </Link>
+          <Link
+            href={{ pathname: '/elections', query: { show: 'upcoming' }, hash: 'h-list' }}
+            className={`chip ${view === 'upcoming' ? 'chip-active' : ''}`}
+            aria-current={view === 'upcoming' ? 'page' : undefined}
+          >
+            {t('showUpcoming', { count: upcoming })}
+          </Link>
+        </nav>
         <p className="legend mb-4">
           <span>{t('pieKey')}</span>
           <span className="inline-flex items-center gap-1.5">
@@ -119,7 +152,7 @@ function ElectionsPageInner({ sorted, results }: { sorted: Awaited<ReturnType<ty
           </span>
         </p>
         <ol className="m-0 list-none p-0">
-          {sorted.map((e) => (
+          {listed.map((e) => (
             <li key={e.id} id={e.id} className="election-item scroll-mt-6 grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 first:border-t-0 lg:grid-cols-[9rem_minmax(0,1fr)_16rem]">
               <div>
                 <p>

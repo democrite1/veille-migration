@@ -197,7 +197,7 @@
   },
   "elections": {
     "title": "Electoral tracker",
-    "intro": "National, regional, local and by-elections, all levels.",
+    "intro": "National, regional, local and by-elections at every level: known results and the elections of the next twelve months.",
     "level": {
       "national": "National",
       "regional": "Regional",
@@ -225,14 +225,18 @@
     "legendUpcoming": "upcoming ({count})",
     "legendScale": "one tick per calendar year",
     "timelineCaption": "Fig. 1 — The {count} elections tracked, by level and date.",
-    "listTitle": "All elections, from upcoming to oldest",
+    "listTitle": "Results, from the most recent election to the oldest",
     "pieKey": "Seat pies:",
     "pieRemigration": "tracked parties classed remigration",
     "pieReduction": "tracked parties classed reduction",
     "pieOthers": "other seats",
     "partySeats": "{seats, plural, one {# seat} other {# seats}} ({share})",
     "votes": "{pct} of the vote",
-    "otherSeats": "{count, plural, one {# other seat} other {# other seats}} ({share})"
+    "otherSeats": "{count, plural, one {# other seat} other {# other seats}} ({share})",
+    "listTitleUpcoming": "Elections in the next twelve months",
+    "listFilter": "Elections to show",
+    "showResults": "{count, plural, one {Known result (#)} other {Known results (#)}}",
+    "showUpcoming": "Upcoming ({count})"
   },
   "legislation": {
     "title": "Legislative tracker",

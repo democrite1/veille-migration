@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { useFormatter, useLocale } from 'next-intl';
 import type { Election } from '@/data/types';
-import { isoDay } from '@/lib/freshness';
+import { isoDay, monthStart } from '@/lib/freshness';
 import { countryName } from '@/lib/scope';
 
 const W = 1000;
@@ -25,7 +25,7 @@ function DotLink({ e, x, y, children }: { e: Election; x: number; y: number; chi
   const locale = useLocale();
   const name = `${countryName(e.countryCode, locale)} — ${e.scopeName} — ${format.dateTime(isoDay(e.date), { dateStyle: 'long' })}`;
   return (
-    <a href={`/${locale}/elections#${e.id}`} className="timeline-dot">
+    <a href={`/${locale}/elections${e.status === 'a_venir' ? '?show=upcoming' : ''}#${e.id}`} className="timeline-dot">
       <title>{name}</title>
       <circle cx={x} cy={y} r={11} fill="transparent" />
       <Dot x={x} y={y} upcoming={e.status === 'a_venir'} />
@@ -33,13 +33,6 @@ function DotLink({ e, x, y, children }: { e: Election; x: number; y: number; chi
     </a>
   );
 }
-
-/** First day of the month `delta` months away from `iso`'s month. */
-const monthStart = (iso: string, delta: number) => {
-  const d = new Date(`${iso.slice(0, 7)}-01T12:00:00Z`);
-  d.setUTCMonth(d.getUTCMonth() + delta);
-  return d.toISOString().slice(0, 10);
-};
 
 /**
  * A rolling window on a single axis (home page, Fig. 2; lot 5, G4): from the
