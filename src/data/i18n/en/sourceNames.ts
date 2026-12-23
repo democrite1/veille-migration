@@ -116,4 +116,5 @@ export const SOURCE_NAMES_EN: Pair[] = [
   ["Service-Public.fr — Les dates de l'élection présidentielle de 2027 sont annoncées", "Service-Public.fr — The dates of the 2027 presidential election are announced"],
   ["Chancellerie fédérale — Nationalratswahlen 2027", "Swiss Federal Chancellery — Nationalratswahlen 2027"],
   ["OFGL / DGCL — Annexe 6 : le périmètre des communes et des EPCI au 1er janvier 2026", "OFGL / DGCL — Annex 6: communes and inter-municipal bodies on 1 January 2026"],
+  ["Wikipédia — Prochaines élections législatives françaises", "Wikipedia (French) — Next French legislative elections"],
 ];

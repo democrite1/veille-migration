@@ -23,6 +23,21 @@ export interface Correction {
 
 export const corrections: Correction[] = [
   {
+    id: '2026-12-23-fr-legislatives',
+    date: '2026-12-23',
+    kind: 'correction',
+    page: '/elections',
+    summary: {
+      fr: "France : le suivi électoral annonçait des élections législatives vers le 1er juin 2027, « échéance normale de la 17e législature ». Cette Assemblée a été élue en juillet 2024 après la dissolution du 9 juin 2024 ; sauf nouvelle dissolution, son mandat court jusqu'en juin 2029, avec un premier tour au plus tard le 17 juin 2029.",
+      en: "France: the election tracker announced a legislative election around 1 June 2027, \"the normal end of the 17th legislature\". This Assembly was elected in July 2024 after the dissolution of 9 June 2024; barring another dissolution, its term runs until June 2029, with a first round on 17 June 2029 at the latest.",
+    },
+    source: {
+      name: 'Wikipédia — Prochaines élections législatives françaises',
+      url: 'https://fr.wikipedia.org/wiki/Prochaines_%C3%A9lections_l%C3%A9gislatives_fran%C3%A7aises',
+      accessedOn: '2026-12-23',
+    },
+  },
+  {
     id: '2026-12-15-bg-gouvernement',
     date: '2026-12-15',
     kind: 'correction',

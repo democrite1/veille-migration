@@ -742,20 +742,21 @@ export const elections: Election[] = [
     },
   },
   {
-    id: 'fr-legislatives-2027',
+    id: 'fr-legislatives-2029',
     countryCode: 'FR',
     level: 'national',
     scopeName: 'Élections législatives (Assemblée nationale)',
     mandateDuration: '5 ans',
     powers:
-      "Vote de la loi, contrôle du gouvernement, budget. Échéance normale de la 17e législature, sauf dissolution anticipée par le Président de la République (possible à tout moment sous la Ve République).",
-    date: '2027-06-01',
+      "Vote de la loi, contrôle du gouvernement, budget. Fin normale de la 17e législature, élue en juillet 2024 après la dissolution du 9 juin 2024, sauf nouvelle dissolution par le président de la République.",
+    date: '2029-06-17',
     status: 'a_venir',
+    totalSeats: 577,
     source: {
-      name: 'Assemblée nationale',
-      url: 'https://www.assemblee-nationale.fr',
-      accessedOn: '2026-08-18',
-      note: 'Date indicative de fin de législature ; une dissolution peut avancer cette échéance.',
+      name: 'Wikipédia — Prochaines élections législatives françaises',
+      url: 'https://fr.wikipedia.org/wiki/Prochaines_%C3%A9lections_l%C3%A9gislatives_fran%C3%A7aises',
+      accessedOn: '2026-12-23',
+      note: "Date limite : premier tour au plus tard le 17 juin 2029, second tour le 24 juin 2029. Une dissolution peut avancer cette échéance.",
     },
   },
   {
