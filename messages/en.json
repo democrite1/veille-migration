@@ -95,7 +95,8 @@
       "opposition": "in opposition",
       "extra": "outside parliament",
       "statusHelp": "The party's place at national level: in government, in the parliamentary opposition, or with no seat in the national parliament.",
-      "legend": "How to read these labels"
+      "legend": "How to read these labels",
+      "seeAll": "see all the parties concerned"
     },
     "sectionIntention": "Intention: position on immigration",
     "sectionAction": "Action: implementation",
@@ -120,7 +121,11 @@
     "regionalCouncillors": "{count, plural, one {# regional councillor} other {# regional councillors}}",
     "mayorsTitle": "Mayors",
     "heldOn": "Election of <date></date>",
-    "breadcrumb": "Breadcrumb"
+    "breadcrumb": "Breadcrumb",
+    "filterCountries": "Filter by country",
+    "filterBadges": "Filter by classification",
+    "filterCount": "{count, plural, one {# party} other {# parties}} of {total}",
+    "filterClear": "Clear filters"
   },
   "methodology": {
     "title": "Methodology",

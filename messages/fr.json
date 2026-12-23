@@ -95,7 +95,8 @@
       "opposition": "dans l'opposition",
       "extra": "hors parlement",
       "statusHelp": "Place du parti au niveau national : au gouvernement, dans l’opposition parlementaire ou sans élu au parlement national.",
-      "legend": "Comment lire ces pastilles"
+      "legend": "Comment lire ces pastilles",
+      "seeAll": "voir tous les partis concernés"
     },
     "sectionIntention": "Intention : position sur l'immigration",
     "sectionAction": "Action : mise en œuvre",
@@ -120,7 +121,11 @@
     "regionalCouncillors": "{count, plural, one {# conseiller régional} other {# conseillers régionaux}}",
     "mayorsTitle": "Mairies",
     "heldOn": "Scrutin du <date></date>",
-    "breadcrumb": "Fil d'Ariane"
+    "breadcrumb": "Fil d'Ariane",
+    "filterCountries": "Filtrer par pays",
+    "filterBadges": "Filtrer par classement",
+    "filterCount": "{count, plural, one {# parti} other {# partis}} sur {total}",
+    "filterClear": "Effacer les filtres"
   },
   "methodology": {
     "title": "Méthodologie",

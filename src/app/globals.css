@@ -121,6 +121,11 @@
     @apply text-muted;
     font-variant-caps: all-small-caps;
   }
+  /* Badges are links to the filtered directory (lot 5): no underline, the
+     rule darkens on hover. */
+  .badge-link:hover {
+    @apply border-accent;
+  }
   .badge-swatch {
     @apply inline-block h-2.5 w-2.5 shrink-0 self-center rounded-[1px];
   }

@@ -36,15 +36,16 @@ function HomePageInner() {
   const year = Number(CONTENT_UPDATED.slice(0, 4));
   const ofYear = elections.filter((e) => e.date.startsWith(String(year)));
   const count = (f: (p: (typeof parties)[number]) => boolean) => parties.filter(f).length;
-  const rows: [string, number, string?][] = [
-    [t('rowReduction'), count((p) => p.intention.tag === 'reduction'), LINE_BG.reduction],
-    [t('rowRemigration'), count((p) => p.intention.tag === 'remigration'), LINE_BG.remigration],
-    [t('rowProgramme'), count((p) => p.actionStatus.tag === 'programme')],
-    [t('rowMeasures'), count((p) => p.actionStatus.tag === 'mesures_concretes')],
-    [t('rowRepealed'), count((p) => p.actionStatus.tag === 'mesures_concretes_abrogee')],
-    [t('rowPower'), count((p) => p.electoralStatus === 'pouvoir')],
-    [t('rowOpposition'), count((p) => p.electoralStatus === 'opposition')],
-    [t('rowExtra'), count((p) => p.electoralStatus === 'extra-parlementaire')],
+  // Each row links to the directory filtered on it (lot 5, G2).
+  const rows: [string, number, Record<string, string>, string?][] = [
+    [t('rowReduction'), count((p) => p.intention.tag === 'reduction'), { intention: 'reduction' }, LINE_BG.reduction],
+    [t('rowRemigration'), count((p) => p.intention.tag === 'remigration'), { intention: 'remigration' }, LINE_BG.remigration],
+    [t('rowProgramme'), count((p) => p.actionStatus.tag === 'programme'), { action: 'programme' }],
+    [t('rowMeasures'), count((p) => p.actionStatus.tag === 'mesures_concretes'), { action: 'mesures_concretes' }],
+    [t('rowRepealed'), count((p) => p.actionStatus.tag === 'mesures_concretes_abrogee'), { action: 'mesures_concretes_abrogee' }],
+    [t('rowPower'), count((p) => p.electoralStatus === 'pouvoir'), { status: 'pouvoir' }],
+    [t('rowOpposition'), count((p) => p.electoralStatus === 'opposition'), { status: 'opposition' }],
+    [t('rowExtra'), count((p) => p.electoralStatus === 'extra-parlementaire'), { status: 'extra-parlementaire' }],
   ];
   const stats: [number, string][] = [
     [parties.length, t('statParties', { count: parties.length })],
@@ -120,13 +121,13 @@ function HomePageInner() {
           <table className="num min-w-0 flex-[1_1_20rem] border-collapse font-sans">
             <caption className="smallcaps pb-2 text-left text-muted">{t('tableCaption', { count: parties.length })}</caption>
             <tbody className="border-y border-ink">
-              {rows.map(([label, n, swatch]) => (
+              {rows.map(([label, n, query, swatch]) => (
                 <tr key={label} className="border-t border-line first:border-t-0">
                   <th scope="row" className="py-1.5 text-left font-normal">
-                    <span className="inline-flex items-center gap-2">
+                    <Link href={{ pathname: '/partis', query }} className="inline-flex items-center gap-2 underline decoration-line underline-offset-4 hover:text-accent hover:decoration-accent">
                       {swatch ? <span aria-hidden="true" className={`badge-swatch ${swatch}`} /> : null}
                       {label}
-                    </span>
+                    </Link>
                   </th>
                   <td className="py-1.5 text-right">{n}</td>
                 </tr>
