@@ -112,4 +112,13 @@ export const SOURCE_NAMES_EN: Pair[] = [
   ["Représentation de la Commission européenne en France", "European Commission Representation in France"],
   ["Confédération suisse", "Swiss Confederation"],
   ["Independent Ireland — Immigration (programme du parti)", "Independent Ireland — Immigration (party programme)"],
+  ["Commission électorale centrale de Bulgarie (ЦИК) — résultats du premier tour", "Central Election Commission of Bulgaria (ЦИК) — first-round results"],
+  ["Service-Public.fr — Les dates de l'élection présidentielle de 2027 sont annoncées", "Service-Public.fr — The dates of the 2027 presidential election are announced"],
+  ["Chancellerie fédérale — Nationalratswahlen 2027", "Swiss Federal Chancellery — Nationalratswahlen 2027"],
+  ["OFGL / DGCL — Annexe 6 : le périmètre des communes et des EPCI au 1er janvier 2026", "OFGL / DGCL — Annex 6: communes and inter-municipal bodies on 1 January 2026"],
+  ["Wikipédia — Prochaines élections législatives françaises", "Wikipedia (French) — Next French legislative elections"],
+  ["Parlement européen — résultats des élections européennes 2024, Allemagne", "European Parliament — 2024 European election results, Germany"],
+  ["Parlement européen — résultats des élections européennes 2024, Estonie", "European Parliament — 2024 European election results, Estonia"],
+  ["Parlement européen — résultats des élections européennes 2024, Luxembourg", "European Parliament — 2024 European election results, Luxembourg"],
+  ["Parlement européen — résultats des élections européennes 2024, Chypre", "European Parliament — 2024 European election results, Cyprus"],
 ];

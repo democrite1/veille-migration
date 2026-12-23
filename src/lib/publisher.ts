@@ -26,7 +26,7 @@ export const PUBLISHER: Publisher = {
   address: "336 rue de l'Église, 39400 Hauts de Bienne, France",
   phone: '+33 6 69 19 64 81',
   email: 'blancdemocrate@protonmail.com',
-  liberapay: null,
+  liberapay: 'https://liberapay.com/desvergnes/',
 };
 
 export const isNamed = (p: Publisher = PUBLISHER) => Boolean(p.name && p.address && p.phone);

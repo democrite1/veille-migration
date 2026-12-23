@@ -3,6 +3,7 @@ import { Link } from '@/i18n/navigation';
 import { pageMetadata } from '@/lib/metadata';
 import { corrections } from '@/data/corrections';
 import { localize } from '@/data/i18n';
+import PageHeader from '@/components/PageHeader';
 import SourceCite from '@/components/SourceCite';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -22,16 +23,13 @@ export default async function CorrectionsPage({ params }: { params: Promise<{ lo
 
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="font-serif text-3xl font-semibold tracking-tight">{t('title')}</h1>
-        <p className="mt-3 max-w-2xl text-muted">{t('intro')}</p>
-      </div>
+      <PageHeader title={t('title')} intro={t('intro')} />
 
       <ol className="space-y-4">
         {sorted.map((c) => (
           <li key={c.id} className="card space-y-2">
             <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
-              <span className="badge badge-programme">{t(`kind_${c.kind}`)}</span>
+              <span className="tag">{t(`kind_${c.kind}`)}</span>
               <time dateTime={c.date} className="text-muted">
                 {format.dateTime(new Date(`${c.date}T12:00:00Z`), { dateStyle: 'long' })}
               </time>

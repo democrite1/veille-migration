@@ -23,6 +23,51 @@ export interface Correction {
 
 export const corrections: Correction[] = [
   {
+    id: '2026-12-23-fr-legislatives',
+    date: '2026-12-23',
+    kind: 'correction',
+    page: '/elections',
+    summary: {
+      fr: "France : le suivi électoral annonçait des élections législatives vers le 1er juin 2027, « échéance normale de la 17e législature ». Cette Assemblée a été élue en juillet 2024 après la dissolution du 9 juin 2024 ; sauf nouvelle dissolution, son mandat court jusqu'en juin 2029, avec un premier tour au plus tard le 17 juin 2029.",
+      en: "France: the election tracker announced a legislative election around 1 June 2027, \"the normal end of the 17th legislature\". This Assembly was elected in July 2024 after the dissolution of 9 June 2024; barring another dissolution, its term runs until June 2029, with a first round on 17 June 2029 at the latest.",
+    },
+    source: {
+      name: 'Wikipédia — Prochaines élections législatives françaises',
+      url: 'https://fr.wikipedia.org/wiki/Prochaines_%C3%A9lections_l%C3%A9gislatives_fran%C3%A7aises',
+      accessedOn: '2026-12-23',
+    },
+  },
+  {
+    id: '2026-12-15-bg-gouvernement',
+    date: '2026-12-15',
+    kind: 'correction',
+    page: '/elections',
+    summary: {
+      fr: "Bulgarie : la fiche des législatives du 19 avril 2026 annonçait un « gouvernement de coalition à former entre GERB, PP-DB et d'autres forces pro-européennes ». Progressive Bulgarie, la coalition de Roumen Radev, a obtenu la majorité absolue (131 sièges sur 240) et le gouvernement Radev, formé de ce seul parti, a été investi le 8 mai 2026.",
+      en: "Bulgaria: the entry for the legislative election of 19 April 2026 announced \"a coalition government to be formed between GERB, PP-DB and other pro-European forces\". Progressive Bulgaria, Rumen Radev's coalition, won an absolute majority (131 of 240 seats) and the Radev government, made up of that party alone, was sworn in on 8 May 2026.",
+    },
+    source: {
+      name: "Wikipedia — Radev government",
+      url: "https://en.wikipedia.org/wiki/Radev_government",
+      accessedOn: '2026-12-15',
+    },
+  },
+  {
+    id: '2026-12-15-vazrazhdane-rang',
+    date: '2026-12-15',
+    kind: 'correction',
+    page: '/partis/vazrazhdane',
+    summary: {
+      fr: "Bulgarie : Vazrazhdane était présenté comme la deuxième force politique du pays avant les législatives d'avril 2026, sur sa fiche et sur celle du scrutin. Aux élections d'octobre 2024, il était troisième en sièges (33), derrière GERB-SDS (66) et PP-DB (36).",
+      en: "Bulgaria: Vazrazhdane was described as the country's second political force before the April 2026 legislative election, on its profile and on the election entry. At the October 2024 election it came third in seats (33), behind GERB-SDS (66) and PP-DB (36).",
+    },
+    source: {
+      name: "Wikipedia — October 2024 Bulgarian parliamentary election",
+      url: "https://en.wikipedia.org/wiki/October_2024_Bulgarian_parliamentary_election",
+      accessedOn: '2026-12-15',
+    },
+  },
+  {
     id: '2026-10-21-us-2024',
     date: '2026-10-21',
     kind: 'correction',

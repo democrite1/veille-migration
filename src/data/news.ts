@@ -6,6 +6,22 @@ import type { NewsItem } from './types';
  */
 export const news: NewsItem[] = [
   {
+    id: 'saxe-anhalt-coordination-remigration',
+    title: "Saxe-Anhalt : le premier ministre-président AfD annonce une « coordination pour la remigration »",
+    countries: ['DE'],
+    date: '2026-12-15',
+    summary:
+      "Élu le 8 décembre 2026 ministre-président de Saxe-Anhalt par le Landtag, au second tour de scrutin, Ulrich Siegmund est le premier membre de l'AfD à diriger un Land. Le 15 décembre, dans sa première déclaration de politique générale, il a annoncé la création « sans délai », au sein de la chancellerie du Land, d'une « Koordinierungsstelle Remigration » (cellule de coordination pour la remigration). Selon lui, cette structure interministérielle doit repérer et supprimer les « incitations indues » à l'immigration illégale, notamment dans les domaines social et de l'intérieur, et faciliter les départs volontaires. Issu de la recherche sur les migrations, le terme « remigration » désigne chez l'extrême droite le départ d'un grand nombre de personnes d'origine étrangère, y compris sous la contrainte ; l'AfD affirme qu'il ne vise pas les citoyens allemands mais le « retour conforme à la loi » des étrangers tenus de quitter le territoire.",
+    legalStatus:
+      "Annonce faite devant le Landtag le 15 décembre 2026 ; à la date de la dépêche, la cellule restait à créer et aucun texte en précisant les moyens n'avait été rendu public.",
+    source: {
+      name: 'Jüdische Allgemeine — Siegmund will »Koordinierungsstelle Remigration« einrichten',
+      url: 'https://www.juedische-allgemeine.de/politik/siegmund-will-koordinierungsstelle-remigration-einrichten/',
+      accessedOn: '2026-12-23',
+      note: "Dépêche dpa du 15 décembre 2026. Élection au second tour le 8 décembre 2026 : The Guardian, « Far-right politician elected as German state premier for first time since 1945 » (https://www.theguardian.com/world/2026/dec/08/far-right-afd-ulrich-siegmund-elected-germany-saxony-anhalt).",
+    },
+  },
+  {
     id: 'save-europe-act',
     title: "« Save Europe Act » : la Commission refuse d'enregistrer le projet d'initiative citoyenne européenne sur la remigration",
     countries: ['EU'],

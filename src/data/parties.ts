@@ -53,6 +53,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2024',
         chamber: 'Assemblée nationale',
+        level: 'national',
         date: '2024-07-07',
         seats: 126,
         totalSeats: 577,
@@ -66,6 +67,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2022',
         chamber: 'Assemblée nationale',
+        level: 'national',
         date: '2022-06-19',
         seats: 89,
         totalSeats: 577,
@@ -73,6 +75,20 @@ export const parties: Party[] = [
           name: 'Touteleurope.eu',
           url: 'https://www.touteleurope.eu/vie-politique-des-etats-membres/resultats-des-elections-legislatives-2024-le-rassemblement-national-en-echec-l-assemblee-nationale-partagee-en-trois-blocs/',
           accessedOn: '2026-09-09',
+        },
+      },
+      {
+        label: 'Élections européennes 2024',
+        chamber: 'Parlement européen',
+        level: 'european',
+        date: '2024-06-09',
+        seats: 30,
+        totalSeats: 81,
+        votePercent: 31.37,
+        source: {
+          name: "Parlement européen — résultats des élections européennes 2024, France",
+          url: 'https://results.elections.europa.eu/en/national-results/france/2024-2029/',
+          accessedOn: '2026-12-23',
         },
       },
     ],
@@ -91,6 +107,13 @@ export const parties: Party[] = [
       summary:
         "62 communes dirigées après les municipales de mars 2026 (contre 17 en 2020), dont Nice avec son allié Éric Ciotti — plus forte implantation locale de l'histoire du parti, bien que concentrée dans ses zones de force traditionnelles et encore rare dans les grandes villes.",
       mayors: 62,
+      mayorsOf: 34875,
+      totalsSource: {
+        name: 'OFGL / DGCL — Annexe 6 : le périmètre des communes et des EPCI au 1er janvier 2026',
+        url: 'https://www.collectivites-locales.gouv.fr/files/files/Etudes-et-statistiques/OFGL/2026/Annexes%206%20%C3%A0%208.pdf',
+        accessedOn: '2026-12-23',
+        note: 'Nombre de communes en France métropolitaine et dans les DOM au 1er janvier 2026, stable avant les municipales de mars 2026 ; chaque commune a un maire.',
+      },
       source: {
         name: 'Vert / Sciences Po Cevipof',
         url: 'https://vert.eco/chaleurs-actuelles/resultats-des-elections-municipales-2026-le-rassemblement-national-espere-lemporter-a-nice-toulon-marseille-et-carcassonne/',
@@ -146,6 +169,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2024',
         chamber: 'Assemblée nationale',
+        level: 'national',
         date: '2024-06-30',
         seats: 0,
         totalSeats: 577,
@@ -159,6 +183,7 @@ export const parties: Party[] = [
       {
         label: 'Élections européennes 2024 (liste « La France fière »)',
         chamber: 'Parlement européen',
+        level: 'european',
         date: '2024-06-09',
         seats: 5,
         totalSeats: 81,
@@ -240,6 +265,13 @@ export const parties: Party[] = [
       summary:
         "Une dizaine de mairies au lendemain des municipales de mars 2026, dont deux prises majeures : Nice — cinquième commune de France, dont Éric Ciotti est devenu maire — et Montauban. Le parti revendiquait plus de 13 000 adhérents fin 2024. Son implantation se confond largement avec celle de son allié le Rassemblement national, avec lequel il a conclu des accords de désistement réciproque.",
       mayors: 10,
+      mayorsOf: 34875,
+      totalsSource: {
+        name: 'OFGL / DGCL — Annexe 6 : le périmètre des communes et des EPCI au 1er janvier 2026',
+        url: 'https://www.collectivites-locales.gouv.fr/files/files/Etudes-et-statistiques/OFGL/2026/Annexes%206%20%C3%A0%208.pdf',
+        accessedOn: '2026-12-23',
+        note: 'Nombre de communes en France métropolitaine et dans les DOM au 1er janvier 2026, stable avant les municipales de mars 2026 ; chaque commune a un maire.',
+      },
       source: {
         name: 'CNews — Municipales 2026 : les principales villes conquises par le RN au second tour',
         url: 'https://www.cnews.fr/france/2026-03-23/municipales-2026-nice-carcassonne-montargis-menton-les-principales-villes',
@@ -257,11 +289,12 @@ export const parties: Party[] = [
     positioning: 'Droite radicale, national-conservateur',
     electoralStatus: 'opposition',
     electoralStatusDetail:
-      "Deuxième force politique du Bundestag depuis les élections fédérales du 23 février 2025 (20,8% des voix, 152 sièges). Coprésidence de groupe : Alice Weidel et Tino Chrupalla. Aucun parti n'accepte de coalition avec l'AfD au niveau fédéral (« Brandmauer »). En 2026, le parti est arrivé en tête de deux élections régionales, en Saxe-Anhalt (43,8 %) et en Mecklembourg-Poméranie-Occidentale (38,2 %), sans accéder au pouvoir dans aucun Land.",
+      "Deuxième force politique du Bundestag depuis les élections fédérales du 23 février 2025 (20,8% des voix, 152 sièges). Coprésidence de groupe : Alice Weidel et Tino Chrupalla. Aucun parti n'accepte de coalition avec l'AfD au niveau fédéral (« Brandmauer »). En 2026, le parti est arrivé en tête de deux élections régionales, en Saxe-Anhalt (43,8 %) et en Mecklembourg-Poméranie-Occidentale (38,2 %) ; il gouverne la Saxe-Anhalt depuis le 8 décembre 2026, son premier Land.",
     electoralStatusSource: {
       name: 'Die Bundeswahlleiterin — résultat définitif Bundestagswahl 2025',
       url: 'https://www.bundeswahlleiterin.de/info/presse/mitteilungen/bundestagswahl-2025/29_25_endgueltiges-ergebnis.html',
-      accessedOn: '2026-08-18',
+      accessedOn: '2026-12-23',
+      note: "Chiffres fédéraux revérifiés le 2026-12-23. Gouvernement de Saxe-Anhalt : The Guardian, « Far-right politician elected as German state premier for first time since 1945 », 8 décembre 2026 (https://www.theguardian.com/world/2026/dec/08/far-right-afd-ulrich-siegmund-elected-germany-saxony-anhalt), consulté le 2026-12-23.",
     },
     officialWebsite: 'https://www.afd.de',
     socialAccounts: [
@@ -295,6 +328,7 @@ export const parties: Party[] = [
       {
         label: "Élection régionale de Mecklembourg-Poméranie-Occidentale 2026",
         chamber: "Landtag de Mecklembourg-Poméranie-Occidentale",
+        level: 'regional',
         date: '2026-09-20',
         seats: 32,
         totalSeats: 71,
@@ -309,6 +343,7 @@ export const parties: Party[] = [
       {
         label: "Élection au Parlement de Berlin 2026",
         chamber: "Abgeordnetenhaus de Berlin",
+        level: 'regional',
         date: '2026-09-20',
         seats: 29,
         totalSeats: 158,
@@ -323,6 +358,7 @@ export const parties: Party[] = [
       {
         label: 'Élection régionale de Saxe-Anhalt 2026',
         chamber: 'Landtag de Saxe-Anhalt',
+        level: 'regional',
         date: '2026-09-06',
         seats: 39,
         totalSeats: 83,
@@ -331,12 +367,21 @@ export const parties: Party[] = [
           name: 'ZDFheute — Wahl in Sachsen-Anhalt: AfD liegt klar vor CDU',
           url: 'https://www.zdfheute.de/politik/deutschland/landtagswahl-sachsen-anhalt-wahlergebnisse-cdu-afd-schulze-siegmund-100.html',
           accessedOn: '2026-09-10',
-          note: "Meilleur score régional de l'histoire du parti ; à 3 sièges seulement de la majorité absolue (42), mais toujours écartée du pouvoir par le refus de tout autre parti de gouverner avec elle.",
+          note: "Meilleur score régional de l'histoire du parti ; à 3 sièges seulement de la majorité absolue (42).",
+        },
+        government: {
+          summary: "Au pouvoir dans le Land depuis le 8 décembre 2026 : Ulrich Siegmund est le premier ministre-président issu de l'AfD. Il a été élu par le Landtag au second tour, à bulletin secret, avec la majorité absolue des voix, ce qui supposait au moins trois voix venues d'autres groupes que le sien.",
+          source: {
+            name: 'The Guardian — Far-right politician elected as German state premier for first time since 1945',
+            url: 'https://www.theguardian.com/world/2026/dec/08/far-right-afd-ulrich-siegmund-elected-germany-saxony-anhalt',
+            accessedOn: '2026-12-23',
+          },
         },
       },
       {
         label: 'Élection régionale de Rhénanie-Palatinat 2026',
         chamber: 'Landtag de Rhénanie-Palatinat',
+        level: 'regional',
         date: '2026-03-22',
         seats: 24,
         totalSeats: 105,
@@ -351,6 +396,7 @@ export const parties: Party[] = [
       {
         label: 'Élection régionale du Bade-Wurtemberg 2026',
         chamber: 'Landtag du Bade-Wurtemberg',
+        level: 'regional',
         date: '2026-03-08',
         seats: 35,
         totalSeats: 157,
@@ -365,6 +411,7 @@ export const parties: Party[] = [
       {
         label: 'Élections fédérales 2025',
         chamber: 'Bundestag',
+        level: 'national',
         date: '2025-02-23',
         seats: 152,
         totalSeats: 630,
@@ -378,6 +425,7 @@ export const parties: Party[] = [
       {
         label: 'Élections fédérales 2021',
         chamber: 'Bundestag',
+        level: 'national',
         date: '2021-09-26',
         seats: 83,
         totalSeats: 736,
@@ -386,6 +434,20 @@ export const parties: Party[] = [
           name: 'Universität Tübingen',
           url: 'https://uni-tuebingen.de/fakultaeten/wirtschafts-und-sozialwissenschaftliche-fakultaet/faecher/fachbereich-sozialwissenschaften/rechtsextremismusforschung/newsfullview/article/ein-blick-zurueck-die-afd-bei-den-bundestagswahlen-2021/',
           accessedOn: '2026-09-09',
+        },
+      },
+      {
+        label: 'Élections européennes 2024',
+        chamber: 'Parlement européen',
+        level: 'european',
+        date: '2024-06-09',
+        seats: 15,
+        totalSeats: 96,
+        votePercent: 15.9,
+        source: {
+          name: "Parlement européen — résultats des élections européennes 2024, Allemagne",
+          url: 'https://results.elections.europa.eu/en/national-results/germany/2024-2029/',
+          accessedOn: '2026-12-23',
         },
       },
     ],
@@ -459,6 +521,7 @@ export const parties: Party[] = [
       {
         label: "Élection régionale de Mecklembourg-Poméranie-Occidentale 2026",
         chamber: "Landtag de Mecklembourg-Poméranie-Occidentale",
+        level: 'regional',
         date: '2026-09-20',
         seats: 0,
         totalSeats: 71,
@@ -473,6 +536,7 @@ export const parties: Party[] = [
       {
         label: "Élection au Parlement de Berlin 2026",
         chamber: "Abgeordnetenhaus de Berlin",
+        level: 'regional',
         date: '2026-09-20',
         seats: 0,
         totalSeats: 158,
@@ -487,6 +551,7 @@ export const parties: Party[] = [
       {
         label: 'Élection régionale de Saxe-Anhalt 2026',
         chamber: 'Landtag de Saxe-Anhalt',
+        level: 'regional',
         date: '2026-09-06',
         seats: 5,
         totalSeats: 83,
@@ -500,6 +565,7 @@ export const parties: Party[] = [
       {
         label: 'Élections fédérales 2025',
         chamber: 'Bundestag',
+        level: 'national',
         date: '2025-02-23',
         seats: 0,
         totalSeats: 630,
@@ -509,6 +575,20 @@ export const parties: Party[] = [
           url: 'https://link.springer.com/chapter/10.1007/978-3-032-20555-1_20',
           accessedOn: '2026-09-10',
           note: "Meilleur score jamais obtenu par un nouveau parti allemand sans siège — à 0,03 point du seuil de représentation.",
+        },
+      },
+      {
+        label: 'Élections européennes 2024',
+        chamber: 'Parlement européen',
+        level: 'european',
+        date: '2024-06-09',
+        seats: 6,
+        totalSeats: 96,
+        votePercent: 6.2,
+        source: {
+          name: "Parlement européen — résultats des élections européennes 2024, Allemagne",
+          url: 'https://results.elections.europa.eu/en/national-results/germany/2024-2029/',
+          accessedOn: '2026-12-23',
         },
       },
     ],
@@ -572,6 +652,7 @@ export const parties: Party[] = [
       {
         label: 'Élections du Senedd gallois 2026',
         chamber: 'Senedd (Parlement gallois)',
+        level: 'regional',
         date: '2026-05-07',
         seats: 34,
         totalSeats: 96,
@@ -586,6 +667,7 @@ export const parties: Party[] = [
       {
         label: 'Élections du Parlement écossais (Holyrood) 2026',
         chamber: 'Scottish Parliament',
+        level: 'regional',
         date: '2026-05-07',
         seats: 17,
         totalSeats: 129,
@@ -600,6 +682,7 @@ export const parties: Party[] = [
       {
         label: 'Élections générales 2024',
         chamber: 'Chambre des Communes',
+        level: 'national',
         date: '2024-07-04',
         seats: 5,
         totalSeats: 650,
@@ -672,6 +755,7 @@ export const parties: Party[] = [
       {
         label: 'Élection partielle à la mairie du Grand Manchester 2026',
         chamber: 'Maire de la Greater Manchester Combined Authority',
+        level: 'regional',
         date: '2026-07-30',
         seats: 0,
         totalSeats: 1,
@@ -686,6 +770,7 @@ export const parties: Party[] = [
       {
         label: 'Élection législative partielle de Makerfield 2026',
         chamber: 'Chambre des communes',
+        level: 'national',
         date: '2026-06-18',
         seats: 0,
         totalSeats: 650,
@@ -701,7 +786,7 @@ export const parties: Party[] = [
     localImplantation: {
       summary:
         "37 conseillers locaux au 10 août 2026, répartis sur dix-sept collectivités anglaises, galloises et écossaises — un maillage constitué pour l'essentiel par ralliements d'élus en cours de mandat plutôt que par conquête électorale. Seule exception : aux élections locales anglaises du 7 mai 2026, sa structure affiliée Great Yarmouth First a remporté la totalité des dix sièges qu'elle briguait (neuf au conseil du comté de Norfolk, un au conseil d'arrondissement de Great Yarmouth), dans le fief parlementaire de Rupert Lowe.",
-      regionalCouncillors: 37,
+      localCouncillors: 37,
       source: {
         name: 'Wikipedia — Restore Britain',
         url: 'https://en.wikipedia.org/wiki/Restore_Britain',
@@ -757,6 +842,7 @@ export const parties: Party[] = [
       {
         label: 'Élections générales 2022',
         chamber: 'Camera dei Deputati',
+        level: 'national',
         date: '2022-09-25',
         seats: 119,
         totalSeats: 400,
@@ -766,6 +852,20 @@ export const parties: Party[] = [
           url: 'https://en.wikipedia.org/wiki/2022_Italian_general_election',
           accessedOn: '2026-09-15',
           note: "Attention à la lecture de cette source : les 237 sièges affichés en tête d'article sont ceux de la coalition de centre-droit menée par Giorgia Meloni, pas de Fratelli d'Italia seul, qui en obtient 119 avec 25,99% des voix.",
+        },
+      },
+      {
+        label: 'Élections européennes 2024',
+        chamber: 'Parlement européen',
+        level: 'european',
+        date: '2024-06-09',
+        seats: 24,
+        totalSeats: 76,
+        votePercent: 28.75,
+        source: {
+          name: "Parlement européen — résultats des élections européennes 2024, Italie",
+          url: 'https://results.elections.europa.eu/en/national-results/italy/2024-2029/',
+          accessedOn: '2026-12-23',
         },
       },
     ],
@@ -838,6 +938,7 @@ export const parties: Party[] = [
       {
         label: 'Élections générales 2022',
         chamber: 'Camera dei Deputati',
+        level: 'national',
         date: '2022-09-25',
         seats: 65,
         totalSeats: 400,
@@ -847,6 +948,20 @@ export const parties: Party[] = [
           url: 'https://geopolitique.eu/en/articles/parliamentary-election-in-italy-25-september-2022/',
           accessedOn: '2026-09-09',
           note: "Recul marqué par rapport à 2018 (-8,5 points), le parti étant supplanté par Fratelli d'Italia comme force dominante de la coalition de droite.",
+        },
+      },
+      {
+        label: 'Élections européennes 2024',
+        chamber: 'Parlement européen',
+        level: 'european',
+        date: '2024-06-09',
+        seats: 8,
+        totalSeats: 76,
+        votePercent: 8.97,
+        source: {
+          name: "Parlement européen — résultats des élections européennes 2024, Italie",
+          url: 'https://results.elections.europa.eu/en/national-results/italy/2024-2029/',
+          accessedOn: '2026-12-23',
         },
       },
     ],
@@ -987,6 +1102,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives anticipées 2025',
         chamber: 'Tweede Kamer',
+        level: 'national',
         date: '2025-10-29',
         seats: 26,
         totalSeats: 150,
@@ -1001,6 +1117,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2023',
         chamber: 'Tweede Kamer',
+        level: 'national',
         date: '2023-11-22',
         seats: 37,
         totalSeats: 150,
@@ -1009,6 +1126,20 @@ export const parties: Party[] = [
           name: 'Kiesraad — uitslag Tweede Kamerverkiezing 2023',
           url: 'https://www.kiesraad.nl/verkiezingen/tweede-kamer',
           accessedOn: '2026-09-09',
+        },
+      },
+      {
+        label: 'Élections européennes 2024',
+        chamber: 'Parlement européen',
+        level: 'european',
+        date: '2024-06-06',
+        seats: 6,
+        totalSeats: 31,
+        votePercent: 16.97,
+        source: {
+          name: "Parlement européen — résultats des élections européennes 2024, Pays-Bas",
+          url: 'https://results.elections.europa.eu/en/national-results/netherlands/2024-2029/',
+          accessedOn: '2026-12-23',
         },
       },
     ],
@@ -1081,6 +1212,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives anticipées 2025',
         chamber: 'Tweede Kamer',
+        level: 'national',
         date: '2025-10-29',
         seats: 9,
         totalSeats: 150,
@@ -1094,6 +1226,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2023',
         chamber: 'Tweede Kamer',
+        level: 'national',
         date: '2023-11-22',
         seats: 1,
         totalSeats: 150,
@@ -1103,6 +1236,20 @@ export const parties: Party[] = [
           url: 'https://en.wikipedia.org/wiki/2023_Dutch_general_election',
           accessedOn: '2026-09-09',
           note: "Recul marqué par rapport à 2021 (3 sièges), avant le fort rebond de 2025.",
+        },
+      },
+      {
+        label: 'Élections européennes 2024',
+        chamber: 'Parlement européen',
+        level: 'european',
+        date: '2024-06-06',
+        seats: 0,
+        totalSeats: 31,
+        votePercent: 0.65,
+        source: {
+          name: "Parlement européen — résultats des élections européennes 2024, Pays-Bas",
+          url: 'https://results.elections.europa.eu/en/national-results/netherlands/2024-2029/',
+          accessedOn: '2026-12-23',
         },
       },
     ],
@@ -1165,6 +1312,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives anticipées 2025',
         chamber: 'Tweede Kamer',
+        level: 'national',
         date: '2025-10-29',
         seats: 7,
         totalSeats: 150,
@@ -1178,6 +1326,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2023',
         chamber: 'Tweede Kamer',
+        level: 'national',
         date: '2023-11-22',
         seats: 3,
         totalSeats: 150,
@@ -1185,6 +1334,20 @@ export const parties: Party[] = [
           name: 'DutchNews.nl',
           url: 'https://www.dutchnews.nl/2025/01/sixth-mp-for-forum-voor-democratie-the-party-with-three-seats/',
           accessedOn: '2026-09-09',
+        },
+      },
+      {
+        label: 'Élections européennes 2024',
+        chamber: 'Parlement européen',
+        level: 'european',
+        date: '2024-06-06',
+        seats: 0,
+        totalSeats: 31,
+        votePercent: 2.49,
+        source: {
+          name: "Parlement européen — résultats des élections européennes 2024, Pays-Bas",
+          url: 'https://results.elections.europa.eu/en/national-results/netherlands/2024-2029/',
+          accessedOn: '2026-12-23',
         },
       },
     ],
@@ -1218,11 +1381,11 @@ export const parties: Party[] = [
     positioning: 'Coalition de droite ; aile national-populiste dominante depuis 2024',
     electoralStatus: 'pouvoir',
     electoralStatusDetail:
-      "Contrôle la présidence (Donald Trump depuis le 20 janvier 2025) ainsi que la Chambre des représentants et le Sénat (119e Congrès, 2025-2027).",
+      "Contrôle la présidence (Donald Trump depuis le 20 janvier 2025) ainsi que la Chambre des représentants et le Sénat du 119e Congrès (2025-2027). Aux élections de mi-mandat du 3 novembre 2026, il perd la majorité dans les deux chambres pour le 120e Congrès, qui siège à partir du 3 janvier 2027.",
     electoralStatusSource: {
-      name: 'Congress.gov',
-      url: 'https://www.congress.gov',
-      accessedOn: '2026-08-18',
+      name: 'Wikipedia — 2026 United States House of Representatives elections',
+      url: 'https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections',
+      accessedOn: '2026-12-01',
     },
     officialWebsite: 'https://www.gop.com',
     socialAccounts: [
@@ -1266,8 +1429,38 @@ export const parties: Party[] = [
     ],
     electoralHistory: [
       {
+        label: "Élections de mi-mandat 2026 — Chambre des représentants",
+        chamber: 'Chambre des représentants',
+        level: 'national',
+        date: '2026-11-03',
+        seats: 175,
+        totalSeats: 435,
+        votePercent: 42.1,
+        source: {
+          name: "Wikipedia — 2026 United States House of Representatives elections",
+          url: "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections",
+          accessedOn: '2026-12-22',
+          note: "Résultat définitif après les seconds tours de Louisiane : 260 sièges démocrates, 175 républicains, pour le 120e Congrès qui siège à partir du 3 janvier 2027.",
+        },
+      },
+      {
+        label: "Élections de mi-mandat 2026 — Sénat",
+        chamber: 'Sénat',
+        level: 'national',
+        date: '2026-11-03',
+        seats: 44,
+        totalSeats: 100,
+        source: {
+          name: "Wikipedia — 2026 United States Senate elections",
+          url: "https://en.wikipedia.org/wiki/2026_United_States_Senate_elections",
+          accessedOn: '2026-12-22',
+          note: "Composition du Sénat à partir du 3 janvier 2027, un tiers des sièges ayant été renouvelé : 44 républicains, 54 démocrates et 2 indépendants qui siègent avec eux.",
+        },
+      },
+      {
         label: 'Élections au Congrès 2024 — Chambre des représentants',
         chamber: 'Chambre des représentants',
+        level: 'national',
         date: '2024-11-05',
         seats: 220,
         totalSeats: 435,
@@ -1280,6 +1473,7 @@ export const parties: Party[] = [
       {
         label: 'Élections au Congrès 2024 — Sénat',
         chamber: 'Sénat',
+        level: 'national',
         date: '2024-11-05',
         seats: 53,
         totalSeats: 100,
@@ -1292,11 +1486,11 @@ export const parties: Party[] = [
     ],
     localImplantation: {
       summary:
-        "27 gouverneurs d'État sur 50 au lendemain de l'élection de 2024, ramenés à 26 après les élections de novembre 2025 (la Virginie et le New Jersey étant repassés démocrates) — le parti reste toutefois majoritaire au niveau des exécutifs étatiques.",
+        "27 gouverneurs d'État sur 50 au lendemain de l'élection de 2024, ramenés à 26 après les élections de novembre 2025 (la Virginie et le New Jersey étant repassés démocrates). Aux élections du 3 novembre 2026, le parti tombe à 20 gouverneurs contre 30 démocrates, à compter des prises de fonction de 2027.",
       source: {
-        name: 'MultiState — 2025 Governors',
-        url: 'https://www.multistate.us/resources/2025-governors',
-        accessedOn: '2026-09-09',
+        name: 'Wikipedia — 2026 United States gubernatorial elections',
+        url: 'https://en.wikipedia.org/wiki/2026_United_States_gubernatorial_elections',
+        accessedOn: '2026-12-01',
       },
     },
     founded: 1854,
@@ -1348,6 +1542,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2026',
         chamber: 'Riksdag',
+        level: 'national',
         date: '2026-09-13',
         seats: 62,
         totalSeats: 349,
@@ -1362,6 +1557,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2022',
         chamber: 'Riksdag',
+        level: 'national',
         date: '2022-09-11',
         seats: 73,
         totalSeats: 349,
@@ -1376,6 +1572,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2018',
         chamber: 'Riksdag',
+        level: 'national',
         date: '2018-09-09',
         seats: 62,
         totalSeats: 349,
@@ -1384,6 +1581,20 @@ export const parties: Party[] = [
           name: "Wikipedia — 2018 Swedish general election",
           url: 'https://en.wikipedia.org/wiki/2018_Swedish_general_election',
           accessedOn: '2026-09-15',
+        },
+      },
+      {
+        label: 'Élections européennes 2024',
+        chamber: 'Parlement européen',
+        level: 'european',
+        date: '2024-06-09',
+        seats: 3,
+        totalSeats: 21,
+        votePercent: 13.17,
+        source: {
+          name: "Parlement européen — résultats des élections européennes 2024, Suède",
+          url: 'https://results.elections.europa.eu/en/national-results/sweden/2024-2029/',
+          accessedOn: '2026-12-23',
         },
       },
     ],
@@ -1455,6 +1666,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2024',
         chamber: 'Nationalrat',
+        level: 'national',
         date: '2024-09-29',
         seats: 57,
         totalSeats: 183,
@@ -1469,6 +1681,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2019',
         chamber: 'Nationalrat',
+        level: 'national',
         date: '2019-09-29',
         seats: 31,
         totalSeats: 183,
@@ -1478,6 +1691,191 @@ export const parties: Party[] = [
           url: 'https://en.wikipedia.org/wiki/2019_Austrian_legislative_election',
           accessedOn: '2026-09-15',
           note: "Une version antérieure de cette fiche indiquait 30 sièges : le FPÖ en a obtenu 31, chiffre confirmé par l'article sur le scrutin de 2024, qui décrit un gain de 26 sièges pour atteindre 57. Chute de près de dix points après l'affaire d'Ibiza.",
+        },
+      },
+      {
+        label: 'Élections européennes 2024',
+        chamber: 'Parlement européen',
+        level: 'european',
+        date: '2024-06-09',
+        seats: 6,
+        totalSeats: 20,
+        votePercent: 25.36,
+        source: {
+          name: "Parlement européen — résultats des élections européennes 2024, Autriche",
+          url: 'https://results.elections.europa.eu/en/national-results/austria/2024-2029/',
+          accessedOn: '2026-12-23',
+        },
+      },
+      {
+        label: "Élection régionale de Styrie 2024",
+        chamber: "Landtag de Styrie",
+        level: 'regional',
+        date: '2024-11-24',
+        seats: 17,
+        totalSeats: 48,
+        votePercent: 34.8,
+        source: {
+          name: "Wikipedia — 2024 Styrian state election",
+          url: 'https://en.wikipedia.org/wiki/2024_Styrian_state_election',
+          accessedOn: '2026-12-23',
+        },
+        government: {
+          summary: "Au pouvoir : Mario Kunasek (FPÖ) gouverne la Styrie à la tête d'une coalition FPÖ–ÖVP investie le 18 décembre 2024, premier gouverneur FPÖ de ce Land.",
+          source: {
+            name: "Wikipedia — 2024 Styrian state election",
+            url: 'https://en.wikipedia.org/wiki/2024_Styrian_state_election',
+            accessedOn: '2026-12-23',
+            note: "Composition actuelle du gouvernement du Land vérifiée le 2026-12-23 sur Wikipedia, States of Austria (https://en.wikipedia.org/wiki/States_of_Austria).",
+          },
+        },
+      },
+      {
+        label: "Élection régionale du Vorarlberg 2024",
+        chamber: "Landtag du Vorarlberg",
+        level: 'regional',
+        date: '2024-10-13',
+        seats: 11,
+        totalSeats: 36,
+        votePercent: 28,
+        source: {
+          name: "Wikipedia — 2024 Vorarlberg state election",
+          url: 'https://en.wikipedia.org/wiki/2024_Vorarlberg_state_election',
+          accessedOn: '2026-12-23',
+        },
+        government: {
+          summary: "Au pouvoir : partenaire minoritaire de la coalition ÖVP–FPÖ investie le 6 novembre 2024, sous le gouverneur Markus Wallner (ÖVP).",
+          source: {
+            name: "Wikipedia — 2024 Vorarlberg state election",
+            url: 'https://en.wikipedia.org/wiki/2024_Vorarlberg_state_election',
+            accessedOn: '2026-12-23',
+            note: "Composition actuelle du gouvernement du Land vérifiée le 2026-12-23 sur Wikipedia, States of Austria (https://en.wikipedia.org/wiki/States_of_Austria).",
+          },
+        },
+      },
+      {
+        label: "Élection régionale de Vienne 2025",
+        chamber: "Landtag de Vienne",
+        level: 'regional',
+        date: '2025-04-27',
+        seats: 22,
+        totalSeats: 100,
+        votePercent: 20.4,
+        source: {
+          name: "Wikipedia — 2025 Viennese state election",
+          url: 'https://en.wikipedia.org/wiki/2025_Viennese_state_election',
+          accessedOn: '2026-12-23',
+        },
+      },
+      {
+        label: "Élection régionale du Burgenland 2025",
+        chamber: "Landtag du Burgenland",
+        level: 'regional',
+        date: '2025-01-19',
+        seats: 9,
+        totalSeats: 36,
+        votePercent: 23.1,
+        source: {
+          name: "Wikipedia — 2025 Burgenland state election",
+          url: 'https://en.wikipedia.org/wiki/2025_Burgenland_state_election',
+          accessedOn: '2026-12-23',
+        },
+      },
+      {
+        label: "Élection régionale de Salzbourg 2023",
+        chamber: "Landtag de Salzbourg",
+        level: 'regional',
+        date: '2023-04-23',
+        seats: 10,
+        totalSeats: 36,
+        votePercent: 25.7,
+        source: {
+          name: "Wikipedia — 2023 Salzburg state election",
+          url: 'https://en.wikipedia.org/wiki/2023_Salzburg_state_election',
+          accessedOn: '2026-12-23',
+        },
+        government: {
+          summary: "Au pouvoir : partenaire minoritaire du premier gouvernement ÖVP–FPÖ de Salzbourg, investi le 14 juin 2023 ; Marlene Svazek (FPÖ) est vice-gouverneure.",
+          source: {
+            name: "Wikipedia — 2023 Salzburg state election",
+            url: 'https://en.wikipedia.org/wiki/2023_Salzburg_state_election',
+            accessedOn: '2026-12-23',
+            note: "Composition actuelle du gouvernement du Land vérifiée le 2026-12-23 sur Wikipedia, States of Austria (https://en.wikipedia.org/wiki/States_of_Austria).",
+          },
+        },
+      },
+      {
+        label: "Élection régionale de Carinthie 2023",
+        chamber: "Landtag de Carinthie",
+        level: 'regional',
+        date: '2023-03-05',
+        seats: 9,
+        totalSeats: 36,
+        votePercent: 24.5,
+        source: {
+          name: "Wikipedia — 2023 Carinthian state election",
+          url: 'https://en.wikipedia.org/wiki/2023_Carinthian_state_election',
+          accessedOn: '2026-12-23',
+        },
+      },
+      {
+        label: "Élection régionale de Basse-Autriche 2023",
+        chamber: "Landtag de Basse-Autriche",
+        level: 'regional',
+        date: '2023-01-29',
+        seats: 14,
+        totalSeats: 56,
+        votePercent: 24.2,
+        source: {
+          name: "Wikipedia — 2023 Lower Austrian state election",
+          url: 'https://en.wikipedia.org/wiki/2023_Lower_Austrian_state_election',
+          accessedOn: '2026-12-23',
+        },
+        government: {
+          summary: "Au pouvoir : partenaire de la coalition ÖVP–FPÖ élue par le Landtag le 23 mars 2023, sous la gouverneure Johanna Mikl-Leitner (ÖVP).",
+          source: {
+            name: "Wikipedia — 2023 Lower Austrian state election",
+            url: 'https://en.wikipedia.org/wiki/2023_Lower_Austrian_state_election',
+            accessedOn: '2026-12-23',
+            note: "Composition actuelle du gouvernement du Land vérifiée le 2026-12-23 sur Wikipedia, States of Austria (https://en.wikipedia.org/wiki/States_of_Austria).",
+          },
+        },
+      },
+      {
+        label: "Élection régionale du Tyrol 2022",
+        chamber: "Landtag du Tyrol",
+        level: 'regional',
+        date: '2022-09-25',
+        seats: 7,
+        totalSeats: 36,
+        votePercent: 18.8,
+        source: {
+          name: "Wikipedia — 2022 Tyrolean state election",
+          url: 'https://en.wikipedia.org/wiki/2022_Tyrolean_state_election',
+          accessedOn: '2026-12-23',
+        },
+      },
+      {
+        label: "Élection régionale de Haute-Autriche 2021",
+        chamber: "Landtag de Haute-Autriche",
+        level: 'regional',
+        date: '2021-09-26',
+        seats: 11,
+        totalSeats: 56,
+        votePercent: 19.8,
+        source: {
+          name: "Wikipedia — 2021 Upper Austrian state election",
+          url: 'https://en.wikipedia.org/wiki/2021_Upper_Austrian_state_election',
+          accessedOn: '2026-12-23',
+        },
+        government: {
+          summary: "Au pouvoir : partenaire de la coalition ÖVP–FPÖ reconduite en octobre 2021 sous le gouverneur Thomas Stelzer (ÖVP), avec deux des neuf sièges du gouvernement du Land.",
+          source: {
+            name: "Wikipedia — 2021 Upper Austrian state election",
+            url: 'https://en.wikipedia.org/wiki/2021_Upper_Austrian_state_election',
+            accessedOn: '2026-12-23',
+            note: "Composition actuelle du gouvernement du Land vérifiée le 2026-12-23 sur Wikipedia, States of Austria (https://en.wikipedia.org/wiki/States_of_Austria).",
+          },
         },
       },
     ],
@@ -1512,11 +1910,11 @@ export const parties: Party[] = [
     positioning: 'National-conservateur, droite radicale',
     electoralStatus: 'opposition',
     electoralStatusDetail:
-      "33 députés sur 350 au Congreso de los Diputados, quatrième force politique du pays, dans l'opposition depuis sa création au niveau national. A rompu ses pactes de gouvernement régionaux avec le Parti populaire (PP) en juillet 2024 sur la question de l'accueil des mineurs étrangers non accompagnés, mais a depuis progressé dans quatre scrutins régionaux successifs (Estrémadure, Aragon, Castille-et-León, Andalousie, décembre 2025 - mai 2026), redevenant l'arbitre de plusieurs gouvernements régionaux du PP.",
+      "52 députés sur 350 au Congreso de los Diputados depuis les élections générales anticipées du 29 novembre 2026 (16,1 %, +19 sièges), troisième force du pays derrière le PP et le PSOE. Le PP (134 sièges avec l'UPN) et Vox détiennent ensemble la majorité absolue ; les deux partis négocient un gouvernement de coalition, Vox conditionnant sa participation à un accord programmatique. Le parti reste dans l'opposition tant que le nouveau gouvernement n'est pas formé.",
     electoralStatusSource: {
-      name: 'Congreso de los Diputados',
-      url: 'https://en.wikipedia.org/wiki/Vox_(political_party)',
-      accessedOn: '2026-08-18',
+      name: "Wikipedia — 2026 Spanish general election",
+      url: "https://en.wikipedia.org/wiki/2026_Spanish_general_election",
+      accessedOn: '2026-12-15',
     },
     officialWebsite: 'https://www.voxespana.es',
     socialAccounts: [
@@ -1548,8 +1946,24 @@ export const parties: Party[] = [
     },
     electoralHistory: [
       {
+        label: "Élections générales 2026",
+        chamber: 'Congreso de los Diputados',
+        level: 'national',
+        date: '2026-11-29',
+        seats: 52,
+        totalSeats: 350,
+        votePercent: 16.1,
+        source: {
+          name: "Wikipedia — 2026 Spanish general election",
+          url: "https://en.wikipedia.org/wiki/2026_Spanish_general_election",
+          accessedOn: '2026-12-15',
+          note: "Élections anticipées. Gain de 19 sièges ; résultats provisoires (99,99 % des bureaux dépouillés).",
+        },
+      },
+      {
         label: 'Élections générales 2023',
         chamber: 'Congreso de los Diputados',
+        level: 'national',
         date: '2023-07-23',
         seats: 33,
         totalSeats: 350,
@@ -1563,6 +1977,7 @@ export const parties: Party[] = [
       {
         label: 'Élections générales de novembre 2019',
         chamber: 'Congreso de los Diputados',
+        level: 'national',
         date: '2019-11-10',
         seats: 52,
         totalSeats: 350,
@@ -1577,6 +1992,7 @@ export const parties: Party[] = [
       {
         label: 'Élections régionales d\'Andalousie 2026',
         chamber: 'Parlamento de Andalucía',
+        level: 'regional',
         date: '2026-05-17',
         seats: 15,
         totalSeats: 109,
@@ -1591,6 +2007,7 @@ export const parties: Party[] = [
       {
         label: 'Élections régionales de Castille-et-León 2026',
         chamber: 'Cortes de Castilla y León',
+        level: 'regional',
         date: '2026-03-15',
         seats: 14,
         totalSeats: 82,
@@ -1604,6 +2021,7 @@ export const parties: Party[] = [
       {
         label: 'Élections régionales d\'Aragon 2026',
         chamber: 'Cortes de Aragón',
+        level: 'regional',
         date: '2026-02-08',
         seats: 14,
         totalSeats: 67,
@@ -1617,6 +2035,7 @@ export const parties: Party[] = [
       {
         label: 'Élections régionales d\'Estrémadure 2025',
         chamber: 'Asamblea de Extremadura',
+        level: 'regional',
         date: '2025-12-21',
         seats: 11,
         totalSeats: 65,
@@ -1626,6 +2045,20 @@ export const parties: Party[] = [
           url: 'https://en.wikipedia.org/wiki/2025_Extremaduran_regional_election',
           accessedOn: '2026-09-10',
           note: "Gain de 6 sièges, ouvrant la série de scrutins régionaux qui ont marqué le début de l'année 2026 en Espagne.",
+        },
+      },
+      {
+        label: 'Élections européennes 2024',
+        chamber: 'Parlement européen',
+        level: 'european',
+        date: '2024-06-09',
+        seats: 6,
+        totalSeats: 61,
+        votePercent: 9.63,
+        source: {
+          name: "Parlement européen — résultats des élections européennes 2024, Espagne",
+          url: 'https://results.elections.europa.eu/en/national-results/spain/2024-2029/',
+          accessedOn: '2026-12-23',
         },
       },
     ],
@@ -1660,11 +2093,12 @@ export const parties: Party[] = [
     positioning: 'National-populiste, droite radicale',
     electoralStatus: 'extra-parlementaire',
     electoralStatusDetail:
-      "Créé en 2024 par la personnalité des réseaux sociaux Luis « Alvise » Pérez comme simple groupement électoral pour les européennes de juin 2024, où il obtient 3 sièges. Formellement enregistré comme parti politique le 31 janvier 2025 puis officiellement lancé comme force nationale le 12 octobre 2025 ; ne s'est pas encore présenté à des élections législatives espagnoles et ne siège donc pas au Congreso de los Diputados.",
+      "Créé en 2024 par la personnalité des réseaux sociaux Luis « Alvise » Pérez comme simple groupement électoral pour les européennes de juin 2024, où il obtient 3 sièges. Formellement enregistré comme parti politique le 31 janvier 2025 puis officiellement lancé comme force nationale le 12 octobre 2025. À sa première participation à des élections générales, le 29 novembre 2026, il obtient 1,64 % des voix et aucun siège : il ne siège donc pas au Congreso de los Diputados.",
     electoralStatusSource: {
-      name: 'France 24 — Spanish social media star launches new far-right party',
-      url: 'https://www.france24.com/en/live-news/20251012-spanish-social-media-star-launches-new-far-right-party',
-      accessedOn: '2026-09-09',
+      name: 'Wikipedia — 2026 Spanish general election',
+      url: 'https://en.wikipedia.org/wiki/2026_Spanish_general_election',
+      accessedOn: '2026-12-15',
+      note: "Création, enregistrement et lancement du parti : France 24, « Spanish social media star launches new far-right party » (https://www.france24.com/en/live-news/20251012-spanish-social-media-star-launches-new-far-right-party), consulté le 2026-09-09.",
     },
     officialWebsite: 'https://www.seacabolafiesta.com',
     socialAccounts: [
@@ -1695,8 +2129,24 @@ export const parties: Party[] = [
     },
     electoralHistory: [
       {
+        label: "Élections générales 2026",
+        chamber: 'Congreso de los Diputados',
+        level: 'national',
+        date: '2026-11-29',
+        seats: 0,
+        totalSeats: 350,
+        votePercent: 1.64,
+        source: {
+          name: "Wikipedia — 2026 Spanish general election",
+          url: "https://en.wikipedia.org/wiki/2026_Spanish_general_election",
+          accessedOn: '2026-12-15',
+          note: "Première participation du parti à des élections générales ; résultats provisoires (99,99 % des bureaux dépouillés).",
+        },
+      },
+      {
         label: 'Élections européennes 2024',
         chamber: 'Parlement européen (liste espagnole)',
+        level: 'european',
         date: '2024-06-09',
         seats: 3,
         totalSeats: 61,
@@ -1768,6 +2218,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2026',
         chamber: 'Országgyűlés (Assemblée nationale)',
+        level: 'national',
         date: '2026-04-12',
         seats: 52,
         totalSeats: 199,
@@ -1782,6 +2233,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2022',
         chamber: 'Országgyűlés (Assemblée nationale)',
+        level: 'national',
         date: '2022-04-03',
         seats: 135,
         totalSeats: 199,
@@ -1791,6 +2243,21 @@ export const parties: Party[] = [
           url: 'https://en.wikipedia.org/wiki/2022_Hungarian_parliamentary_election',
           accessedOn: '2026-09-15',
           note: "Part de voix la plus élevée obtenue par un parti hongrois depuis 1989.",
+        },
+      },
+      {
+        label: 'Élections européennes 2024',
+        chamber: 'Parlement européen',
+        level: 'european',
+        date: '2024-06-09',
+        seats: 11,
+        totalSeats: 21,
+        votePercent: 44.82,
+        source: {
+          name: "Parlement européen — résultats des élections européennes 2024, Hongrie",
+          url: 'https://results.elections.europa.eu/en/national-results/hungary/2024-2029/',
+          accessedOn: '2026-12-23',
+          note: "Liste commune Fidesz–KDNP.",
         },
       },
     ],
@@ -1863,6 +2330,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2026',
         chamber: 'Országgyűlés',
+        level: 'national',
         date: '2026-04-12',
         seats: 6,
         totalSeats: 199,
@@ -1876,6 +2344,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2022',
         chamber: 'Országgyűlés',
+        level: 'national',
         date: '2022-04-03',
         seats: 6,
         totalSeats: 199,
@@ -1885,6 +2354,20 @@ export const parties: Party[] = [
           url: 'https://en.wikipedia.org/wiki/2022_Hungarian_parliamentary_election',
           accessedOn: '2026-10-21',
           note: 'Première entrée au Parlement : 6 sièges et 5,88 % des voix de liste, troisième force derrière le Fidesz-KDNP et l\'alliance d\'opposition.',
+        },
+      },
+      {
+        label: 'Élections européennes 2024',
+        chamber: 'Parlement européen',
+        level: 'european',
+        date: '2024-06-09',
+        seats: 1,
+        totalSeats: 21,
+        votePercent: 6.71,
+        source: {
+          name: "Parlement européen — résultats des élections européennes 2024, Hongrie",
+          url: 'https://results.elections.europa.eu/en/national-results/hungary/2024-2029/',
+          accessedOn: '2026-12-23',
         },
       },
     ],
@@ -1938,16 +2421,17 @@ export const parties: Party[] = [
     actionStatus: {
       tag: 'mesures_concretes',
       source: {
-        name: "Migri — Longer period of residence required for citizenship as of 1 October 2024",
-        url: "https://migri.fi/en/-/longer-period-of-residence-required-for-citizenship-as-of-1-october-2024",
-        accessedOn: '2026-10-21',
-        note: "Réforme de la loi sur la nationalité adoptée sous le gouvernement Orpo, dont le parti est membre : durée de résidence requise portée à huit ans en règle générale à partir du 1er octobre 2024. Les étapes suivantes de la réforme sont en cours.",
+        name: 'Migri — Information on Finnish citizenship',
+        url: 'https://migri.fi/en/information-on-finnish-citizenship',
+        accessedOn: '2026-12-15',
+        note: "Loi sur la nationalité modifiée pendant la participation du parti au gouvernement Orpo : depuis le 1er octobre 2024, la durée de résidence requise est de huit ans en règle générale (cinq ans notamment pour les demandeurs justifiant des compétences linguistiques requises). Étape suivante, en vigueur le 1er janvier 2027 : une exigence de connaissances civiques, attestée notamment par un test de citoyenneté, pour les demandes déposées à partir du 1er mars 2027.",
       },
     },
     electoralHistory: [
       {
         label: 'Élections législatives 2023',
         chamber: 'Eduskunta',
+        level: 'national',
         date: '2023-04-02',
         seats: 46,
         totalSeats: 200,
@@ -1961,6 +2445,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2019',
         chamber: 'Eduskunta',
+        level: 'national',
         date: '2019-04-14',
         seats: 39,
         totalSeats: 200,
@@ -1969,6 +2454,20 @@ export const parties: Party[] = [
           name: "Wikipedia — 2019 Finnish parliamentary election",
           url: 'https://en.wikipedia.org/wiki/2019_Finnish_parliamentary_election',
           accessedOn: '2026-09-15',
+        },
+      },
+      {
+        label: 'Élections européennes 2024',
+        chamber: 'Parlement européen',
+        level: 'european',
+        date: '2024-06-09',
+        seats: 1,
+        totalSeats: 15,
+        votePercent: 7.6,
+        source: {
+          name: "Parlement européen — résultats des élections européennes 2024, Finlande",
+          url: 'https://results.elections.europa.eu/en/national-results/finland/2024-2029/',
+          accessedOn: '2026-12-23',
         },
       },
     ],
@@ -2041,6 +2540,7 @@ export const parties: Party[] = [
       {
         label: 'Élections fédérales 2024',
         chamber: 'Chambre des représentants',
+        level: 'national',
         date: '2024-06-09',
         seats: 20,
         totalSeats: 150,
@@ -2054,6 +2554,7 @@ export const parties: Party[] = [
       {
         label: 'Élections fédérales 2019',
         chamber: 'Chambre des représentants',
+        level: 'national',
         date: '2019-05-26',
         seats: 18,
         totalSeats: 150,
@@ -2063,6 +2564,20 @@ export const parties: Party[] = [
           url: 'https://en.wikipedia.org/wiki/2019_Belgian_federal_election',
           accessedOn: '2026-09-15',
           note: "Gain de 15 sièges par rapport à 2014, avec 19,05% des voix côté flamand.",
+        },
+      },
+      {
+        label: 'Élections européennes 2024',
+        chamber: 'Parlement européen',
+        level: 'european',
+        date: '2024-06-09',
+        seats: 3,
+        totalSeats: 22,
+        votePercent: 14.5,
+        source: {
+          name: "Parlement européen — résultats des élections européennes 2024, Belgique",
+          url: 'https://results.elections.europa.eu/en/national-results/belgium/2024-2029/',
+          accessedOn: '2026-12-23',
         },
       },
     ],
@@ -2135,6 +2650,7 @@ export const parties: Party[] = [
       {
         label: 'Élections fédérales 2023',
         chamber: 'Conseil national',
+        level: 'national',
         date: '2023-10-22',
         seats: 62,
         totalSeats: 200,
@@ -2149,6 +2665,7 @@ export const parties: Party[] = [
       {
         label: 'Élections fédérales 2019',
         chamber: 'Conseil national',
+        level: 'national',
         date: '2019-10-20',
         seats: 53,
         totalSeats: 200,
@@ -2219,6 +2736,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives anticipées 2025',
         chamber: 'Assembleia da República',
+        level: 'national',
         date: '2025-05-18',
         seats: 60,
         totalSeats: 230,
@@ -2233,6 +2751,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2024',
         chamber: 'Assembleia da República',
+        level: 'national',
         date: '2024-03-10',
         seats: 50,
         totalSeats: 230,
@@ -2242,6 +2761,20 @@ export const parties: Party[] = [
           url: 'https://en.wikipedia.org/wiki/2024_Portuguese_legislative_election',
           accessedOn: '2026-09-15',
           note: "Le parti plus que quadruple son nombre de sièges et devient la troisième force du Parlement.",
+        },
+      },
+      {
+        label: 'Élections européennes 2024',
+        chamber: 'Parlement européen',
+        level: 'european',
+        date: '2024-06-09',
+        seats: 2,
+        totalSeats: 21,
+        votePercent: 9.99,
+        source: {
+          name: "Parlement européen — résultats des élections européennes 2024, Portugal",
+          url: 'https://results.elections.europa.eu/en/national-results/portugal/2024-2029/',
+          accessedOn: '2026-12-23',
         },
       },
     ],
@@ -2336,6 +2869,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2023',
         chamber: 'Sejm',
+        level: 'national',
         date: '2023-10-15',
         seats: 194,
         totalSeats: 460,
@@ -2350,6 +2884,7 @@ export const parties: Party[] = [
       {
         label: 'Élections sénatoriales 2023',
         chamber: 'Sénat',
+        level: 'national',
         date: '2023-10-15',
         seats: 34,
         totalSeats: 100,
@@ -2364,6 +2899,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2019',
         chamber: 'Sejm',
+        level: 'national',
         date: '2019-10-13',
         seats: 235,
         totalSeats: 460,
@@ -2373,6 +2909,21 @@ export const parties: Party[] = [
           url: 'https://en.wikipedia.org/wiki/2023_Polish_parliamentary_election',
           accessedOn: '2026-09-13',
           note: 'Deuxième majorité absolue consécutive, après celle de 2015.',
+        },
+      },
+      {
+        label: 'Élections européennes 2024',
+        chamber: 'Parlement européen',
+        level: 'european',
+        date: '2024-06-09',
+        seats: 20,
+        totalSeats: 53,
+        votePercent: 36.16,
+        source: {
+          name: "Parlement européen — résultats des élections européennes 2024, Pologne",
+          url: 'https://results.elections.europa.eu/en/national-results/poland/2024-2029/',
+          accessedOn: '2026-12-23',
+          note: "Liste Prawo i Sprawiedliwość, qui comprenait aussi Suwerenna Polska.",
         },
       },
     ],
@@ -2391,6 +2942,7 @@ export const parties: Party[] = [
       summary:
         "Maillage territorial de premier plan : 239 sièges sur les 552 des assemblées régionales (sejmiks) aux élections locales d'avril 2024, avec 34,27% des voix au niveau national et la première place dans sept régions sur seize, principalement à l'est et au sud-est du pays. Le parti a toutefois perdu le contrôle de la plupart des exécutifs régionaux, faute d'alliés.",
       regionalCouncillors: 239,
+      regionalCouncillorsOf: 552,
       source: {
         name: 'TVP World — Regional assembly results in the Polish local elections of 2024',
         url: 'https://tvpworld.com/76871385/detailed-outline-of-regional-assembly-results-in-the-polish-local-elections-of-2024',
@@ -2447,6 +2999,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2023',
         chamber: 'Sejm',
+        level: 'national',
         date: '2023-10-15',
         seats: 18,
         totalSeats: 460,
@@ -2460,6 +3013,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2019',
         chamber: 'Sejm',
+        level: 'national',
         date: '2019-10-13',
         seats: 11,
         totalSeats: 460,
@@ -2469,6 +3023,21 @@ export const parties: Party[] = [
           url: 'https://en.wikipedia.org/wiki/2019_Polish_parliamentary_election',
           accessedOn: '2026-09-15',
           note: "Gain de 8 sièges par rapport au scrutin précédent.",
+        },
+      },
+      {
+        label: 'Élections européennes 2024',
+        chamber: 'Parlement européen',
+        level: 'european',
+        date: '2024-06-09',
+        seats: 6,
+        totalSeats: 53,
+        votePercent: 12.08,
+        source: {
+          name: "Parlement européen — résultats des élections européennes 2024, Pologne",
+          url: 'https://results.elections.europa.eu/en/national-results/poland/2024-2029/',
+          accessedOn: '2026-12-23',
+          note: "Liste Konfederacja Wolność i Niepodległość, qui comprenait aussi la Konfederacja Korony Polskiej, le Ruch Narodowy et Nowa Nadzieja.",
         },
       },
     ],
@@ -2597,6 +3166,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2025',
         chamber: 'Storting',
+        level: 'national',
         date: '2025-09-08',
         seats: 47,
         totalSeats: 169,
@@ -2611,6 +3181,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2021',
         chamber: 'Storting',
+        level: 'national',
         date: '2021-09-13',
         seats: 21,
         totalSeats: 169,
@@ -2681,6 +3252,7 @@ export const parties: Party[] = [
       {
         label: 'Élections sénatoriales 2026',
         chamber: 'Sénat',
+        level: 'national',
         date: '2026-10-09',
         seats: 0,
         totalSeats: 81,
@@ -2695,6 +3267,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2025',
         chamber: 'Chambre des députés',
+        level: 'national',
         date: '2025-10-03',
         seats: 15,
         totalSeats: 200,
@@ -2708,6 +3281,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2021',
         chamber: 'Chambre des députés',
+        level: 'national',
         date: '2021-10-09',
         seats: 20,
         totalSeats: 200,
@@ -2716,6 +3290,21 @@ export const parties: Party[] = [
           name: "Wikipedia — 2021 Czech parliamentary election",
           url: 'https://en.wikipedia.org/wiki/2021_Czech_parliamentary_election',
           accessedOn: '2026-09-15',
+        },
+      },
+      {
+        label: 'Élections européennes 2024',
+        chamber: 'Parlement européen',
+        level: 'european',
+        date: '2024-06-08',
+        seats: 1,
+        totalSeats: 21,
+        votePercent: 5.73,
+        source: {
+          name: "Parlement européen — résultats des élections européennes 2024, Tchéquie",
+          url: 'https://results.elections.europa.eu/en/national-results/czechia/2024-2029/',
+          accessedOn: '2026-12-23',
+          note: "Liste commune SPD a Trikolora (Svoboda a přímá demokracie, Trikolóra hnutí občanů).",
         },
       },
     ],
@@ -2778,6 +3367,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives de juin 2023',
         chamber: 'Vouli ton Ellinon',
+        level: 'national',
         date: '2023-06-25',
         seats: 12,
         totalSeats: 300,
@@ -2791,6 +3381,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives de mai 2023',
         chamber: 'Vouli ton Ellinon',
+        level: 'national',
         date: '2023-05-21',
         seats: 16,
         totalSeats: 300,
@@ -2800,6 +3391,20 @@ export const parties: Party[] = [
           url: 'https://en.wikipedia.org/wiki/May_2023_Greek_parliamentary_election',
           accessedOn: '2026-09-09',
           note: "Scrutin sans prime majoritaire ; le second tour de juin 2023, avec prime au premier parti, a réduit le nombre de sièges de la plupart des petits partis dont Elliniki Lisi.",
+        },
+      },
+      {
+        label: 'Élections européennes 2024',
+        chamber: 'Parlement européen',
+        level: 'european',
+        date: '2024-06-09',
+        seats: 2,
+        totalSeats: 21,
+        votePercent: 9.3,
+        source: {
+          name: "Parlement européen — résultats des élections européennes 2024, Grèce",
+          url: 'https://results.elections.europa.eu/en/national-results/greece/2024-2029/',
+          accessedOn: '2026-12-23',
         },
       },
     ],
@@ -2861,6 +3466,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives de juin 2023',
         chamber: 'Vouli ton Ellinon',
+        level: 'national',
         date: '2023-06-25',
         seats: 10,
         totalSeats: 300,
@@ -2870,6 +3476,20 @@ export const parties: Party[] = [
           url: 'https://data.ipu.org/parliament/GR/GR-LC01/election/GR-LC01-E20230625/',
           accessedOn: '2026-09-09',
           note: "Première entrée au Parlement, un an après sa fondation.",
+        },
+      },
+      {
+        label: 'Élections européennes 2024',
+        chamber: 'Parlement européen',
+        level: 'european',
+        date: '2024-06-09',
+        seats: 1,
+        totalSeats: 21,
+        votePercent: 4.37,
+        source: {
+          name: "Parlement européen — résultats des élections européennes 2024, Grèce",
+          url: 'https://results.elections.europa.eu/en/national-results/greece/2024-2029/',
+          accessedOn: '2026-12-23',
         },
       },
     ],
@@ -2933,6 +3553,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives de juin 2023',
         chamber: 'Vouli ton Ellinon',
+        level: 'national',
         date: '2023-06-25',
         seats: 12,
         totalSeats: 300,
@@ -3003,6 +3624,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2024',
         chamber: 'Chambre des députés',
+        level: 'national',
         date: '2024-12-01',
         seats: 63,
         totalSeats: 331,
@@ -3012,6 +3634,21 @@ export const parties: Party[] = [
           url: 'https://data.ipu.org/parliament/RO/RO-LC01/election/RO-LC01-E20241201/',
           accessedOn: '2026-09-09',
           note: "Deuxième force politique du pays, avec un gain de 30 sièges par rapport à 2020 ; a également remporté 28 sièges sur 136 au Sénat.",
+        },
+      },
+      {
+        label: 'Élections européennes 2024',
+        chamber: 'Parlement européen',
+        level: 'european',
+        date: '2024-06-09',
+        seats: 6,
+        totalSeats: 33,
+        votePercent: 14.93,
+        source: {
+          name: "Parlement européen — résultats des élections européennes 2024, Roumanie",
+          url: 'https://results.elections.europa.eu/en/national-results/romania/2024-2029/',
+          accessedOn: '2026-12-23',
+          note: "Liste de l'Alianța pentru Unirea Românilor, qui comprenait aussi le Partidul Național Conservator Român et le Partidul Români Pentru România.",
         },
       },
     ],
@@ -3074,6 +3711,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2024',
         chamber: 'Chambre des députés',
+        level: 'national',
         date: '2024-12-01',
         seats: 28,
         totalSeats: 331,
@@ -3083,6 +3721,20 @@ export const parties: Party[] = [
           url: 'https://www.rferl.org/a/sosoaca-romania-far-right-presidential-election/33209702.html',
           accessedOn: '2026-09-09',
           note: "Entrée au Parlement pour la première fois ; a également remporté 12 sièges sur 136 au Sénat le même jour.",
+        },
+      },
+      {
+        label: 'Élections européennes 2024',
+        chamber: 'Parlement européen',
+        level: 'european',
+        date: '2024-06-09',
+        seats: 2,
+        totalSeats: 33,
+        votePercent: 5.03,
+        source: {
+          name: "Parlement européen — résultats des élections européennes 2024, Roumanie",
+          url: 'https://results.elections.europa.eu/en/national-results/romania/2024-2029/',
+          accessedOn: '2026-12-23',
         },
       },
     ],
@@ -3144,6 +3796,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2023',
         chamber: 'Národná rada (Conseil national)',
+        level: 'national',
         date: '2023-09-30',
         seats: 10,
         totalSeats: 150,
@@ -3152,6 +3805,20 @@ export const parties: Party[] = [
           name: 'IPU Parline — Slovakia National Council September 2023 Election',
           url: 'https://data.ipu.org/parliament/SK/SK-LC01/election/SK-LC01-E20230930/',
           accessedOn: '2026-09-09',
+        },
+      },
+      {
+        label: 'Élections européennes 2024',
+        chamber: 'Parlement européen',
+        level: 'european',
+        date: '2024-06-08',
+        seats: 0,
+        totalSeats: 15,
+        votePercent: 1.9,
+        source: {
+          name: "Parlement européen — résultats des élections européennes 2024, Slovaquie",
+          url: 'https://results.elections.europa.eu/en/national-results/slovakia/2024-2029/',
+          accessedOn: '2026-12-23',
         },
       },
     ],
@@ -3214,6 +3881,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2023',
         chamber: 'Národná rada (Conseil national)',
+        level: 'national',
         date: '2023-09-30',
         seats: 0,
         totalSeats: 150,
@@ -3223,6 +3891,20 @@ export const parties: Party[] = [
           url: 'https://sita.sk/vysledky-predcasnych-volieb-na-slovensku-2023-zvoleni-poslanci-a-ucast-online/',
           accessedOn: '2026-09-09',
           note: "Sous le seuil des 5% requis pour entrer au Parlement, de justesse (4,75%) — d'où l'absence de député malgré une progression continue dans les sondages depuis.",
+        },
+      },
+      {
+        label: 'Élections européennes 2024',
+        chamber: 'Parlement européen',
+        level: 'european',
+        date: '2024-06-08',
+        seats: 2,
+        totalSeats: 15,
+        votePercent: 12.53,
+        source: {
+          name: "Parlement européen — résultats des élections européennes 2024, Slovaquie",
+          url: 'https://results.elections.europa.eu/en/national-results/slovakia/2024-2029/',
+          accessedOn: '2026-12-23',
         },
       },
     ],
@@ -3285,6 +3967,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2026',
         chamber: 'Folketing',
+        level: 'national',
         date: '2026-03-24',
         seats: 10,
         totalSeats: 179,
@@ -3298,6 +3981,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2022',
         chamber: 'Folketing',
+        level: 'national',
         date: '2022-11-01',
         seats: 14,
         totalSeats: 179,
@@ -3307,6 +3991,20 @@ export const parties: Party[] = [
           url: 'https://en.wikipedia.org/wiki/2022_Danish_general_election',
           accessedOn: '2026-09-09',
           note: 'Premier scrutin du parti, fondé quelques mois plus tôt la même année.',
+        },
+      },
+      {
+        label: 'Élections européennes 2024',
+        chamber: 'Parlement européen',
+        level: 'european',
+        date: '2024-06-09',
+        seats: 1,
+        totalSeats: 15,
+        votePercent: 7.39,
+        source: {
+          name: "Parlement européen — résultats des élections européennes 2024, Danemark",
+          url: 'https://results.elections.europa.eu/en/national-results/denmark/2024-2029/',
+          accessedOn: '2026-12-23',
         },
       },
     ],
@@ -3370,6 +4068,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2026',
         chamber: 'Folketing',
+        level: 'national',
         date: '2026-03-24',
         seats: 16,
         totalSeats: 179,
@@ -3384,6 +4083,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2022',
         chamber: 'Folketing',
+        level: 'national',
         date: '2022-11-01',
         seats: 5,
         totalSeats: 179,
@@ -3393,6 +4093,20 @@ export const parties: Party[] = [
           url: 'https://en.wikipedia.org/wiki/2022_Danish_general_election',
           accessedOn: '2026-09-09',
           note: "Recul à 5 sièges, en grande partie au profit du Danmarksdemokraterne, alors nouvellement fondé.",
+        },
+      },
+      {
+        label: 'Élections européennes 2024',
+        chamber: 'Parlement européen',
+        level: 'european',
+        date: '2024-06-09',
+        seats: 1,
+        totalSeats: 15,
+        votePercent: 6.37,
+        source: {
+          name: "Parlement européen — résultats des élections européennes 2024, Danemark",
+          url: 'https://results.elections.europa.eu/en/national-results/denmark/2024-2029/',
+          accessedOn: '2026-12-23',
         },
       },
     ],
@@ -3455,6 +4169,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2026',
         chamber: 'Folketing',
+        level: 'national',
         date: '2026-03-24',
         seats: 4,
         totalSeats: 179,
@@ -3516,6 +4231,7 @@ export const parties: Party[] = [
       {
         label: 'Élection partielle fédérale de Farrer 2026',
         chamber: 'Chambre des représentants',
+        level: 'national',
         date: '2026-05-09',
         seats: 1,
         totalSeats: 150,
@@ -3530,6 +4246,7 @@ export const parties: Party[] = [
       {
         label: "Élection générale d'Australie-Méridionale 2026",
         chamber: "House of Assembly d'Australie-Méridionale",
+        level: 'regional',
         date: '2026-03-21',
         seats: 4,
         totalSeats: 47,
@@ -3544,6 +4261,7 @@ export const parties: Party[] = [
       {
         label: 'Élections fédérales 2025',
         chamber: 'Sénat australien',
+        level: 'national',
         date: '2025-05-03',
         seats: 4,
         totalSeats: 76,
@@ -3557,6 +4275,7 @@ export const parties: Party[] = [
       {
         label: 'Élections fédérales 2022',
         chamber: 'Sénat australien',
+        level: 'national',
         date: '2022-05-21',
         seats: 2,
         totalSeats: 76,
@@ -3626,6 +4345,7 @@ export const parties: Party[] = [
       {
         label: 'Élections fédérales 2025',
         chamber: 'Chambre des communes',
+        level: 'national',
         date: '2025-04-28',
         seats: 0,
         totalSeats: 343,
@@ -3640,6 +4360,7 @@ export const parties: Party[] = [
       {
         label: 'Élections fédérales 2021',
         chamber: 'Chambre des communes',
+        level: 'national',
         date: '2021-09-20',
         seats: 0,
         totalSeats: 338,
@@ -3700,6 +4421,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2024',
         chamber: 'Sabor',
+        level: 'national',
         date: '2024-04-17',
         seats: 14,
         totalSeats: 151,
@@ -3709,6 +4431,20 @@ export const parties: Party[] = [
           url: 'https://data.ipu.org/parliament/HR/HR-LC01/election/HR-LC01-E20240417/',
           accessedOn: '2026-09-09',
           note: "Résultat de la coalition menée par Domovinski pokret ; le parti a rejoint la coalition gouvernementale avec le HDZ le mois suivant.",
+        },
+      },
+      {
+        label: 'Élections européennes 2024',
+        chamber: 'Parlement européen',
+        level: 'european',
+        date: '2024-06-09',
+        seats: 1,
+        totalSeats: 12,
+        votePercent: 8.82,
+        source: {
+          name: "Parlement européen — résultats des élections européennes 2024, Croatie",
+          url: 'https://results.elections.europa.eu/en/national-results/croatia/2024-2029/',
+          accessedOn: '2026-12-23',
         },
       },
     ],
@@ -3779,6 +4515,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2024',
         chamber: 'Sabor',
+        level: 'national',
         date: '2024-04-17',
         seats: 2,
         totalSeats: 151,
@@ -3793,6 +4530,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2020',
         chamber: 'Sabor',
+        level: 'national',
         date: '2020-07-05',
         seats: 4,
         totalSeats: 151,
@@ -3872,6 +4610,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2026',
         chamber: 'Assemblée nationale (Državni zbor)',
+        level: 'national',
         date: '2026-03-22',
         seats: 28,
         totalSeats: 90,
@@ -3885,6 +4624,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2022',
         chamber: 'Assemblée nationale (Državni zbor)',
+        level: 'national',
         date: '2022-04-24',
         seats: 27,
         totalSeats: 90,
@@ -3893,6 +4633,20 @@ export const parties: Party[] = [
           name: 'Wikipedia — 2022 Slovenian parliamentary election',
           url: 'https://en.wikipedia.org/wiki/2022_Slovenian_parliamentary_election',
           accessedOn: '2026-09-09',
+        },
+      },
+      {
+        label: 'Élections européennes 2024',
+        chamber: 'Parlement européen',
+        level: 'european',
+        date: '2024-06-09',
+        seats: 4,
+        totalSeats: 9,
+        votePercent: 30.59,
+        source: {
+          name: "Parlement européen — résultats des élections européennes 2024, Slovénie",
+          url: 'https://results.elections.europa.eu/en/national-results/slovenia/2024-2029/',
+          accessedOn: '2026-12-23',
         },
       },
     ],
@@ -3917,11 +4671,11 @@ export const parties: Party[] = [
     positioning: 'National-populiste, pro-russe, droite radicale',
     electoralStatus: 'opposition',
     electoralStatusDetail:
-      "Recul électoral marqué aux élections législatives du 19 avril 2026 : 12 sièges (4,19% des voix), contre 33 sièges lors de la précédente Assemblée nationale où le parti était la deuxième force politique du pays. Reste dans l'opposition, n'ayant jamais participé à un gouvernement.",
+      "Recul électoral marqué aux élections législatives du 19 avril 2026 : 12 sièges (4,19 % des voix), contre 33 sièges à la précédente élection d'octobre 2024, où le parti était la troisième force politique du pays. Reste dans l'opposition, n'ayant jamais participé à un gouvernement.",
     electoralStatusSource: {
       name: 'Wikipedia — 2026 Bulgarian parliamentary election',
       url: 'https://en.wikipedia.org/wiki/2026_Bulgarian_parliamentary_election',
-      accessedOn: '2026-09-07',
+      accessedOn: '2026-12-15',
     },
     officialWebsite: 'https://vazrazhdane.bg',
     socialAccounts: [
@@ -3954,6 +4708,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2026',
         chamber: 'Assemblée nationale (Narodno sabranie)',
+        level: 'national',
         date: '2026-04-19',
         seats: 12,
         totalSeats: 240,
@@ -3967,6 +4722,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives précédentes',
         chamber: 'Assemblée nationale (Narodno sabranie)',
+        level: 'national',
         date: '2024-10-27',
         seats: 33,
         totalSeats: 240,
@@ -3975,6 +4731,20 @@ export const parties: Party[] = [
           url: 'https://en.wikipedia.org/wiki/2026_Bulgarian_parliamentary_election',
           accessedOn: '2026-09-09',
           note: "Deuxième force politique du pays avant le net recul de 2026 (-21 sièges).",
+        },
+      },
+      {
+        label: 'Élections européennes 2024',
+        chamber: 'Parlement européen',
+        level: 'european',
+        date: '2024-06-09',
+        seats: 3,
+        totalSeats: 17,
+        votePercent: 13.98,
+        source: {
+          name: "Parlement européen — résultats des élections européennes 2024, Bulgarie",
+          url: 'https://results.elections.europa.eu/en/national-results/bulgaria/2024-2029/',
+          accessedOn: '2026-12-23',
         },
       },
     ],
@@ -3999,11 +4769,11 @@ export const parties: Party[] = [
     positioning: 'National-populiste, droite radicale',
     electoralStatus: 'pouvoir',
     electoralStatusDetail:
-      "Partenaire de la coalition gouvernementale avec le National Party depuis les élections d'octobre 2023. Winston Peters, chef du parti, a occupé le poste de vice-Premier ministre. Des tensions existent avec son partenaire de coalition sur plusieurs aspects de la politique migratoire, à l'approche des élections générales de 2026.",
+      "Partenaire de la coalition gouvernementale avec le National Party depuis les élections d'octobre 2023 ; Winston Peters, chef du parti, a occupé le poste de vice-Premier ministre. Aux élections du 7 novembre 2026, le parti passe de 8 à 12 sièges (9,60 % des voix) ; la coalition sortante obtient 65 sièges sur 130, un de moins que la majorité, et les négociations sur le prochain gouvernement étaient en cours au 1er décembre 2026.",
     electoralStatusSource: {
-      name: 'NZ Herald',
-      url: 'https://www.nzherald.co.nz/nz/politics/new-zealand-first-national-at-odds-on-immigration-policy-whether-new-zealand-a-launch-pad-to-australia-jamie-ensor/5XMNMNSUURDOLBYMUU36ZLC5HI/',
-      accessedOn: '2026-09-07',
+      name: 'Wikipedia — 2026 New Zealand general election',
+      url: 'https://en.wikipedia.org/wiki/2026_New_Zealand_general_election',
+      accessedOn: '2026-12-01',
     },
     officialWebsite: 'https://www.nzfirst.nz',
     socialAccounts: [
@@ -4035,8 +4805,24 @@ export const parties: Party[] = [
     },
     electoralHistory: [
       {
+        label: 'Élections générales 2026',
+        chamber: 'Parlement néo-zélandais',
+        level: 'national',
+        date: '2026-11-07',
+        seats: 12,
+        totalSeats: 130,
+        votePercent: 9.6,
+        source: {
+          name: 'Wikipedia — 2026 New Zealand general election',
+          url: 'https://en.wikipedia.org/wiki/2026_New_Zealand_general_election',
+          accessedOn: '2026-12-01',
+          note: "Résultats officiels déclarés le 27 novembre 2026 ; aucun siège de circonscription.",
+        },
+      },
+      {
         label: 'Élections générales 2023',
         chamber: 'Parlement néo-zélandais',
+        level: 'national',
         date: '2023-10-14',
         seats: 8,
         totalSeats: 123,
@@ -4106,6 +4892,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2023',
         chamber: 'Riigikogu',
+        level: 'national',
         date: '2023-03-05',
         seats: 17,
         totalSeats: 101,
@@ -4120,6 +4907,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2019',
         chamber: 'Riigikogu',
+        level: 'national',
         date: '2019-03-03',
         seats: 19,
         totalSeats: 101,
@@ -4128,6 +4916,20 @@ export const parties: Party[] = [
           name: "Wikipedia — 2019 Estonian parliamentary election",
           url: 'https://en.wikipedia.org/wiki/2019_Estonian_parliamentary_election',
           accessedOn: '2026-09-15',
+        },
+      },
+      {
+        label: 'Élections européennes 2024',
+        chamber: 'Parlement européen',
+        level: 'european',
+        date: '2024-06-09',
+        seats: 1,
+        totalSeats: 7,
+        votePercent: 14.8,
+        source: {
+          name: "Parlement européen — résultats des élections européennes 2024, Estonie",
+          url: 'https://results.elections.europa.eu/en/national-results/estonia/2024-2029/',
+          accessedOn: '2026-12-23',
         },
       },
     ],
@@ -4190,6 +4992,7 @@ export const parties: Party[] = [
       {
         label: "Élections législatives 2026",
         chamber: "Saeima",
+        level: 'national',
         date: '2026-10-03',
         seats: 10,
         totalSeats: 100,
@@ -4203,6 +5006,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2022',
         chamber: 'Saeima',
+        level: 'national',
         date: '2022-10-01',
         seats: 13,
         totalSeats: 100,
@@ -4212,6 +5016,20 @@ export const parties: Party[] = [
           url: 'https://en.wikipedia.org/wiki/2022_Latvian_parliamentary_election',
           accessedOn: '2026-09-09',
           note: 'Score quasiment stable par rapport à 2018 ; entré dans la coalition gouvernementale de Krišjānis Kariņš après ce scrutin.',
+        },
+      },
+      {
+        label: 'Élections européennes 2024',
+        chamber: 'Parlement européen',
+        level: 'european',
+        date: '2024-06-08',
+        seats: 2,
+        totalSeats: 9,
+        votePercent: 22.07,
+        source: {
+          name: "Parlement européen — résultats des élections européennes 2024, Lettonie",
+          url: 'https://results.elections.europa.eu/en/national-results/latvia/2024-2029/',
+          accessedOn: '2026-12-23',
         },
       },
     ],
@@ -4274,6 +5092,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2023',
         chamber: 'Chambre des députés',
+        level: 'national',
         date: '2023-10-08',
         seats: 5,
         totalSeats: 60,
@@ -4283,6 +5102,20 @@ export const parties: Party[] = [
           url: 'https://data.ipu.org/parliament/LU/LU-LC01/election/LU-LC01-E20231008/',
           accessedOn: '2026-09-09',
           note: 'Quatrième force du pays, derrière le CSV, le DP et le LSAP.',
+        },
+      },
+      {
+        label: 'Élections européennes 2024',
+        chamber: 'Parlement européen',
+        level: 'european',
+        date: '2024-06-09',
+        seats: 1,
+        totalSeats: 6,
+        votePercent: 11.77,
+        source: {
+          name: "Parlement européen — résultats des élections européennes 2024, Luxembourg",
+          url: 'https://results.elections.europa.eu/en/national-results/luxembourg/2024-2029/',
+          accessedOn: '2026-12-23',
         },
       },
     ],
@@ -4346,6 +5179,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2026',
         chamber: 'Chambre des représentants',
+        level: 'national',
         date: '2026-05-24',
         seats: 8,
         totalSeats: 56,
@@ -4360,6 +5194,7 @@ export const parties: Party[] = [
       {
         label: 'Élections législatives 2021',
         chamber: 'Chambre des représentants',
+        level: 'national',
         date: '2021-05-30',
         seats: 4,
         totalSeats: 56,
@@ -4368,6 +5203,20 @@ export const parties: Party[] = [
           name: 'IPU Parline — Cyprus House of Representatives May 2021 Election',
           url: 'https://data.ipu.org/parliament/CY/CY-LC01/election/CY-LC01-E20210530/',
           accessedOn: '2026-09-09',
+        },
+      },
+      {
+        label: 'Élections européennes 2024',
+        chamber: 'Parlement européen',
+        level: 'european',
+        date: '2024-06-09',
+        seats: 1,
+        totalSeats: 6,
+        votePercent: 11.19,
+        source: {
+          name: "Parlement européen — résultats des élections européennes 2024, Chypre",
+          url: 'https://results.elections.europa.eu/en/national-results/cyprus/2024-2029/',
+          accessedOn: '2026-12-23',
         },
       },
     ],
@@ -4431,6 +5280,7 @@ export const parties: Party[] = [
       {
         label: 'Élections municipales de Reykjavik 2026',
         chamber: 'Conseil municipal de Reykjavik',
+        level: 'local',
         date: '2026-05-16',
         seats: 3,
         totalSeats: 23,
@@ -4493,6 +5343,7 @@ export const parties: Party[] = [
       {
         label: 'Élections générales anticipées 2026',
         chamber: 'Chambre des représentants (Shūgiin)',
+        level: 'national',
         date: '2026-02-08',
         seats: 15,
         totalSeats: 465,
@@ -4507,6 +5358,7 @@ export const parties: Party[] = [
       {
         label: 'Élections à la Chambre des conseillers 2025',
         chamber: 'Chambre des conseillers (Sangiin)',
+        level: 'national',
         date: '2025-07-20',
         seats: 14,
         totalSeats: 248,
@@ -4521,6 +5373,7 @@ export const parties: Party[] = [
       {
         label: 'Élections à la Chambre des conseillers 2022',
         chamber: 'Chambre des conseillers (Sangiin)',
+        level: 'national',
         date: '2022-07-10',
         seats: 1,
         totalSeats: 248,

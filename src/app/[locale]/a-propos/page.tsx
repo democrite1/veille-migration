@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { pageMetadata } from '@/lib/metadata';
+import PageHeader from '@/components/PageHeader';
 import { PUBLISHER, donationUrl, isNamed } from '@/lib/publisher';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -13,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="card space-y-2">
-      <h2 className="font-serif text-lg font-semibold">{title}</h2>
+      <h2 className="h-section mb-2">{title}</h2>
       {children}
     </section>
   );
@@ -28,10 +29,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="font-serif text-3xl font-semibold tracking-tight">{t('title')}</h1>
-        <p className="mt-3 max-w-2xl text-muted">{t('intro')}</p>
-      </div>
+      <PageHeader title={t('title')} intro={t('intro')} />
 
       <Section title={t('publisherTitle')}>
         <p className="text-sm">{isNamed() ? t('publisherNamed', { name: PUBLISHER.name! }) : t('publisherAnonymous')}</p>

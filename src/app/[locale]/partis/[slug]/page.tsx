@@ -1,18 +1,23 @@
+import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
+import { Link } from '@/i18n/navigation';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { getPartyBySlug, getParties } from '@/lib/queries';
-import type { Party } from '@/data/types';
+import type { ElectoralResult, Party, ResultLevel, Source } from '@/data/types';
 import {
   ActionStatusBadge,
   ElectoralStatusBadge,
   IntentionBadge,
 } from '@/components/ClassificationBadges';
+import { LINE_FILL, lineOf } from '@/lib/lines';
 import SourceCite from '@/components/SourceCite';
 import CountryBanner from '@/components/CountryBanner';
+import SeatPie from '@/components/SeatPie';
 import { setRequestLocale } from 'next-intl/server';
 import { pageMetadata } from '@/lib/metadata';
 import { isoDay, lastChecked } from '@/lib/freshness';
 import { countryName } from '@/lib/scope';
+import { useProse } from '@/lib/prose';
 
 export async function generateStaticParams() {
   const parties = await getParties();
@@ -44,143 +49,367 @@ export default async function PartyPage({
   return <PartyPageInner party={party} />;
 }
 
+/** A numbered section: main column, and its sources as margin notes. */
+function Section({ id, title, notes, children }: { id: string; title: string; notes?: ReactNode; children: ReactNode }) {
+  return (
+    <section aria-labelledby={id} className="card atlas-row">
+      <div className="min-w-0 max-w-measure">
+        <h2 id={id} className="h-section mb-4">
+          {title}
+        </h2>
+        {children}
+      </div>
+      {notes ? <aside className="atlas-notes self-start lg:mt-12">{notes}</aside> : null}
+    </section>
+  );
+}
+
+const Ref = ({ n }: { n: number | number[] }) => (
+  <sup className="num ml-0.5 font-sans text-xs text-accent">{Array.isArray(n) ? n.join(", ") : n}</sup>
+);
+
+/**
+ * Note numbers in reading order. Every source gets one number, the same
+ * wherever it is cited, so a margin note and the text it supports agree.
+ */
+function numberSources(sources: (Source | undefined)[]): (s: Source) => number {
+  const numbers = new Map<Source, number>();
+  for (const s of sources) if (s && !numbers.has(s)) numbers.set(s, numbers.size + 1);
+  return (s) => numbers.get(s) ?? 0;
+}
+
+/** One tile of the current situation: a pie and its figures, or a bare count. */
+type NowItem = { key: string; title: string; pie?: { seats: number; total: number }; lines: ReactNode[]; sources: Source[]; note?: string };
+
+/**
+ * Profile order (lot 4): the party's current situation first (F3: national
+ * status, then one pie per assembly at each tier, from its latest election),
+ * then what it wants and what it has done (the two axes of the method), its
+ * results, its local presence and its identity card (F4). National and
+ * European results are kept apart from regional and local ones, which do not
+ * compare.
+ */
 function PartyPageInner({ party }: { party: Party }) {
   const t = useTranslations('parties');
-  const tc = useTranslations('common');
   const format = useFormatter();
   const locale = useLocale();
   const checked = lastChecked(party);
-  const day = (d: string) => (
-    <time dateTime={d}>{format.dateTime(isoDay(d), { dateStyle: 'long' })}</time>
-  );
+  const prose = useProse();
+  const day = (d: string) => <time dateTime={d}>{format.dateTime(isoDay(d), { dateStyle: 'long' })}</time>;
+  const pct = (v: number) => format.number(v / 100, { style: 'percent', maximumFractionDigits: 2 });
+  const share = (seats: number, total: number) => format.number(seats / total, { style: 'percent', maximumFractionDigits: 1 });
   const eu = party.europeanRepresentation;
+  const local = party.localImplantation;
+  const history = party.electoralHistory ?? [];
+  const nationalResults = history.filter((r) => r.level === 'national' || r.level === 'european');
+  const regionalResults = history.filter((r) => r.level === 'regional' || r.level === 'local');
+  const steps = party.actionStatusHistory ?? [];
+
+  // Current situation: the latest result in each assembly (history is sorted
+  // most recent first), grouped by tier. Only tiers with sourced figures show.
+  const latest = (levels: ResultLevel[]) => {
+    const seen = new Set<string>();
+    return history.filter((r) => {
+      const k = r.chamber ?? r.label;
+      if (!levels.includes(r.level) || seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    });
+  };
+  const resultItem = (r: ElectoralResult): NowItem => ({
+    key: `${r.chamber}-${r.date}`,
+    title: r.chamber ?? r.label,
+    pie: { seats: r.seats, total: r.totalSeats },
+    lines: [
+      t('seats', { seats: r.seats, total: r.totalSeats, share: share(r.seats, r.totalSeats) }),
+      ...(r.votePercent != null ? [t('votes', { pct: pct(r.votePercent) })] : []),
+      <span key="when" className="text-muted">
+        {t.rich('heldOn', { date: () => day(r.date) })}
+      </span>,
+    ],
+    note: r.government?.summary,
+    sources: !r.government ? [r.source] : r.government.source.url === r.source.url ? [r.government.source] : [r.source, r.government.source],
+  });
+  // Elected officials counted in the profile's local presence: a pie when the
+  // whole is sourced too (communes, regional seats), a bare count otherwise.
+  const countItem = (
+    key: string,
+    title: string,
+    n: number,
+    of: number | undefined,
+    bare: (n: number) => string,
+    withTotal?: (n: number, of: number) => string,
+  ): NowItem => ({
+    key,
+    title,
+    pie: of ? { seats: n, total: of } : undefined,
+    lines: [of && withTotal ? withTotal(n, of) : bare(n)],
+    sources: of && local?.totalsSource ? [local.source, local.totalsSource] : local ? [local.source] : [],
+  });
+  const euVote = latest(['european'])[0];
+  const nowGroups: { level: ResultLevel; items: NowItem[] }[] = [
+    { level: 'national' as const, items: latest(['national']).map(resultItem) },
+    {
+      level: 'european' as const,
+      items: eu
+        ? [
+            {
+              key: 'eu',
+              title: t('europeanParliament'),
+              pie: eu.totalCountryMeps ? { seats: eu.meps, total: eu.totalCountryMeps } : undefined,
+              lines: [
+                eu.totalCountryMeps
+                  ? t('mepsOfTotalShare', { count: eu.meps, total: eu.totalCountryMeps, share: share(eu.meps, eu.totalCountryMeps) })
+                  : t('meps', { count: eu.meps }),
+                ...(eu.europeanGroup ? [t('europeanGroup', { group: eu.europeanGroup })] : []),
+                // The party's own list at the last European election, when it ran (lot 5).
+                ...(euVote?.votePercent != null ? [t('votes', { pct: pct(euVote.votePercent) })] : []),
+                ...(euVote
+                  ? [
+                      <span key="when" className="text-muted">
+                        {t.rich('heldOn', { date: () => day(euVote.date) })}
+                      </span>,
+                    ]
+                  : []),
+              ],
+              // One note when both figures come from the same results page.
+              sources: !euVote ? [eu.source] : euVote.source.url === eu.source.url ? [euVote.source] : [eu.source, euVote.source],
+              note: eu.source.note && prose(eu.source.note),
+            },
+          ]
+        : latest(['european']).map(resultItem),
+    },
+    {
+      level: 'regional' as const,
+      items: [
+        ...latest(['regional']).map(resultItem),
+        ...(local?.regionalCouncillors != null
+          ? [countItem('councillors', t('regionalCouncillorsTitle'), local.regionalCouncillors, local.regionalCouncillorsOf, (n) => t('regionalCouncillors', { count: n }), (n, of) => t('regionalCouncillorsOf', { count: n, total: of, share: share(n, of) }))]
+          : []),
+      ],
+    },
+    {
+      level: 'local' as const,
+      items: [
+        ...latest(['local']).map(resultItem),
+        ...(local?.mayors != null
+          ? [countItem('mayors', t('mayorsTitle'), local.mayors, local.mayorsOf, (n) => t('mayors', { count: n }), (n, of) => t('mayorsOf', { count: n, total: of, share: share(n, of) }))]
+          : []),
+        ...(local?.localCouncillors != null
+          ? [countItem('local-councillors', t('localCouncillorsTitle'), local.localCouncillors, undefined, (n) => t('localCouncillors', { count: n }))]
+          : []),
+      ],
+    },
+  ].filter((g) => g.items.length > 0);
+
+  const refOf = numberSources([
+    party.electoralStatusSource,
+    ...nowGroups.flatMap((g) => g.items.flatMap((i) => i.sources)),
+    party.intention.source,
+    party.actionStatus.source,
+    ...steps.map((h) => h.source),
+    ...nationalResults.map((r) => r.source),
+    ...regionalResults.map((r) => r.source),
+    eu?.source,
+    local?.source,
+    party.classificationSource,
+  ]);
+
+  const results = (list: ElectoralResult[]) => (
+    <ol className="m-0 list-none border-t border-ink p-0">
+      {list.map((r, i) => (
+        <li key={i} className="flex gap-4 border-b border-line py-3">
+          <SeatPie seats={r.seats} total={r.totalSeats} fill={LINE_FILL[lineOf(party.intention)]} />
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+              <span className="font-semibold">
+                {r.label}
+                <Ref n={refOf(r.source)} />
+              </span>
+              <span className="text-sm text-muted">{day(r.date)}</span>
+            </div>
+            <div className="num flex flex-wrap justify-between gap-x-4 font-sans text-sm">
+              <span className="text-muted">{r.chamber}</span>
+              <span>
+                {t('seats', { seats: r.seats, total: r.totalSeats, share: share(r.seats, r.totalSeats) })}
+                {r.votePercent != null ? ` · ${t('votes', { pct: pct(r.votePercent) })}` : ''}
+              </span>
+            </div>
+            {r.source.note ? <p className="mt-1 text-sm italic text-muted">{prose(r.source.note)}</p> : null}
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
 
   return (
-    <article className="space-y-8">
-      <CountryBanner countryLabel={countryName(party.countryCode, locale)} />
-
-      <header className="space-y-3">
-        <h1 className="font-serif text-3xl font-semibold tracking-tight">{party.name}</h1>
-        <p className="text-muted">{party.positioning}</p>
-        <div className="flex flex-wrap gap-2 pt-1">
+    <article>
+      <header className="border-b border-line pb-8 pt-10 text-center">
+        <CountryBanner countryCode={party.countryCode} countryLabel={countryName(party.countryCode, locale)} />
+        <h1 className="h-page mt-1">{party.name}</h1>
+        <p className="mt-2 italic text-muted">{party.positioning}</p>
+        <p className="mx-auto mt-5 max-w-measure text-[1.05rem] leading-relaxed">{prose(party.description)}</p>
+        <div className="mt-6 flex flex-wrap justify-center gap-2.5">
           <ElectoralStatusBadge status={party.electoralStatus} />
           <IntentionBadge classification={party.intention} />
           <ActionStatusBadge classification={party.actionStatus} />
         </div>
+        <p className="mt-2 text-sm">
+          <Link href={{ pathname: '/methodologie', hash: 'grille' }} className="text-accent underline underline-offset-2">
+            {t('badge.legend')}
+          </Link>
+        </p>
         {checked ? (
-          <p className="text-xs text-muted">{t('lastChecked', { date: format.dateTime(isoDay(checked), { dateStyle: 'long' }) })}</p>
+          <p className="mt-4 text-sm text-muted">
+            {t.rich('lastCheckedRich', { date: () => day(checked) })}
+          </p>
         ) : null}
       </header>
 
-      <section className="card space-y-2">
-        <h2 className="font-serif text-lg font-semibold">{t('sectionElectoral')}</h2>
-        <p className="text-sm">{party.electoralStatusDetail}</p>
-        <SourceCite source={party.electoralStatusSource} />
-      </section>
+      <Section
+        id="s-now"
+        title={t('sectionNow')}
+        notes={[party.electoralStatusSource, ...nowGroups.flatMap((g) => g.items.flatMap((i) => i.sources))]
+          .filter((src, i, all) => all.indexOf(src) === i)
+          .map((src, i) => (
+            <SourceCite key={i} source={src} refNo={refOf(src)} hideNote={src !== party.electoralStatusSource} />
+          ))}
+      >
+        <p className="mb-6 font-serif text-[1.6rem] leading-tight">{t(`now.${party.electoralStatus}`)}</p>
+        {nowGroups.length > 0 ? (
+          <figure className="m-0 space-y-6">
+            {nowGroups.map((g) => (
+              <div key={g.level}>
+                <h3 className="smallcaps mb-3 border-b border-ink pb-1 text-muted">{t(`level.${g.level}`)}</h3>
+                <ul className="m-0 grid list-none gap-x-6 gap-y-5 p-0 sm:grid-cols-2">
+                  {g.items.map((item) => (
+                    <li key={item.key} className={`flex items-start gap-3${item.note ? ' sm:col-span-2' : ''}`}>
+                      {item.pie ? <SeatPie seats={item.pie.seats} total={item.pie.total} size={56} fill={LINE_FILL[lineOf(party.intention)]} /> : null}
+                      <div className="min-w-0">
+                        <p className="font-semibold leading-snug">
+                          {item.title}
+                          <Ref n={[...new Set(item.sources.map(refOf))]} />
+                        </p>
+                        {item.lines.map((line, i) => (
+                          <p key={i} className="num font-sans text-sm">
+                            {line}
+                          </p>
+                        ))}
+                        {item.note ? <p className="mt-1 text-sm italic text-muted">{item.note}</p> : null}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            <figcaption className="fig-caption">{t('nowCaption')}</figcaption>
+          </figure>
+        ) : null}
+        <p className="mt-6">
+          {prose(party.electoralStatusDetail)}
+          <Ref n={refOf(party.electoralStatusSource)} />
+        </p>
+      </Section>
 
-      {party.electoralHistory && party.electoralHistory.length > 0 ? (
-        <section className="card space-y-4">
-          <h2 className="font-serif text-lg font-semibold">{t('sectionHistory')}</h2>
-          <ul className="space-y-3">
-            {party.electoralHistory.map((r, i) => {
-              const pct = Math.min(100, Math.round((r.seats / r.totalSeats) * 100));
-              return (
-                <li key={i} className="space-y-1">
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 text-sm">
-                    <span className="font-medium">
-                      {r.label}
-                      {r.chamber ? ` (${r.chamber})` : ''}
-                    </span>
-                    <span className="text-muted">{day(r.date)}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-black/[0.06]">
-                      <div className="h-full rounded-full bg-accent/70" style={{ width: `${pct}%` }} />
-                    </div>
-                    <span className="whitespace-nowrap text-xs text-muted">
-                      {t('seats', { seats: r.seats, total: r.totalSeats })}
-                      {r.votePercent != null ? ` — ${format.number(r.votePercent / 100, { style: 'percent', maximumFractionDigits: 2 })}` : ''}
-                    </span>
-                  </div>
-                  <SourceCite source={r.source} />
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      ) : null}
+      <Section id="s-intention" title={t('sectionIntention')} notes={<SourceCite source={party.intention.source} refNo={refOf(party.intention.source)} hideNote />}>
+        <p className="mb-3">
+          <IntentionBadge classification={party.intention} />
+        </p>
+        {party.intention.source.note ? (
+          <p>
+            {prose(party.intention.source.note)}
+            <Ref n={refOf(party.intention.source)} />
+          </p>
+        ) : null}
+      </Section>
 
-      {eu || party.localImplantation ? (
-        <section className="card space-y-4">
-          <h2 className="font-serif text-lg font-semibold">{t('sectionPresence')}</h2>
-          {eu ? (
-            <div className="space-y-1">
-              <p className="text-sm">
-                <span className="font-medium">{tc('field', { label: t('europeanParliament') })}</span>
-                {eu.totalCountryMeps
-                  ? t('mepsOfTotal', { count: eu.meps, total: eu.totalCountryMeps })
-                  : t('meps', { count: eu.meps })}
-                {eu.europeanGroup ? ` — ${t('europeanGroup', { group: eu.europeanGroup })}` : ''}
-              </p>
-              <SourceCite source={eu.source} />
-            </div>
-          ) : null}
-          {party.localImplantation ? (
-            <div className="space-y-1">
-              <p className="text-sm">
-                <span className="font-medium">{tc('field', { label: t('localPresence') })}</span>
-                {party.localImplantation.summary}
-                {party.localImplantation.mayors != null
-                  ? ` (${t('mayors', { count: party.localImplantation.mayors })})`
-                  : ''}
-              </p>
-              <SourceCite source={party.localImplantation.source} />
-            </div>
-          ) : null}
-        </section>
-      ) : null}
+      <Section id="s-action" title={t('sectionAction')} notes={<SourceCite source={party.actionStatus.source} refNo={refOf(party.actionStatus.source)} hideNote />}>
+        <p className="mb-3">
+          <ActionStatusBadge classification={party.actionStatus} />
+        </p>
+        {party.actionStatus.source.note ? (
+          <p>
+            {prose(party.actionStatus.source.note)}
+            <Ref n={refOf(party.actionStatus.source)} />
+          </p>
+        ) : null}
+      </Section>
 
-      <section className="card space-y-2">
-        <h2 className="font-serif text-lg font-semibold">{t('intention')}</h2>
-        <SourceCite source={party.intention.source} />
-      </section>
-
-      <section className="card space-y-2">
-        <h2 className="font-serif text-lg font-semibold">{t('actionStatus')}</h2>
-        <SourceCite source={party.actionStatus.source} />
-      </section>
-
-      {party.actionStatusHistory && party.actionStatusHistory.length > 0 ? (
-        <section className="card space-y-3">
-          <h2 className="font-serif text-lg font-semibold">{t('history')}</h2>
-          <ul className="space-y-2 text-sm">
-            {party.actionStatusHistory.map((h, i) => (
-              <li key={i} className="border-l-2 border-line pl-3">
-                <p className="font-medium">{day(h.date)} — {h.note}</p>
-                {h.source ? <SourceCite source={h.source} /> : null}
+      {steps.length > 0 ? (
+        <Section id="s-steps" title={t('sectionSteps')}>
+          <ol className="m-0 list-none space-y-4 p-0">
+            {steps.map((h, i) => (
+              <li key={i} className="border-l-2 border-line pl-4">
+                <p className="text-sm text-muted">{day(h.date)}</p>
+                <p>{prose(h.note)}</p>
+                {h.source ? <SourceCite source={h.source} refNo={refOf(h.source)} /> : null}
               </li>
             ))}
-          </ul>
-        </section>
+          </ol>
+        </Section>
       ) : null}
 
-      <section className="card space-y-3">
-        <h2 className="font-serif text-lg font-semibold">{t('sectionProfile')}</h2>
-        <p className="text-sm">{party.description}</p>
-        <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
-          <dt className="text-muted">{t('officialSite')}</dt>
-          <dd>
-            <a href={party.officialWebsite} target="_blank" rel="nofollow noopener noreferrer" className="text-accent hover:underline">
-              {party.officialWebsite}
+      {history.length > 0 ? (
+        <Section
+          id="s-history"
+          title={t('sectionHistory')}
+          notes={[...nationalResults, ...regionalResults].map((r, i) => (
+            <SourceCite key={i} source={r.source} refNo={refOf(r.source)} hideNote />
+          ))}
+        >
+          <p className="mb-5 text-sm text-muted">{t('historyIntro')}</p>
+          <figure className="m-0 space-y-7">
+            {nationalResults.length > 0 ? (
+              <div>
+                <h3 className="smallcaps mb-2 text-muted">{t('historyNational')}</h3>
+                {results(nationalResults)}
+              </div>
+            ) : null}
+            {regionalResults.length > 0 ? (
+              <div>
+                <h3 className="smallcaps mb-2 text-muted">{t('historyRegional')}</h3>
+                {results(regionalResults)}
+              </div>
+            ) : null}
+            <figcaption className="fig-caption">{t('historyCaption')}</figcaption>
+          </figure>
+        </Section>
+      ) : null}
+
+      {local ? (
+        <Section id="s-presence" title={t('sectionPresence')} notes={<SourceCite source={local.source} refNo={refOf(local.source)} />}>
+          <p>
+            {prose(local.summary)}
+            <Ref n={refOf(local.source)} />
+          </p>
+        </Section>
+      ) : null}
+
+      <Section
+        id="s-profile"
+        title={t('sectionProfile')}
+        notes={<SourceCite source={party.classificationSource} refNo={refOf(party.classificationSource)} label={t('classificationSource')} />}
+      >
+        <dl className="grid grid-cols-[minmax(0,10rem)_minmax(0,1fr)] gap-x-5 gap-y-2">
+          {party.founded ? (
+            <>
+              <dt className="smallcaps text-muted">{t('founded')}</dt>
+              <dd className="m-0 font-mono text-sm">{party.founded}</dd>
+            </>
+          ) : null}
+          <dt className="smallcaps text-muted">{t('officialSite')}</dt>
+          <dd className="m-0 break-words font-mono text-sm">
+            <a href={party.officialWebsite} target="_blank" rel="nofollow noopener noreferrer" className="text-accent underline underline-offset-2">
+              {party.officialWebsite.replace(/^https?:\/\//, '')}
             </a>
           </dd>
           {party.socialAccounts.length ? (
             <>
-              <dt className="text-muted">{t('socialAccounts')}</dt>
-              <dd className="flex flex-wrap gap-x-4 gap-y-1">
+              <dt className="smallcaps text-muted">{t('socialAccounts')}</dt>
+              <dd className="m-0 flex flex-wrap gap-x-4 gap-y-1">
                 {party.socialAccounts.map((s) => (
                   <span key={s.url}>
-                    <a href={s.url} target="_blank" rel="nofollow noopener noreferrer" className="text-accent hover:underline">
+                    <a href={s.url} target="_blank" rel="nofollow noopener noreferrer" className="text-accent underline underline-offset-2">
                       {s.platform}
                     </a>
                     {s.leader ? <span className="text-muted"> · {t('leaderAccount', { name: s.leader })}</span> : null}
@@ -189,15 +418,8 @@ function PartyPageInner({ party }: { party: Party }) {
               </dd>
             </>
           ) : null}
-          {party.founded ? (
-            <>
-              <dt className="text-muted">{t('founded')}</dt>
-              <dd>{party.founded}</dd>
-            </>
-          ) : null}
         </dl>
-        <SourceCite source={party.classificationSource} label={t('classificationSource')} />
-      </section>
+      </Section>
     </article>
   );
 }

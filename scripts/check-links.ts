@@ -3,7 +3,8 @@
  *
  * Four outcomes per URL:
  *   ok          — 2xx after redirects
- *   blocked     — 400/401/403/406/429: the page probably exists but refuses
+ *   blocked     — 400/401/403/406/429, or a redirect that never resolves (a
+ *                 firewall challenge): the page probably exists but refuses
  *                 automated clients, so a human must open it
  *   unreachable — timeout or 5xx: may be temporary, check again next week
  *   broken      — 404/410, unknown domain, refused connection, bad certificate
@@ -33,7 +34,9 @@ async function probe(url: string): Promise<{ status: Status; detail: string }> {
       // Many servers mishandle HEAD; only GET is conclusive for them.
       if (method === 'HEAD' && !res.ok) continue;
       if (res.ok) return { status: 'ok', detail: String(res.status) };
-      if (BLOCKED.has(res.status)) return { status: 'blocked', detail: String(res.status) };
+      // A redirect still standing after `follow` is a firewall's challenge
+      // (Sucuri answers 307 to itself), not a missing page.
+      if (BLOCKED.has(res.status) || (res.status >= 300 && res.status < 400)) return { status: 'blocked', detail: String(res.status) };
       if (res.status >= 500) return { status: 'unreachable', detail: String(res.status) };
       return { status: 'broken', detail: String(res.status) };
     } catch (e) {

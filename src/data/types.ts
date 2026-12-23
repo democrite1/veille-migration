@@ -88,15 +88,25 @@ export interface SocialAccount {
   leader?: string;
 }
 
+/**
+ * Tier of the assembly a result is for, so a profile can show national and
+ * European results apart from regional and local ones (a Land parliament and
+ * the Bundestag do not compare).
+ */
+export type ResultLevel = 'national' | 'european' | 'regional' | 'local';
+
 /** One past result for a given assembly/chamber — the building block of a party's electoral history. */
 export interface ElectoralResult {
   label: string; // e.g. "Élections législatives 2024"
   chamber?: string; // e.g. "Assemblée nationale", "Bundestag", "Sénat"
+  level: ResultLevel;
   date: string; // ISO date
   seats: number;
   totalSeats: number; // size of the assembly, so dominance is legible at a glance
   votePercent?: number;
   source: Source;
+  /** The party's place in the executive formed after this election, when it governs (lot 5). */
+  government?: { summary: string; source: Source };
 }
 
 /** European Parliament representation, tracked separately from national assemblies. */
@@ -111,7 +121,18 @@ export interface EuropeanRepresentation {
 export interface LocalImplantation {
   summary: string;
   mayors?: number;
+  /** Seats in regional assemblies (Land, region, voivodeship). */
   regionalCouncillors?: number;
+  /** Seats in municipal or district councils. */
+  localCouncillors?: number;
+  /**
+   * The whole a count belongs to, so it reads "62 maires sur 34 875
+   * communes" (lot 5): communes (one mayor each), regional assembly seats.
+   */
+  mayorsOf?: number;
+  regionalCouncillorsOf?: number;
+  /** Source of the totals, when it is not `source`. */
+  totalsSource?: Source;
   source: Source;
 }
 
