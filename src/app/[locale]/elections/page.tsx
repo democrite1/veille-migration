@@ -1,5 +1,9 @@
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
-import { getElections } from '@/lib/queries';
+import { getElections, getParties } from '@/lib/queries';
+import { Link } from '@/i18n/navigation';
+import ResultPie from '@/components/ResultPie';
+import { trackedResults, type ChamberResult } from '@/lib/electionResults';
+import { LINE_BG, LINE_FILL } from '@/lib/lines';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { pageMetadata } from '@/lib/metadata';
 import SourceCite from '@/components/SourceCite';
@@ -19,10 +23,49 @@ export default async function ElectionsPage({ params }: { params: Promise<{ loca
   const { locale } = await params;
   setRequestLocale(locale);
   const sorted = await getElections(locale);
-  return <ElectionsPageInner sorted={sorted} />;
+  const parties = await getParties(locale);
+  const results = Object.fromEntries(sorted.map((e) => [e.id, trackedResults(e, parties)]));
+  return <ElectionsPageInner sorted={sorted} results={results} />;
 }
 
-function ElectionsPageInner({ sorted }: { sorted: Awaited<ReturnType<typeof getElections>> }) {
+/** One assembly: the pie and, beside it, every slice named with its figures (lot 5, G5). */
+function Chamber({ c }: { c: ChamberResult }) {
+  const t = useTranslations('elections');
+  const format = useFormatter();
+  const share = (n: number) => format.number(n / c.total, { style: 'percent', maximumFractionDigits: 1 });
+  const others = c.total - c.results.reduce((sum, r) => sum + r.seats, 0);
+  return (
+    <figure className="m-0 mt-4 flex items-start gap-4">
+      <ResultPie slices={c.results.map((r) => ({ seats: r.seats, fill: LINE_FILL[r.line] }))} total={c.total} />
+      <figcaption className="num min-w-0 font-sans text-sm">
+        <p className="smallcaps text-muted">
+          {c.chamber} · {t('assembly', { total: c.total })}
+        </p>
+        <ul className="m-0 mt-1 list-none space-y-0.5 p-0">
+          {c.results.map((r) => (
+            <li key={r.party.slug} className="flex items-baseline gap-2">
+              <span aria-hidden="true" className={`badge-swatch ${LINE_BG[r.line]}`} />
+              <span>
+                <Link href={`/partis/${r.party.slug}`} className="underline decoration-line underline-offset-2 hover:text-accent">
+                  {r.party.name}
+                </Link>
+                {' — '}
+                {t('partySeats', { seats: r.seats, share: share(r.seats) })}
+                {r.votePercent != null ? ` · ${t('votes', { pct: format.number(r.votePercent / 100, { style: 'percent', maximumFractionDigits: 2 }) })}` : ''}
+              </span>
+            </li>
+          ))}
+          <li className="flex items-baseline gap-2 text-muted">
+            <span aria-hidden="true" className="badge-swatch bg-line" />
+            {t('otherSeats', { count: others, share: share(others) })}
+          </li>
+        </ul>
+      </figcaption>
+    </figure>
+  );
+}
+
+function ElectionsPageInner({ sorted, results }: { sorted: Awaited<ReturnType<typeof getElections>>; results: Record<string, ChamberResult[]> }) {
   const t = useTranslations('elections');
   const tc = useTranslations('common');
   const format = useFormatter();
@@ -60,6 +103,21 @@ function ElectionsPageInner({ sorted }: { sorted: Awaited<ReturnType<typeof getE
 
       <section aria-labelledby="h-list" className="card">
         <h2 id="h-list" className="h-section mb-2">{t('listTitle')}</h2>
+        <p className="legend mb-4">
+          <span>{t('pieKey')}</span>
+          <span className="inline-flex items-center gap-1.5">
+            <span aria-hidden="true" className="badge-swatch bg-remigration" />
+            {t('pieRemigration')}
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span aria-hidden="true" className="badge-swatch bg-reduction" />
+            {t('pieReduction')}
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span aria-hidden="true" className="badge-swatch bg-line" />
+            {t('pieOthers')}
+          </span>
+        </p>
         <ol className="m-0 list-none p-0">
           {sorted.map((e) => (
             <li key={e.id} id={e.id} className="election-item scroll-mt-6 grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 first:border-t-0 lg:grid-cols-[9rem_minmax(0,1fr)_16rem]">
@@ -93,6 +151,9 @@ function ElectionsPageInner({ sorted }: { sorted: Awaited<ReturnType<typeof getE
                   {e.powers}
                 </p>
                 {e.result ? <p className="mt-2">{e.result}</p> : null}
+                {results[e.id].map((c) => (
+                  <Chamber key={c.chamber} c={c} />
+                ))}
               </div>
               <aside className="atlas-notes self-start lg:border-t-0 lg:pt-0">
                 <SourceCite source={e.source} />

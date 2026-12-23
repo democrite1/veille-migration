@@ -221,7 +221,14 @@
     "legendUpcoming": "upcoming ({count})",
     "legendScale": "one tick per calendar year",
     "timelineCaption": "Fig. 1 — The {count} elections tracked, by level and date.",
-    "listTitle": "All elections, from upcoming to oldest"
+    "listTitle": "All elections, from upcoming to oldest",
+    "pieKey": "Seat pies:",
+    "pieRemigration": "tracked parties classed remigration",
+    "pieReduction": "tracked parties classed reduction",
+    "pieOthers": "other seats",
+    "partySeats": "{seats, plural, one {# seat} other {# seats}} ({share})",
+    "votes": "{pct} of the vote",
+    "otherSeats": "{count, plural, one {# other seat} other {# other seats}} ({share})"
   },
   "legislation": {
     "title": "Legislative tracker",

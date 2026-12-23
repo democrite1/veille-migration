@@ -221,7 +221,14 @@
     "legendUpcoming": "à venir ({count})",
     "legendScale": "une graduation par année civile",
     "timelineCaption": "Fig. 1 — Les {count} scrutins suivis, par niveau et par date.",
-    "listTitle": "Tous les scrutins, des échéances à venir aux plus anciens"
+    "listTitle": "Tous les scrutins, des échéances à venir aux plus anciens",
+    "pieKey": "Camemberts des sièges :",
+    "pieRemigration": "partis suivis classés remigration",
+    "pieReduction": "partis suivis classés réduction",
+    "pieOthers": "autres sièges",
+    "partySeats": "{seats, plural, one {# siège} other {# sièges}} ({share})",
+    "votes": "{pct} des voix",
+    "otherSeats": "{count, plural, one {# autre siège} other {# autres sièges}} ({share})"
   },
   "legislation": {
     "title": "Suivi législatif",
