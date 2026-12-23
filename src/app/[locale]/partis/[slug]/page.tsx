@@ -147,6 +147,9 @@ function PartyPageInner({ party }: { party: Party }) {
     sources: of && local?.totalsSource ? [local.source, local.totalsSource] : local ? [local.source] : [],
   });
   const euVote = latest(['european'])[0];
+  const regionalNow = latest(['regional']);
+  // The profile's regional seat count, unless a result already shows the same seats (lot 6).
+  const regionalCount = local?.regionalCouncillors != null && !regionalNow.some((r) => r.seats === local.regionalCouncillors && r.totalSeats === local.regionalCouncillorsOf);
   const nowGroups: { level: ResultLevel; items: NowItem[] }[] = [
     { level: 'national' as const, items: latest(['national']).map(resultItem) },
     {
@@ -182,8 +185,8 @@ function PartyPageInner({ party }: { party: Party }) {
     {
       level: 'regional' as const,
       items: [
-        ...latest(['regional']).map(resultItem),
-        ...(local?.regionalCouncillors != null
+        ...regionalNow.map(resultItem),
+        ...(local?.regionalCouncillors != null && regionalCount
           ? [countItem('councillors', t('regionalCouncillorsTitle'), local.regionalCouncillors, local.regionalCouncillorsOf, (n) => t('regionalCouncillors', { count: n }), (n, of) => t('regionalCouncillorsOf', { count: n, total: of, share: share(n, of) }))]
           : []),
       ],
