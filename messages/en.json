@@ -125,7 +125,11 @@
     "filterCountries": "Filter by country",
     "filterBadges": "Filter by classification",
     "filterCount": "{count, plural, one {# party} other {# parties}} of {total}",
-    "filterClear": "Clear filters"
+    "filterClear": "Clear filters",
+    "mayorsOf": "{count, plural, one {# mayor} other {# mayors}} of {total, number} municipalities ({share})",
+    "regionalCouncillorsOf": "{count, plural, one {# regional councillor} other {# regional councillors}} of {total, number} seats ({share})",
+    "localCouncillorsTitle": "Local councils",
+    "localCouncillors": "{count, plural, one {# local councillor} other {# local councillors}}"
   },
   "methodology": {
     "title": "Methodology",

@@ -509,4 +509,5 @@ export const PARTIES_EN: Pair[] = [
   ["Élections de mi-mandat 2026 — Sénat", "2026 midterm elections: Senate"],
   ["Résultat définitif après les seconds tours de Louisiane : 260 sièges démocrates, 175 républicains, pour le 120e Congrès qui siège à partir du 3 janvier 2027.", "Final count after the Louisiana run-offs: 260 Democratic seats, 175 Republican, for the 120th Congress, which sits from 3 January 2027."],
   ["Composition du Sénat à partir du 3 janvier 2027, un tiers des sièges ayant été renouvelé : 44 républicains, 54 démocrates et 2 indépendants qui siègent avec eux.", "Composition of the Senate from 3 January 2027, a third of the seats having been up for election: 44 Republicans, 54 Democrats and 2 independents who sit with them."],
+  ["Nombre de communes en France métropolitaine et dans les DOM au 1er janvier 2026, stable avant les municipales de mars 2026 ; chaque commune a un maire.", "Number of communes in metropolitan France and the overseas departments on 1 January 2026, unchanged ahead of the March 2026 municipal elections; each commune has a mayor."],
 ];

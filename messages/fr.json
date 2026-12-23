@@ -125,7 +125,11 @@
     "filterCountries": "Filtrer par pays",
     "filterBadges": "Filtrer par classement",
     "filterCount": "{count, plural, one {# parti} other {# partis}} sur {total}",
-    "filterClear": "Effacer les filtres"
+    "filterClear": "Effacer les filtres",
+    "mayorsOf": "{count, plural, one {# maire} other {# maires}} sur {total, number} communes ({share})",
+    "regionalCouncillorsOf": "{count, plural, one {# conseiller régional} other {# conseillers régionaux}} sur {total, number} sièges ({share})",
+    "localCouncillorsTitle": "Conseils locaux",
+    "localCouncillors": "{count, plural, one {# conseiller local} other {# conseillers locaux}}"
   },
   "methodology": {
     "title": "Méthodologie",

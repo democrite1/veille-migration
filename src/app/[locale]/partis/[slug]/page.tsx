@@ -64,7 +64,9 @@ function Section({ id, title, notes, children }: { id: string; title: string; no
   );
 }
 
-const Ref = ({ n }: { n: number }) => <sup className="num ml-0.5 font-sans text-xs text-accent">{n}</sup>;
+const Ref = ({ n }: { n: number | number[] }) => (
+  <sup className="num ml-0.5 font-sans text-xs text-accent">{Array.isArray(n) ? n.join(", ") : n}</sup>
+);
 
 /**
  * Note numbers in reading order. Every source gets one number, the same
@@ -77,7 +79,7 @@ function numberSources(sources: (Source | undefined)[]): (s: Source) => number {
 }
 
 /** One tile of the current situation: a pie and its figures, or a bare count. */
-type NowItem = { key: string; title: string; pie?: { seats: number; total: number }; lines: ReactNode[]; source: Source; note?: string };
+type NowItem = { key: string; title: string; pie?: { seats: number; total: number }; lines: ReactNode[]; sources: Source[]; note?: string };
 
 /**
  * Profile order (lot 4): the party's current situation first (F3: national
@@ -125,7 +127,23 @@ function PartyPageInner({ party }: { party: Party }) {
         {t.rich('heldOn', { date: () => day(r.date) })}
       </span>,
     ],
-    source: r.source,
+    sources: [r.source],
+  });
+  // Elected officials counted in the profile's local presence: a pie when the
+  // whole is sourced too (communes, regional seats), a bare count otherwise.
+  const countItem = (
+    key: string,
+    title: string,
+    n: number,
+    of: number | undefined,
+    bare: (n: number) => string,
+    withTotal?: (n: number, of: number) => string,
+  ): NowItem => ({
+    key,
+    title,
+    pie: of ? { seats: n, total: of } : undefined,
+    lines: [of && withTotal ? withTotal(n, of) : bare(n)],
+    sources: of && local?.totalsSource ? [local.source, local.totalsSource] : local ? [local.source] : [],
   });
   const nowGroups: { level: ResultLevel; items: NowItem[] }[] = [
     { level: 'national' as const, items: latest(['national']).map(resultItem) },
@@ -143,7 +161,7 @@ function PartyPageInner({ party }: { party: Party }) {
                   : t('meps', { count: eu.meps }),
                 ...(eu.europeanGroup ? [t('europeanGroup', { group: eu.europeanGroup })] : []),
               ],
-              source: eu.source,
+              sources: [eu.source],
               note: eu.source.note && prose(eu.source.note),
             },
           ]
@@ -154,7 +172,7 @@ function PartyPageInner({ party }: { party: Party }) {
       items: [
         ...latest(['regional']).map(resultItem),
         ...(local?.regionalCouncillors != null
-          ? [{ key: 'councillors', title: t('regionalCouncillorsTitle'), lines: [t('regionalCouncillors', { count: local.regionalCouncillors })], source: local.source }]
+          ? [countItem('councillors', t('regionalCouncillorsTitle'), local.regionalCouncillors, local.regionalCouncillorsOf, (n) => t('regionalCouncillors', { count: n }), (n, of) => t('regionalCouncillorsOf', { count: n, total: of, share: share(n, of) }))]
           : []),
       ],
     },
@@ -162,14 +180,19 @@ function PartyPageInner({ party }: { party: Party }) {
       level: 'local' as const,
       items: [
         ...latest(['local']).map(resultItem),
-        ...(local?.mayors != null ? [{ key: 'mayors', title: t('mayorsTitle'), lines: [t('mayors', { count: local.mayors })], source: local.source }] : []),
+        ...(local?.mayors != null
+          ? [countItem('mayors', t('mayorsTitle'), local.mayors, local.mayorsOf, (n) => t('mayors', { count: n }), (n, of) => t('mayorsOf', { count: n, total: of, share: share(n, of) }))]
+          : []),
+        ...(local?.localCouncillors != null
+          ? [countItem('local-councillors', t('localCouncillorsTitle'), local.localCouncillors, undefined, (n) => t('localCouncillors', { count: n }))]
+          : []),
       ],
     },
   ].filter((g) => g.items.length > 0);
 
   const refOf = numberSources([
     party.electoralStatusSource,
-    ...nowGroups.flatMap((g) => g.items.map((i) => i.source)),
+    ...nowGroups.flatMap((g) => g.items.flatMap((i) => i.sources)),
     party.intention.source,
     party.actionStatus.source,
     ...steps.map((h) => h.source),
@@ -234,7 +257,7 @@ function PartyPageInner({ party }: { party: Party }) {
       <Section
         id="s-now"
         title={t('sectionNow')}
-        notes={[party.electoralStatusSource, ...nowGroups.flatMap((g) => g.items.map((i) => i.source))]
+        notes={[party.electoralStatusSource, ...nowGroups.flatMap((g) => g.items.flatMap((i) => i.sources))]
           .filter((src, i, all) => all.indexOf(src) === i)
           .map((src, i) => (
             <SourceCite key={i} source={src} refNo={refOf(src)} hideNote={src !== party.electoralStatusSource} />
@@ -253,7 +276,7 @@ function PartyPageInner({ party }: { party: Party }) {
                       <div className="min-w-0">
                         <p className="font-semibold leading-snug">
                           {item.title}
-                          <Ref n={refOf(item.source)} />
+                          <Ref n={[...new Set(item.sources.map(refOf))]} />
                         </p>
                         {item.lines.map((line, i) => (
                           <p key={i} className="num font-sans text-sm">

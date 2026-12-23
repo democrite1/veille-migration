@@ -93,6 +93,13 @@ export const parties: Party[] = [
       summary:
         "62 communes dirigées après les municipales de mars 2026 (contre 17 en 2020), dont Nice avec son allié Éric Ciotti — plus forte implantation locale de l'histoire du parti, bien que concentrée dans ses zones de force traditionnelles et encore rare dans les grandes villes.",
       mayors: 62,
+      mayorsOf: 34875,
+      totalsSource: {
+        name: 'OFGL / DGCL — Annexe 6 : le périmètre des communes et des EPCI au 1er janvier 2026',
+        url: 'https://www.collectivites-locales.gouv.fr/files/files/Etudes-et-statistiques/OFGL/2026/Annexes%206%20%C3%A0%208.pdf',
+        accessedOn: '2026-12-23',
+        note: 'Nombre de communes en France métropolitaine et dans les DOM au 1er janvier 2026, stable avant les municipales de mars 2026 ; chaque commune a un maire.',
+      },
       source: {
         name: 'Vert / Sciences Po Cevipof',
         url: 'https://vert.eco/chaleurs-actuelles/resultats-des-elections-municipales-2026-le-rassemblement-national-espere-lemporter-a-nice-toulon-marseille-et-carcassonne/',
@@ -244,6 +251,13 @@ export const parties: Party[] = [
       summary:
         "Une dizaine de mairies au lendemain des municipales de mars 2026, dont deux prises majeures : Nice — cinquième commune de France, dont Éric Ciotti est devenu maire — et Montauban. Le parti revendiquait plus de 13 000 adhérents fin 2024. Son implantation se confond largement avec celle de son allié le Rassemblement national, avec lequel il a conclu des accords de désistement réciproque.",
       mayors: 10,
+      mayorsOf: 34875,
+      totalsSource: {
+        name: 'OFGL / DGCL — Annexe 6 : le périmètre des communes et des EPCI au 1er janvier 2026',
+        url: 'https://www.collectivites-locales.gouv.fr/files/files/Etudes-et-statistiques/OFGL/2026/Annexes%206%20%C3%A0%208.pdf',
+        accessedOn: '2026-12-23',
+        note: 'Nombre de communes en France métropolitaine et dans les DOM au 1er janvier 2026, stable avant les municipales de mars 2026 ; chaque commune a un maire.',
+      },
       source: {
         name: 'CNews — Municipales 2026 : les principales villes conquises par le RN au second tour',
         url: 'https://www.cnews.fr/france/2026-03-23/municipales-2026-nice-carcassonne-montargis-menton-les-principales-villes',
@@ -721,7 +735,7 @@ export const parties: Party[] = [
     localImplantation: {
       summary:
         "37 conseillers locaux au 10 août 2026, répartis sur dix-sept collectivités anglaises, galloises et écossaises — un maillage constitué pour l'essentiel par ralliements d'élus en cours de mandat plutôt que par conquête électorale. Seule exception : aux élections locales anglaises du 7 mai 2026, sa structure affiliée Great Yarmouth First a remporté la totalité des dix sièges qu'elle briguait (neuf au conseil du comté de Norfolk, un au conseil d'arrondissement de Great Yarmouth), dans le fief parlementaire de Rupert Lowe.",
-      regionalCouncillors: 37,
+      localCouncillors: 37,
       source: {
         name: 'Wikipedia — Restore Britain',
         url: 'https://en.wikipedia.org/wiki/Restore_Britain',
@@ -2508,6 +2522,7 @@ export const parties: Party[] = [
       summary:
         "Maillage territorial de premier plan : 239 sièges sur les 552 des assemblées régionales (sejmiks) aux élections locales d'avril 2024, avec 34,27% des voix au niveau national et la première place dans sept régions sur seize, principalement à l'est et au sud-est du pays. Le parti a toutefois perdu le contrôle de la plupart des exécutifs régionaux, faute d'alliés.",
       regionalCouncillors: 239,
+      regionalCouncillorsOf: 552,
       source: {
         name: 'TVP World — Regional assembly results in the Polish local elections of 2024',
         url: 'https://tvpworld.com/76871385/detailed-outline-of-regional-assembly-results-in-the-polish-local-elections-of-2024',

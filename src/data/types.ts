@@ -119,7 +119,18 @@ export interface EuropeanRepresentation {
 export interface LocalImplantation {
   summary: string;
   mayors?: number;
+  /** Seats in regional assemblies (Land, region, voivodeship). */
   regionalCouncillors?: number;
+  /** Seats in municipal or district councils. */
+  localCouncillors?: number;
+  /**
+   * The whole a count belongs to, so it reads "62 maires sur 34 875
+   * communes" (lot 5): communes (one mayor each), regional assembly seats.
+   */
+  mayorsOf?: number;
+  regionalCouncillorsOf?: number;
+  /** Source of the totals, when it is not `source`. */
+  totalsSource?: Source;
   source: Source;
 }
 

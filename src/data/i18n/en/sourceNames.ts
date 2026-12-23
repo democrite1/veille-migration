@@ -115,4 +115,5 @@ export const SOURCE_NAMES_EN: Pair[] = [
   ["Commission électorale centrale de Bulgarie (ЦИК) — résultats du premier tour", "Central Election Commission of Bulgaria (ЦИК) — first-round results"],
   ["Service-Public.fr — Les dates de l'élection présidentielle de 2027 sont annoncées", "Service-Public.fr — The dates of the 2027 presidential election are announced"],
   ["Chancellerie fédérale — Nationalratswahlen 2027", "Swiss Federal Chancellery — Nationalratswahlen 2027"],
+  ["OFGL / DGCL — Annexe 6 : le périmètre des communes et des EPCI au 1er janvier 2026", "OFGL / DGCL — Annex 6: communes and inter-municipal bodies on 1 January 2026"],
 ];
