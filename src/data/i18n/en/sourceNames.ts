@@ -113,4 +113,6 @@ export const SOURCE_NAMES_EN: Pair[] = [
   ["Confédération suisse", "Swiss Confederation"],
   ["Independent Ireland — Immigration (programme du parti)", "Independent Ireland — Immigration (party programme)"],
   ["Commission électorale centrale de Bulgarie (ЦИК) — résultats du premier tour", "Central Election Commission of Bulgaria (ЦИК) — first-round results"],
+  ["Service-Public.fr — Les dates de l'élection présidentielle de 2027 sont annoncées", "Service-Public.fr — The dates of the 2027 presidential election are announced"],
+  ["Chancellerie fédérale — Nationalratswahlen 2027", "Swiss Federal Chancellery — Nationalratswahlen 2027"],
 ];
