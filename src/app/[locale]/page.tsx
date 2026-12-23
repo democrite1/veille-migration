@@ -1,15 +1,16 @@
-import { useFormatter, useTranslations } from 'next-intl';
+import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { setRequestLocale } from 'next-intl/server';
 import { pageMetadata } from '@/lib/metadata';
 import { parties } from '@/data/parties';
 import { elections } from '@/data/elections';
+import { localize } from '@/data/i18n';
 import { legislation } from '@/data/legislation';
 import { SOURCE_KINDS, sourceBreakdown } from '@/lib/sourceStats';
 import { CONTENT_UPDATED, isoDay } from '@/lib/freshness';
 import PageHeader from '@/components/PageHeader';
 import Cartogram from '@/components/Cartogram';
-import { DotKey, YearTimeline } from '@/components/ElectionTimeline';
+import { DotKey, WindowTimeline } from '@/components/ElectionTimeline';
 import { ActionStatusBadge, IntentionBadge } from '@/components/ClassificationBadges';
 import { LINE_BG } from '@/lib/lines';
 
@@ -29,12 +30,21 @@ function HomePageInner() {
   const t = useTranslations('home');
   const tm = useTranslations('methodology');
   const format = useFormatter();
+  const locale = useLocale();
 
   const perCountry: Record<string, number> = {};
   for (const p of parties) perCountry[p.countryCode] = (perCountry[p.countryCode] ?? 0) + 1;
   const sources = sourceBreakdown();
-  const year = Number(CONTENT_UPDATED.slice(0, 4));
-  const ofYear = elections.filter((e) => e.date.startsWith(String(year)));
+  // Fig. 2 window: six months back, twelve ahead (lot 5, G4).
+  const shift = (months: number) => {
+    const d = isoDay(`${CONTENT_UPDATED.slice(0, 7)}-01`);
+    d.setUTCMonth(d.getUTCMonth() + months);
+    return d.toISOString().slice(0, 10);
+  };
+  const windowFrom = shift(-6);
+  const windowTo = shift(13);
+  const recent = elections.filter((e) => e.date >= windowFrom && e.date <= CONTENT_UPDATED).length;
+  const coming = elections.filter((e) => e.date > CONTENT_UPDATED && e.date < windowTo).length;
   const count = (f: (p: (typeof parties)[number]) => boolean) => parties.filter(f).length;
   // Each row links to the directory filtered on it (lot 5, G2).
   const rows: [string, number, Record<string, string>, string?][] = [
@@ -91,10 +101,10 @@ function HomePageInner() {
       </section>
 
       <section aria-labelledby="h-calendar" className="card">
-        <h2 id="h-calendar" className="h-section mb-2">{t('calendarTitle', { year })}</h2>
-        <p className="mb-4 max-w-measure text-muted">{t('calendarIntro', { count: ofYear.length, year })}</p>
+        <h2 id="h-calendar" className="h-section mb-2">{t('calendarTitle')}</h2>
+        <p className="mb-4 max-w-measure text-muted">{t('calendarIntro', { recent, coming })}</p>
         <figure className="m-0">
-          <YearTimeline elections={elections} year={year} today={CONTENT_UPDATED} label={t('timelineLabel', { count: ofYear.length, year })} />
+          <WindowTimeline elections={localize(elections, locale)} today={CONTENT_UPDATED} label={t('timelineLabel', { count: recent + coming })} />
           <div className="legend mt-3">
             <span className="inline-flex items-center gap-1.5">
               <DotKey upcoming={false} />
@@ -107,7 +117,7 @@ function HomePageInner() {
             <span>{t('legendCodes')}</span>
           </div>
           <figcaption className="fig-caption">
-            {t('calendarCaption', { year })}{' '}
+            {t('calendarCaption')}{' '}
             <Link href="/elections" className="not-italic text-accent underline underline-offset-2">
               {t('calendarLink')}
             </Link>

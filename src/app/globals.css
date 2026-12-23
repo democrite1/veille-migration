@@ -126,6 +126,16 @@
   .badge-link:hover {
     @apply border-accent;
   }
+  /* Timeline dots are links (lot 5): a ring on hover and focus. */
+  .timeline-dot:hover circle:last-of-type,
+  .timeline-dot:focus-visible circle:last-of-type {
+    stroke: rgb(var(--ink));
+    stroke-width: 2.5;
+  }
+  /* An election reached from a timeline dot is briefly marked. */
+  .election-item:target {
+    @apply bg-line/30;
+  }
   .badge-swatch {
     @apply inline-block h-2.5 w-2.5 shrink-0 self-center rounded-[1px];
   }

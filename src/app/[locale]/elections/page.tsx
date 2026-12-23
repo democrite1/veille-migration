@@ -62,7 +62,7 @@ function ElectionsPageInner({ sorted }: { sorted: Awaited<ReturnType<typeof getE
         <h2 id="h-list" className="h-section mb-2">{t('listTitle')}</h2>
         <ol className="m-0 list-none p-0">
           {sorted.map((e) => (
-            <li key={e.id} className="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 first:border-t-0 lg:grid-cols-[9rem_minmax(0,1fr)_16rem]">
+            <li key={e.id} id={e.id} className="election-item scroll-mt-6 grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 first:border-t-0 lg:grid-cols-[9rem_minmax(0,1fr)_16rem]">
               <div>
                 <p>
                   <time dateTime={e.date}>{format.dateTime(isoDay(e.date), { dateStyle: 'medium' })}</time>

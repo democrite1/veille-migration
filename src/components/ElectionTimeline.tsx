@@ -1,6 +1,8 @@
-import { useFormatter } from 'next-intl';
+import type { ReactNode } from 'react';
+import { useFormatter, useLocale } from 'next-intl';
 import type { Election } from '@/data/types';
 import { isoDay } from '@/lib/freshness';
+import { countryName } from '@/lib/scope';
 
 const W = 1000;
 const day = (iso: string) => isoDay(iso).getTime();
@@ -14,63 +16,95 @@ function Dot({ x, y, upcoming }: { x: number; y: number; upcoming: boolean }) {
 }
 
 /**
- * One calendar year on a single axis (home page, Fig. 2): one dot per
- * election, labelled with its country code; elections close in time are
- * stacked. `today` draws a dashed marker when it falls in the year.
+ * Each dot links to its election in the list of the elections page (lot 5,
+ * G4), with a native tooltip naming it; the invisible ring around it makes
+ * the target larger than the mark.
  */
-export function YearTimeline({ elections, year, today, label }: { elections: Election[]; year: number; today: string; label: string }) {
+function DotLink({ e, x, y, children }: { e: Election; x: number; y: number; children?: ReactNode }) {
   const format = useFormatter();
-  const start = day(`${year}-01-01`);
-  const span = day(`${year + 1}-01-01`) - start;
+  const locale = useLocale();
+  const name = `${countryName(e.countryCode, locale)} — ${e.scopeName} — ${format.dateTime(isoDay(e.date), { dateStyle: 'long' })}`;
+  return (
+    <a href={`/${locale}/elections#${e.id}`} className="timeline-dot">
+      <title>{name}</title>
+      <circle cx={x} cy={y} r={11} fill="transparent" />
+      <Dot x={x} y={y} upcoming={e.status === 'a_venir'} />
+      {children}
+    </a>
+  );
+}
+
+/** First day of the month `delta` months away from `iso`'s month. */
+const monthStart = (iso: string, delta: number) => {
+  const d = new Date(`${iso.slice(0, 7)}-01T12:00:00Z`);
+  d.setUTCMonth(d.getUTCMonth() + delta);
+  return d.toISOString().slice(0, 10);
+};
+
+/**
+ * A rolling window on a single axis (home page, Fig. 2; lot 5, G4): from the
+ * start of the month six months before `today` to the end of the month
+ * twelve months after, so the figure always shows what is coming rather
+ * than a calendar year that may be nearly over. One dot per election,
+ * labelled with its country code; elections close in time are stacked.
+ */
+export function WindowTimeline({ elections, today, label }: { elections: Election[]; today: string; label: string }) {
+  const format = useFormatter();
+  const from = monthStart(today, -6);
+  const to = monthStart(today, 13);
+  const start = day(from);
+  const span = day(to) - start;
   const x = (iso: string) => 20 + 960 * ((day(iso) - start) / span);
   // Each dot takes the lowest row where no other dot (and its code label,
   // about 30 units wide) sits within reach.
   const placed: { x: number; level: number }[] = [];
   const dots = [...elections]
-    .filter((e) => e.date.startsWith(String(year)))
+    .filter((e) => e.date >= from && e.date < to)
     .sort((a, b) => a.date.localeCompare(b.date))
     .map((e) => {
       const px = x(e.date);
       let level = 0;
       while (placed.some((q) => q.level === level && Math.abs(q.x - px) < 34)) level++;
       placed.push({ x: px, level });
-      return { id: e.id, cc: e.countryCode, x: px, y: 172 - level * 17, upcoming: e.status === 'a_venir' };
+      return { e, x: px, y: 172 - level * 17 };
     });
   const top = Math.min(150, ...dots.map((d) => d.y)) - 22;
-  const months = Array.from({ length: 12 }, (_, i) => {
-    const iso = `${year}-${String(i + 1).padStart(2, '0')}-01`;
-    const next = i === 11 ? `${year + 1}-01-01` : `${year}-${String(i + 2).padStart(2, '0')}-01`;
-    return { x: x(iso), mid: (x(iso) + x(next)) / 2, label: format.dateTime(isoDay(iso), { month: 'short' }) };
+  const months = Array.from({ length: 19 }, (_, i) => {
+    const iso = monthStart(from, i);
+    const next = monthStart(from, i + 1);
+    const january = iso.slice(5, 7) === '01';
+    return { iso, x: x(iso), mid: (x(iso) + x(next)) / 2, january, label: format.dateTime(isoDay(iso), { month: 'narrow' }) };
   });
-  const showToday = today.startsWith(String(year));
 
   return (
     <div className="overflow-x-auto border-y border-line">
-      <svg role="img" aria-label={label} viewBox={`0 ${top} ${W} ${230 - top}`} className="block h-auto w-full min-w-[47.5rem]">
+      <svg role="img" aria-label={label} viewBox={`0 ${top} ${W} ${234 - top}`} className="block h-auto w-full min-w-[47.5rem]">
         <line x1={20} y1={186} x2={980} y2={186} className="stroke-ink" />
         {months.map((m) => (
-          <g key={m.label + m.x}>
-            <line x1={m.x} y1={182} x2={m.x} y2={190} className="stroke-ink" />
-            <text x={m.mid} y={208} textAnchor="middle" className="fill-muted font-sans text-[12px]">
+          <g key={m.iso}>
+            <line x1={m.x} y1={m.january ? 176 : 182} x2={m.x} y2={190} className="stroke-ink" />
+            <text x={m.mid} y={206} textAnchor="middle" className="fill-muted font-sans text-[12px]">
               {m.label}
             </text>
+            {m.january || m.iso === from ? (
+              <text x={m.x + 2} y={224} className="fill-ink font-mono text-[11px]">
+                {m.iso.slice(0, 4)}
+              </text>
+            ) : null}
           </g>
         ))}
-        {showToday ? (
-          <g>
-            <line x1={x(today)} y1={top + 18} x2={x(today)} y2={186} strokeDasharray="3 3" className="stroke-muted" />
-            <text x={x(today)} y={top + 12} textAnchor="middle" className="fill-muted font-mono text-[11px]">
-              {format.dateTime(isoDay(today), { day: 'numeric', month: 'short' })}
-            </text>
-          </g>
-        ) : null}
+        <g>
+          <line x1={x(today)} y1={top + 18} x2={x(today)} y2={186} strokeDasharray="3 3" className="stroke-muted" />
+          <text x={x(today)} y={top + 12} textAnchor="middle" className="fill-muted font-mono text-[11px]">
+            {format.dateTime(isoDay(today), { day: 'numeric', month: 'short' })}
+          </text>
+        </g>
         {dots.map((d) => (
-          <g key={d.id}>
-            <Dot x={d.x} y={d.y} upcoming={d.upcoming} />
+          <DotLink key={d.e.id} e={d.e} x={d.x} y={d.y}>
             <text x={d.x + 8} y={d.y + 4} className="fill-ink font-mono text-[10px]">
-              {d.cc}
+              {d.e.countryCode}
             </text>
-          </g>
+          </DotLink>
         ))}
       </svg>
     </div>
@@ -110,7 +144,7 @@ export function LaneTimeline({
       const k = placed[e.level].filter((q) => Math.abs(q - px) < 9).length;
       placed[e.level].push(px);
       const offset = k === 0 ? 0 : (k % 2 === 1 ? -1 : 1) * Math.ceil(k / 2) * 10;
-      return { id: e.id, x: px, y: laneY[e.level] + offset, upcoming: e.status === 'a_venir' };
+      return { e, x: px, y: laneY[e.level] + offset };
     });
   const yearTicks = Array.from({ length: last - first }, (_, i) => first + i).map((y) => ({
     y,
@@ -146,7 +180,7 @@ export function LaneTimeline({
           {format.dateTime(isoDay(today), { dateStyle: 'medium' })}
         </text>
         {dots.map((d) => (
-          <Dot key={d.id} x={d.x} y={d.y} upcoming={d.upcoming} />
+          <DotLink key={d.e.id} e={d.e} x={d.x} y={d.y} />
         ))}
       </svg>
     </div>
