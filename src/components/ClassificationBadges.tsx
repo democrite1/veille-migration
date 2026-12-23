@@ -1,5 +1,6 @@
 import { useTranslations } from 'next-intl';
 import type { Classification } from '@/data/types';
+import { LINE_BG } from '@/lib/lines';
 
 /**
  * Classification badges (lot 4, F1). Each one names its criterion before its
@@ -8,9 +9,10 @@ import type { Classification } from '@/data/types';
  * shape; `title` gives a one-line definition, and the methodology's grid
  * (/methodologie#grille) gives the full rule.
  */
-function Badge({ style, criterion, value, help, struck }: { style: string; criterion: string; value: string; help: string; struck?: boolean }) {
+function Badge({ style, criterion, value, help, struck, swatch }: { style: string; criterion: string; value: string; help: string; struck?: boolean; swatch?: string }) {
   return (
     <span className={`badge ${style}`} title={help}>
+      {swatch ? <span aria-hidden="true" className={`badge-swatch ${swatch}`} /> : null}
       <span className="badge-key">{criterion}</span>
       <span className={struck ? 'line-through decoration-1' : undefined}>{value}</span>
     </span>
@@ -26,6 +28,7 @@ export function IntentionBadge({ classification }: { classification: Pick<Classi
       criterion={t('intention')}
       value={isRemigration ? t('remigration') : t('reduction')}
       help={t('intentionHelp')}
+      swatch={LINE_BG[isRemigration ? 'remigration' : 'reduction']}
     />
   );
 }

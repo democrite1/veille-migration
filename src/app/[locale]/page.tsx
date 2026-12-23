@@ -11,6 +11,7 @@ import PageHeader from '@/components/PageHeader';
 import Cartogram from '@/components/Cartogram';
 import { DotKey, YearTimeline } from '@/components/ElectionTimeline';
 import { ActionStatusBadge, IntentionBadge } from '@/components/ClassificationBadges';
+import { LINE_BG } from '@/lib/lines';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -35,9 +36,9 @@ function HomePageInner() {
   const year = Number(CONTENT_UPDATED.slice(0, 4));
   const ofYear = elections.filter((e) => e.date.startsWith(String(year)));
   const count = (f: (p: (typeof parties)[number]) => boolean) => parties.filter(f).length;
-  const rows: [string, number][] = [
-    [t('rowReduction'), count((p) => p.intention.tag === 'reduction')],
-    [t('rowRemigration'), count((p) => p.intention.tag === 'remigration')],
+  const rows: [string, number, string?][] = [
+    [t('rowReduction'), count((p) => p.intention.tag === 'reduction'), LINE_BG.reduction],
+    [t('rowRemigration'), count((p) => p.intention.tag === 'remigration'), LINE_BG.remigration],
     [t('rowProgramme'), count((p) => p.actionStatus.tag === 'programme')],
     [t('rowMeasures'), count((p) => p.actionStatus.tag === 'mesures_concretes')],
     [t('rowRepealed'), count((p) => p.actionStatus.tag === 'mesures_concretes_abrogee')],
@@ -119,10 +120,13 @@ function HomePageInner() {
           <table className="num min-w-0 flex-[1_1_20rem] border-collapse font-sans">
             <caption className="smallcaps pb-2 text-left text-muted">{t('tableCaption', { count: parties.length })}</caption>
             <tbody className="border-y border-ink">
-              {rows.map(([label, n]) => (
+              {rows.map(([label, n, swatch]) => (
                 <tr key={label} className="border-t border-line first:border-t-0">
                   <th scope="row" className="py-1.5 text-left font-normal">
-                    {label}
+                    <span className="inline-flex items-center gap-2">
+                      {swatch ? <span aria-hidden="true" className={`badge-swatch ${swatch}`} /> : null}
+                      {label}
+                    </span>
                   </th>
                   <td className="py-1.5 text-right">{n}</td>
                 </tr>

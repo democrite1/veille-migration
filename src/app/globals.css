@@ -8,6 +8,12 @@
  * rare graphic touch (never text: 3.7:1 on paper). Every text colour passes
  * WCAG AA on its ground. Values are RGB channels for Tailwind's opacity
  * modifiers.
+ *
+ * Lot 5 adds one colour per line of the method, for marks only (swatches,
+ * pie slices, the rule beside a directory entry), always next to a text label:
+ * wine for remigration, ochre for reduction, the rule grey for everything
+ * else. The pair was checked with the dataviz validator on both grounds
+ * (lightness band, chroma, colour-blind separation >= 15, contrast >= 3:1).
  */
 @layer base {
   :root {
@@ -18,6 +24,8 @@
     --line: 207 198 182; /* rules #CFC6B6 */
     --accent: 30 58 95; /* Prussian blue #1E3A5F, 9.9:1 */
     --ochre: 162 112 42; /* #A2702A, graphic marks only */
+    --remigration: 148 64 110; /* #94406E, marks only */
+    --reduction: 176 122 30; /* #B07A1E, marks only */
     --tile-1: 214 221 230;
     --tile-2: 143 163 187;
     --tile-3: 30 58 95;
@@ -32,6 +40,8 @@
       --line: 53 59 68;
       --accent: 143 176 214; /* #8FB0D6, 8.3:1 */
       --ochre: 201 154 85;
+      --remigration: 185 103 159; /* #B9679F */
+      --reduction: 190 139 43; /* #BE8B2B */
       --tile-1: 31 42 56;
       --tile-2: 61 88 118;
       --tile-3: 143 176 214;
@@ -102,7 +112,7 @@
 @layer components {
   /* Classification badges: one neutral tint, told apart by label and shape
      (outline or fill, plain, dotted or double rule). "Remigration" never takes
-     the accent colour. */
+     the accent colour; the intention badges carry their line's swatch (lot 5). */
   .badge {
     @apply inline-flex items-baseline gap-1.5 border px-2.5 py-0.5 font-sans text-sm leading-snug tracking-[0.03em] text-ink;
   }
@@ -110,6 +120,9 @@
   .badge-key {
     @apply text-muted;
     font-variant-caps: all-small-caps;
+  }
+  .badge-swatch {
+    @apply inline-block h-2.5 w-2.5 shrink-0 self-center rounded-[1px];
   }
   .badge-key::after {
     content: '\00a0:';

@@ -6,6 +6,7 @@ import {
   ElectoralStatusBadge,
   IntentionBadge,
 } from '@/components/ClassificationBadges';
+import { LINE_BORDER, lineOf } from '@/lib/lines';
 import FlagIcon from '@/components/FlagIcon';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { pageMetadata } from '@/lib/metadata';
@@ -72,7 +73,7 @@ function PartiesPageInner({
 
       <ul className="grid gap-4 sm:grid-cols-2">
         {filtered.map((party) => (
-          <li key={party.slug} className="card flex flex-col gap-3">
+          <li key={party.slug} className={`card flex flex-col gap-3 border-l-4 pl-4 ${LINE_BORDER[lineOf(party.intention)]}`}>
             <div className="flex items-start justify-between gap-2">
               <div>
                 <Link href={`/partis/${party.slug}`} className="h-item hover:text-accent">

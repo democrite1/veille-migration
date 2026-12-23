@@ -15,6 +15,8 @@ const config: Config = {
         accent: token('accent'),
         muted: token('muted'),
         ochre: token('ochre'),
+        remigration: token('remigration'),
+        reduction: token('reduction'),
       },
       fontFamily: {
         // Headings: Bodoni Moda. Body: Source Serif 4. Figures: IBM Plex Sans

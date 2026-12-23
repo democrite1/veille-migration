@@ -9,6 +9,7 @@ import {
   ElectoralStatusBadge,
   IntentionBadge,
 } from '@/components/ClassificationBadges';
+import { LINE_FILL, lineOf } from '@/lib/lines';
 import SourceCite from '@/components/SourceCite';
 import CountryBanner from '@/components/CountryBanner';
 import SeatPie from '@/components/SeatPie';
@@ -183,7 +184,7 @@ function PartyPageInner({ party }: { party: Party }) {
     <ol className="m-0 list-none border-t border-ink p-0">
       {list.map((r, i) => (
         <li key={i} className="flex gap-4 border-b border-line py-3">
-          <SeatPie seats={r.seats} total={r.totalSeats} />
+          <SeatPie seats={r.seats} total={r.totalSeats} fill={LINE_FILL[lineOf(party.intention)]} />
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4">
               <span className="font-semibold">
@@ -248,7 +249,7 @@ function PartyPageInner({ party }: { party: Party }) {
                 <ul className="m-0 grid list-none gap-x-6 gap-y-5 p-0 sm:grid-cols-2">
                   {g.items.map((item) => (
                     <li key={item.key} className={`flex items-start gap-3${item.note ? ' sm:col-span-2' : ''}`}>
-                      {item.pie ? <SeatPie seats={item.pie.seats} total={item.pie.total} size={56} /> : null}
+                      {item.pie ? <SeatPie seats={item.pie.seats} total={item.pie.total} size={56} fill={LINE_FILL[lineOf(party.intention)]} /> : null}
                       <div className="min-w-0">
                         <p className="font-semibold leading-snug">
                           {item.title}
