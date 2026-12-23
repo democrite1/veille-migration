@@ -121,4 +121,5 @@ export const SOURCE_NAMES_EN: Pair[] = [
   ["Parlement européen — résultats des élections européennes 2024, Estonie", "European Parliament — 2024 European election results, Estonia"],
   ["Parlement européen — résultats des élections européennes 2024, Luxembourg", "European Parliament — 2024 European election results, Luxembourg"],
   ["Parlement européen — résultats des élections européennes 2024, Chypre", "European Parliament — 2024 European election results, Cyprus"],
+  ["Wikipédia — Élections régionales françaises de 2021", "Wikipedia (French) — 2021 French regional elections"],
 ];
