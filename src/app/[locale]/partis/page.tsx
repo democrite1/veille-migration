@@ -90,7 +90,7 @@ function PartiesPageInner({ filters, allParties }: { filters: PartyFilters; allP
                 <Link
                   key={value}
                   href={{ pathname: '/partis', query: withFilters(filters, { [key]: on ? undefined : value }) }}
-                  className={`chip ${on ? 'chip-active' : ''} ${!on && n === 0 ? 'opacity-50' : ''}`}
+                  className={`chip ${on ? 'chip-active' : ''} ${!on && n === 0 ? 'text-muted' : ''}`}
                   aria-current={on ? 'true' : undefined}
                 >
                   {key === 'intention' ? <span aria-hidden="true" className={`badge-swatch ${LINE_BG[value as 'remigration' | 'reduction']}`} /> : null}
