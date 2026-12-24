@@ -36,6 +36,11 @@ const securityHeaders = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Title and description always in <head> (lot 8). Since Next 15.2, pages
+  // rendered on request (the filtered lists of parties and elections) stream
+  // their metadata into <body> for clients not on its list of bots, where
+  // some crawlers and Lighthouse do not look for it.
+  htmlLimitedBots: /.*/,
   async headers() {
     if (process.env.NODE_ENV !== 'production') return [];
     return [{ source: '/:path*', headers: securityHeaders }];
