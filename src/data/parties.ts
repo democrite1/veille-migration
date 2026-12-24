@@ -524,12 +524,12 @@ export const parties: Party[] = [
       },
     },
     actionStatus: {
-      tag: 'programme',
+      tag: 'mesures_concretes',
       source: {
-        name: "Bundestag — registre DIP",
-        url: "https://dip.bundestag.de/suche",
-        unverified: "registre DIP du Bundestag inaccessible le 2026-10-20",
-        note: "Absent du Bundestag depuis les élections de 2025. Statut à vérifier : le registre DIP du Bundestag n'a pas pu être consulté le 20 octobre 2026 (accès automatisé refusé). Les mesures adoptées au niveau des Länder n'ont pas été examinées.",
+        name: "Ministère de la Justice, des Migrations et de la Protection des consommateurs de Thuringe — Abschiebungshaft hat Priorität",
+        url: 'https://justiz.thueringen.de/aktuelles/veranstaltungen/detailseite/abschiebungshaft-hat-prioritaet',
+        accessedOn: '2026-12-23',
+        note: "Mesure adoptée en Thuringe par le gouvernement CDU–BSW–SPD de Mario Voigt, où le BSW détenait trois ministères de décembre 2024 à septembre 2026 : premier centre de rétention administrative du Land, à Arnstadt, présenté le 10 avril 2025 par la ministre des Migrations Beate Meißner (CDU) comme la mise en œuvre d'un « projet central » du contrat de gouvernement. Ouvert en août 2025 avec 10 places, porté à 15 en octobre 2026 ; plus de 150 personnes y ont été placées, dont plus de 100 expulsées (dpa, 31 octobre 2026 : https://www.volksstimme.de/panorama/bilanz-mehr-als-150-menschen-in-thuringer-abschiebehaft-4348116). Les trois ministres du BSW (Katja Wolf, Steffen Schütz, Tilo Kummer) ont quitté le parti le 4 septembre 2026 en restant au gouvernement (Tagesspiegel : https://www.tagesspiegel.de/krise-in-thuringen-zehn-weitere-abgeordnete-treten-aus-bsw-aus--regierung-unter-voigt-soll-bestehen-bleiben-16017008.html) : le BSW n'a plus de ministre depuis, mais la mesure reste en vigueur. La coalition SPD–BSW du Brandebourg (décembre 2024 – 6 janvier 2026) n'a pas été examinée. Absent du Bundestag depuis les élections de 2025.",
       },
     },
     electoralHistory: [
@@ -603,6 +603,48 @@ export const parties: Party[] = [
         source: {
           name: "Parlement européen — résultats des élections européennes 2024, Allemagne",
           url: 'https://results.elections.europa.eu/en/national-results/germany/2024-2029/',
+          accessedOn: '2026-12-23',
+        },
+      },
+      {
+        label: "Élection régionale de Brandebourg 2024",
+        chamber: "Landtag de Brandebourg",
+        level: 'regional',
+        date: '2024-09-22',
+        seats: 14,
+        totalSeats: 88,
+        votePercent: 13.5,
+        source: {
+          name: "Wikipedia — 2024 Brandenburg state election",
+          url: 'https://en.wikipedia.org/wiki/2024_Brandenburg_state_election',
+          accessedOn: '2026-12-23',
+        },
+      },
+      {
+        label: "Élection régionale de Thuringe 2024",
+        chamber: "Landtag de Thuringe",
+        level: 'regional',
+        date: '2024-09-01',
+        seats: 15,
+        totalSeats: 88,
+        votePercent: 15.8,
+        source: {
+          name: "Wikipedia — 2024 Thuringian state election",
+          url: 'https://en.wikipedia.org/wiki/2024_Thuringian_state_election',
+          accessedOn: '2026-12-23',
+        },
+      },
+      {
+        label: "Élection régionale de Saxe 2024",
+        chamber: "Landtag de Saxe",
+        level: 'regional',
+        date: '2024-09-01',
+        seats: 15,
+        totalSeats: 120,
+        votePercent: 11.8,
+        source: {
+          name: "Wikipedia — 2024 Saxony state election",
+          url: 'https://en.wikipedia.org/wiki/2024_Saxony_state_election',
           accessedOn: '2026-12-23',
         },
       },
@@ -2271,10 +2313,10 @@ export const parties: Party[] = [
     actionStatus: {
       tag: 'programme',
       source: {
-        name: "Congreso de los Diputados — données ouvertes, propositions de loi de la XVe législature",
-        url: "https://www.congreso.es/es/opendata/iniciativas",
-        accessedOn: '2026-10-20',
-        note: "Parti d'opposition au niveau national. Aucune des 48 propositions de loi de son groupe au Congreso depuis 2023 n'a abouti : elles ont été rejetées ou sont devenues caduques, dont une réforme de la nationalité (rejetée le 15 octobre 2024) et une modification de la loi sur les étrangers pour restreindre la régularisation (rejetée le 16 septembre 2025). En avril 2026, il a déposé une motion « Prioridad nacional », texte non contraignant.",
+        name: "EFE (Infobae) — Guardiola: en este momento no hay propuesta para incluir la prioridad nacional en vivienda",
+        url: 'https://www.infobae.com/espana/agencias/2026/12/23/guardiola-en-este-momento-no-hay-propuesta-para-incluir-la-prioridad-nacional-en-vivienda/',
+        accessedOn: '2026-12-23',
+        note: "Aucun texte adopté. Au niveau régional, Vox est entré en 2026 dans les gouvernements d'Estrémadure (vice-présidence d'Óscar Fernández Calle), d'Aragon (gouvernement Azcón II, formé le 4 mai 2026 : https://en.wikipedia.org/wiki/Second_government_of_Jorge_Azc%C3%B3n) et de Castille-et-León (accord de coalition du 3 juin 2026 : https://www.elespanol.com/castilla-y-leon/region/20260603/pp-vox-cierran-fin-acuerdo-gobierno-castilla-leon/1003744271498_0.html). Ces accords prévoient une « prioridad nacional » (accès au logement social et aux aides selon l'ancienneté de résidence), mais le 23 décembre 2026 la présidente d'Estrémadure, María Guardiola, indiquait qu'il n'existait encore aucune proposition commune pour l'inscrire dans la loi sur le logement ; aucun texte l'appliquant n'a été trouvé en Aragon ni en Castille-et-León (recherche du 23 décembre 2026). Aucune mesure migratoire adoptée n'a été identifiée pour ses précédents gouvernements régionaux, qu'il a quittés en juillet 2024. Au niveau national, ses 48 propositions de loi déposées au Congreso depuis 2023 ont été rejetées ou sont devenues caduques, dont une réforme de la nationalité (rejetée le 15 octobre 2024) et une modification de la loi sur les étrangers (rejetée le 16 septembre 2025) ; en avril 2026, il a déposé une motion « Prioridad nacional », texte non contraignant (registre du Congreso consulté le 20 octobre 2026 : https://www.congreso.es/es/opendata/iniciativas). Après les élections du 29 novembre 2026, Vox a annoncé qu'il voterait l'investiture d'Alberto Núñez Feijóo et déciderait en janvier 2027 s'il entre au gouvernement (EFE, 22 décembre 2026 : https://www.infobae.com/espana/agencias/2026/12/22/feijoo-sera-investido-con-el-apoyo-de-vox-que-mantiene-la-incognita-sobre-la-coalicion/).",
       },
     },
     electoralHistory: [
@@ -2408,11 +2450,12 @@ export const parties: Party[] = [
     },
     localImplantation: {
       summary:
-        "Sans présidence régionale propre, Vox a obtenu des postes ministériels (« consejerías ») au sein de gouvernements régionaux de coalition avec le PP, dont la Castille-et-León depuis 2022 et, jusqu'à leur rupture de juillet 2024, plusieurs autres communautés autonomes sur la question de l'accueil des mineurs étrangers non accompagnés.",
+        "Sans présidence régionale propre. Entré pour la première fois dans un gouvernement régional en Castille-et-León en 2022, Vox détenait quatre vice-présidences et onze postes ministériels (« consejerías ») dans des gouvernements de coalition avec le PP quand il les a tous quittés le 11 juillet 2024, après l'accord du PP sur la répartition des mineurs étrangers non accompagnés. Il est revenu au gouvernement en 2026 en Estrémadure, en Aragon et en Castille-et-León.",
       source: {
-        name: 'El País',
-        url: 'https://elpais.com',
-        accessedOn: '2026-09-09',
+        name: "El Debate — Vox pierde cuatro vicepresidencias, once consejerías e influencia sobre 11,5 millones de españoles",
+        url: 'https://www.eldebate.com/espana/20240711/vox-pierde-cuatro-vicepresidencias-once-consejerias-abandonar-gobiernos-pp_212495.html',
+        accessedOn: '2026-12-23',
+        note: "Retour au gouvernement en 2026 : Aragon (gouvernement Azcón II, formé le 4 mai 2026 : https://en.wikipedia.org/wiki/Second_government_of_Jorge_Azc%C3%B3n), Castille-et-León (accord de coalition du 3 juin 2026 : https://www.elespanol.com/castilla-y-leon/region/20260603/pp-vox-cierran-fin-acuerdo-gobierno-castilla-leon/1003744271498_0.html), Estrémadure (vice-présidence d'Óscar Fernández Calle, EFE, 23 décembre 2026 : https://www.infobae.com/espana/agencias/2026/12/23/guardiola-en-este-momento-no-hay-propuesta-para-incluir-la-prioridad-nacional-en-vivienda/).",
       },
     },
     founded: 2013,
