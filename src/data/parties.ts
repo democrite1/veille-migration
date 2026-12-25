@@ -3024,9 +3024,14 @@ export const parties: Party[] = [
     electoralStatusSource: {
       name: "Wikipedia — 2026 Spanish general election",
       url: "https://en.wikipedia.org/wiki/2026_Spanish_general_election",
-      accessedOn: '2026-12-15',
+      accessedOn: '2026-12-25',
     },
     electoralStatusMoreSources: [
+      {
+        name: "Wikipedia — Se Acabó La Fiesta",
+        url: "https://en.wikipedia.org/wiki/Se_Acab%C3%B3_La_Fiesta",
+        accessedOn: '2026-12-25',
+      },
       {
         name: "France 24 — Spanish social media star launches new far-right party",
         url: "https://www.france24.com/en/live-news/20251012-spanish-social-media-star-launches-new-far-right-party",
@@ -3284,12 +3289,19 @@ export const parties: Party[] = [
     positioning: 'Extrême droite, ultranationaliste',
     electoralStatus: 'opposition',
     electoralStatusDetail:
-      "Six sièges à l'Országgyűlés, un score stable entre les élections de 2022 et celles d'avril 2026 (5,6 à 5,9 % des voix selon le mode de scrutin). Troisième force parlementaire depuis 2026, loin derrière Tisza (141 sièges) et le Fidesz (52 sièges), sans participation gouvernementale.",
+      "Six sièges à l'Országgyűlés, autant qu'en 2022, et un score stable entre les élections de 2022 et celles d'avril 2026 (5,6 à 5,9 % des voix selon le mode de scrutin). Troisième force parlementaire depuis 2026, loin derrière Tisza (141 sièges) et l'alliance Fidesz-KDNP (52 sièges), sans participation gouvernementale.",
     electoralStatusSource: {
-      name: 'Wikipedia — 2026 Hungarian parliamentary election',
-      url: 'https://en.wikipedia.org/wiki/2026_Hungarian_parliamentary_election',
-      accessedOn: '2026-10-21',
+      name: "Wikipedia — 2026 Hungarian parliamentary election",
+      url: "https://en.wikipedia.org/wiki/2026_Hungarian_parliamentary_election",
+      accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "Wikipedia — Our Homeland Movement",
+        url: "https://en.wikipedia.org/wiki/Our_Homeland_Movement",
+        accessedOn: '2026-12-25',
+      },
+    ],
     currentSeats: [
       {
         chamber: "Országgyűlés (Assemblée nationale)",
@@ -5766,10 +5778,17 @@ export const parties: Party[] = [
     electoralStatusDetail:
       "Aux élections du 24 mars 2026, le parti fait plus que tripler son score (9,1 % des voix contre 2,6 % en 2022) et passe de 5 à 16 sièges. Dans l'opposition au troisième gouvernement de Mette Frederiksen (sociaux-démocrates, Parti populaire socialiste, Modérés, Parti social-libéral).",
     electoralStatusSource: {
-      name: 'Wikipedia — 2026 Danish general election',
-      url: 'https://en.wikipedia.org/wiki/2026_Danish_general_election',
-      accessedOn: '2026-10-21',
+      name: "Wikipedia — 2026 Danish general election",
+      url: "https://en.wikipedia.org/wiki/2026_Danish_general_election",
+      accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "Wikipedia — Frederiksen III Cabinet",
+        url: "https://en.wikipedia.org/wiki/Frederiksen_III_Cabinet",
+        accessedOn: '2026-12-25',
+      },
+    ],
     currentSeats: [
       {
         chamber: "Folketing",
@@ -6673,10 +6692,17 @@ export const parties: Party[] = [
     electoralStatusDetail:
       "Recul électoral marqué aux élections législatives du 19 avril 2026 : 12 sièges (4,19 % des voix), contre 33 sièges à la précédente élection d'octobre 2024, où le parti était la troisième force politique du pays. Reste dans l'opposition, n'ayant jamais participé à un gouvernement.",
     electoralStatusSource: {
-      name: 'Wikipedia — 2026 Bulgarian parliamentary election',
-      url: 'https://en.wikipedia.org/wiki/2026_Bulgarian_parliamentary_election',
-      accessedOn: '2026-12-15',
+      name: "Wikipedia — 2026 Bulgarian parliamentary election",
+      url: "https://en.wikipedia.org/wiki/2026_Bulgarian_parliamentary_election",
+      accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "Wikipedia — Revival (Bulgaria)",
+        url: "https://en.wikipedia.org/wiki/Revival_(Bulgaria)",
+        accessedOn: '2026-12-25',
+      },
+    ],
     currentSeats: [
       {
         chamber: "Assemblée nationale (Narodno sabranie)",
@@ -7263,9 +7289,9 @@ export const parties: Party[] = [
     electoralStatusDetail:
       "Aux élections législatives du 24 mai 2026, le parti passe de 4 à 8 sièges (10,9 % des voix, contre 6,8 % en 2021) et devient, à égalité de sièges avec le DIKO, la troisième force derrière le DISY et l'AKEL.",
     electoralStatusSource: {
-      name: 'Wikipedia — 2026 Cypriot legislative election',
-      url: 'https://en.wikipedia.org/wiki/2026_Cypriot_legislative_election',
-      accessedOn: '2026-10-21',
+      name: "Wikipedia — 2026 Cypriot legislative election",
+      url: "https://en.wikipedia.org/wiki/2026_Cypriot_legislative_election",
+      accessedOn: '2026-12-25',
     },
     currentSeats: [
       {
