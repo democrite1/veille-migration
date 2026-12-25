@@ -23,6 +23,31 @@ export interface Correction {
 
 export const corrections: Correction[] = [
   {
+    id: '2026-12-25-implantation-locale',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/partis',
+    summary: {
+      fr: "Implantation locale des partis, relue fiche par fiche. Vlaams Belang : le parti a un bourgmestre, à Ninove, depuis les élections d'octobre 2024 ; la fiche disait qu'il n'en avait aucun. Chega a gagné trois mairies en octobre 2025, et non aucune. Le FPÖ dirige la Styrie depuis décembre 2024 ; la fiche disait qu'il ne présidait aucun Land. Fratelli d'Italia est premier parti dans 8 régions sur 21, et non dans la majorité. L'UDC n'est pas le premier parti de la plupart des gouvernements cantonaux : elle y a moins d'un cinquième des sièges. Rassemblement National : 74 mairies avec l'UDR, contre 22 pour le RN avant le scrutin de mars 2026 ; la fiche donnait 62 et 17. Les fiches de Sverigedemokraterna, de Perussuomalaiset et de One Nation dataient d'avant leurs dernières élections locales ou régionales.",
+      en: "Local presence of the parties, re-read entry by entry. Vlaams Belang: the party has had a mayor, in Ninove, since the October 2024 elections; the entry said it had none. Chega won three town halls in October 2025, not none. The FPÖ has led Styria since December 2024; the entry said it headed no state. Fratelli d'Italia is the first party in 8 of 21 regions, not in most of them. The UDC is not the first party in most cantonal governments: it holds less than a fifth of their seats. Rassemblement National: 74 town halls with the UDR, against 22 for the RN before the March 2026 vote; the entry gave 62 and 17. The entries for Sverigedemokraterna, Perussuomalaiset and One Nation predated their latest local or state elections.",
+    },
+    source: {
+      name: "Wikipedia — 2024 Belgian local elections",
+      url: 'https://en.wikipedia.org/wiki/2024_Belgian_local_elections',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-retrait-implantation',
+    date: '2026-12-25',
+    kind: 'retrait',
+    page: '/partis',
+    summary: {
+      fr: "Sections « implantation locale » de NZ First et d'Elliniki Lisi retirées : elles ne citaient que la page d'accueil d'un journal et aucune source précise n'a été trouvée. Pour la même raison, les fiches ne disent plus que le Rassemblement National a atteint en 2026 « la plus forte implantation locale de l'histoire du parti », ni que l'UDR a conclu avec lui « des accords de désistement réciproque ».",
+      en: "\"Local presence\" sections of NZ First and Elliniki Lisi withdrawn: they cited only a newspaper's home page and no precise source was found. For the same reason, the entries no longer say that in 2026 the Rassemblement National reached \"the strongest local presence in the party's history\", or that the UDR had concluded \"mutual withdrawal agreements\" with it.",
+    },
+  },
+  {
     id: '2026-12-25-resultats-page-elections',
     date: '2026-12-25',
     kind: 'correction',

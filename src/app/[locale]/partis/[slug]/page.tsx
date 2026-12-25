@@ -111,6 +111,7 @@ function PartyPageInner({ party }: { party: Party }) {
   const regionalResults = history.filter((r) => r.level === 'regional' || r.level === 'local');
   const steps = party.actionStatusHistory ?? [];
   const statusSources = [party.electoralStatusSource, ...(party.electoralStatusMoreSources ?? [])];
+  const localSources = local ? [local.source, ...(local.moreSources ?? [])] : [];
 
   // Current situation: the latest result in each assembly (history is sorted
   // most recent first), grouped by tier. Only tiers with sourced figures show.
@@ -170,11 +171,13 @@ function PartyPageInner({ party }: { party: Party }) {
     of: number | undefined,
     bare: (n: number) => string,
     withTotal?: (n: number, of: number) => string,
+    note?: string,
   ): NowItem => ({
     key,
     title,
     pie: of ? { seats: n, total: of } : undefined,
     lines: [of && withTotal ? withTotal(n, of) : bare(n)],
+    note: note && prose(note),
     sources: of && local?.totalsSource ? [local.source, local.totalsSource] : local ? [local.source] : [],
   });
   const nationalNow = latest(['national']);
@@ -235,7 +238,7 @@ function PartyPageInner({ party }: { party: Party }) {
       items: [
         ...latest(['local']).map(resultItem),
         ...(local?.mayors != null
-          ? [countItem('mayors', t('mayorsTitle'), local.mayors, local.mayorsOf, (n) => t('mayors', { count: n }), (n, of) => t('mayorsOf', { count: n, total: of, share: share(n, of) }))]
+          ? [countItem('mayors', t('mayorsTitle'), local.mayors, local.mayorsOf, (n) => t('mayors', { count: n }), (n, of) => t('mayorsOf', { count: n, total: of, share: share(n, of) }), local.mayorsNote)]
           : []),
         ...(local?.localCouncillors != null
           ? [countItem('local-councillors', t('localCouncillorsTitle'), local.localCouncillors, undefined, (n) => t('localCouncillors', { count: n }))]
@@ -253,7 +256,7 @@ function PartyPageInner({ party }: { party: Party }) {
     ...nationalResults.map((r) => r.source),
     ...regionalResults.map((r) => r.source),
     eu?.source,
-    local?.source,
+    ...localSources,
     party.classificationSource,
   ]);
 
@@ -417,10 +420,10 @@ function PartyPageInner({ party }: { party: Party }) {
       ) : null}
 
       {local ? (
-        <Section id="s-presence" title={t('sectionPresence')} notes={<SourceCite source={local.source} refNo={refOf(local.source)} />}>
+        <Section id="s-presence" title={t('sectionPresence')} notes={localSources.map((s) => <SourceCite key={refOf(s)} source={s} refNo={refOf(s)} />)}>
           <p>
             {prose(local.summary)}
-            <Ref n={refOf(local.source)} />
+            <Ref n={localSources.map(refOf)} />
           </p>
         </Section>
       ) : null}

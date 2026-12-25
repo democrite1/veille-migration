@@ -164,9 +164,10 @@ export const parties: Party[] = [
     },
     localImplantation: {
       summary:
-        "62 communes dirigées après les municipales de mars 2026 (contre 17 en 2020), dont Nice avec son allié Éric Ciotti — plus forte implantation locale de l'histoire du parti, bien que concentrée dans ses zones de force traditionnelles et encore rare dans les grandes villes.",
-      mayors: 62,
+        "74 mairies remportées aux municipales de mars 2026 par le RN et ses alliés de l'UDR, dont 31 dès le premier tour. Le RN en détenait 22 avant le scrutin et en a conservé 20. Louis Aliot est réélu à Perpignan, Christophe Barthès l'emporte à Carcassonne ; Nice revient à son allié Éric Ciotti (UDR). Les décomptes varient selon la façon de classer les listes sans étiquette : le RN revendique 70 communes ; d'après les chiffres du ministère de l'Intérieur, l'AFP en relève 55 de plus de 3 500 habitants, et 3 006 conseillers municipaux, pour le parti et ses alliés.",
+      mayors: 74,
       mayorsOf: 34875,
+      mayorsNote: "Décompte du RN et de ses alliés de l'UDR.",
       totalsSource: {
         name: 'OFGL / DGCL — Annexe 6 : le périmètre des communes et des EPCI au 1er janvier 2026',
         url: 'https://www.collectivites-locales.gouv.fr/files/files/Etudes-et-statistiques/OFGL/2026/Annexes%206%20%C3%A0%208.pdf',
@@ -174,10 +175,17 @@ export const parties: Party[] = [
         note: 'Nombre de communes en France métropolitaine et dans les DOM au 1er janvier 2026, stable avant les municipales de mars 2026 ; chaque commune a un maire.',
       },
       source: {
-        name: 'Vert / Sciences Po Cevipof',
-        url: 'https://vert.eco/chaleurs-actuelles/resultats-des-elections-municipales-2026-le-rassemblement-national-espere-lemporter-a-nice-toulon-marseille-et-carcassonne/',
-        accessedOn: '2026-09-09',
+        name: "Wikipédia — Élections municipales françaises de 2026",
+        url: "https://fr.wikipedia.org/wiki/%C3%89lections_municipales_fran%C3%A7aises_de_2026",
+        accessedOn: '2026-12-25',
       },
+      moreSources: [
+        {
+          name: "Public Sénat — Municipales 2026 : le RN a « suffisamment de forces vives pour espérer pouvoir constituer un groupe au Sénat »",
+          url: "https://www.publicsenat.fr/actualites/politique/municipales-2026-le-rn-a-suffisamment-de-forces-vives-pour-esperer-pouvoir-constituer-un-groupe-au-senat",
+          accessedOn: '2026-12-25',
+        },
+      ],
     },
     founded: 1972,
     description:
@@ -345,7 +353,7 @@ export const parties: Party[] = [
     },
     localImplantation: {
       summary:
-        "Une dizaine de mairies au lendemain des municipales de mars 2026, dont deux prises majeures : Nice — cinquième commune de France, dont Éric Ciotti est devenu maire — et Montauban. Le parti revendiquait plus de 13 000 adhérents fin 2024. Son implantation se confond largement avec celle de son allié le Rassemblement national, avec lequel il a conclu des accords de désistement réciproque.",
+        "Dix mairies après les municipales de mars 2026, dont Nice, cinquième commune de France (Éric Ciotti), et Montauban (Didier Lallemand). Le parti comptait plus de 13 000 adhérents en novembre 2024, selon Europe 1.",
       mayors: 10,
       mayorsOf: 34875,
       totalsSource: {
@@ -355,10 +363,17 @@ export const parties: Party[] = [
         note: 'Nombre de communes en France métropolitaine et dans les DOM au 1er janvier 2026, stable avant les municipales de mars 2026 ; chaque commune a un maire.',
       },
       source: {
-        name: 'CNews — Municipales 2026 : les principales villes conquises par le RN au second tour',
-        url: 'https://www.cnews.fr/france/2026-03-23/municipales-2026-nice-carcassonne-montargis-menton-les-principales-villes',
-        accessedOn: '2026-09-15',
+        name: "Wikipédia — Union des droites pour la République",
+        url: "https://fr.wikipedia.org/wiki/Union_des_droites_pour_la_R%C3%A9publique",
+        accessedOn: '2026-12-25',
       },
+      moreSources: [
+        {
+          name: "Europe 1 — Deux mois et demi après sa création, le parti d'Éric Ciotti compte plus de 13.000 adhérents",
+          url: "https://www.europe1.fr/politique/info-europe-1-deux-mois-et-demi-apres-sa-creation-le-parti-deric-ciotti-compte-plus-de-13000-adherents-4280228",
+          accessedOn: '2026-12-25',
+        },
+      ],
     },
     founded: 2024,
     description:
@@ -1233,11 +1248,13 @@ export const parties: Party[] = [
     },
     localImplantation: {
       summary:
-        "Premier parti dans la majorité des régions italiennes lors des scrutins régionaux tenus depuis 2022 (dont les Marches, l'Ombrie et l'Abruzzes), avec plusieurs présidences de région remportées en coalition avec la Lega et Forza Italia.",
+        "Premier parti dans 8 des 21 régions et provinces autonomes à leur dernière élection : Piémont, Lombardie, Marches, Latium, Abruzzes, Molise, Basilicate et Sicile. Il compte 181 des 896 conseillers régionaux et préside 3 des 21 régions et provinces autonomes.",
+      regionalCouncillors: 181,
+      regionalCouncillorsOf: 896,
       source: {
-        name: 'Il Sole 24 Ore — elezioni regionali',
-        url: 'https://www.ilsole24ore.com/',
-        accessedOn: '2026-09-09',
+        name: "Wikipedia — Brothers of Italy",
+        url: "https://en.wikipedia.org/wiki/Brothers_of_Italy",
+        accessedOn: '2026-12-25',
       },
     },
     founded: 2012,
@@ -1479,11 +1496,13 @@ export const parties: Party[] = [
     },
     localImplantation: {
       summary:
-        "Implantation ancienne et forte dans le nord de l'Italie (Vénétie, Lombardie), où le parti détient plusieurs présidences de région depuis les années 1990, dont la Vénétie sans interruption depuis 2010.",
+        "Préside trois régions du nord de l'Italie, la Lombardie (Attilio Fontana), la Vénétie (Alberto Stefani) et le Frioul-Vénétie Julienne (Massimiliano Fedriga), ainsi que la province autonome de Trente (Maurizio Fugatti). Le parti compte 89 des 896 conseillers régionaux.",
+      regionalCouncillors: 89,
+      regionalCouncillorsOf: 896,
       source: {
-        name: 'Regione del Veneto',
-        url: 'https://www.regione.veneto.it',
-        accessedOn: '2026-09-09',
+        name: "Wikipedia — Lega (political party)",
+        url: "https://en.wikipedia.org/wiki/Lega_(political_party)",
+        accessedOn: '2026-12-25',
       },
     },
     founded: 1989,
@@ -1569,12 +1588,13 @@ export const parties: Party[] = [
     },
     localImplantation: {
       summary:
-        "Implantation locale embryonnaire : sept conseillers régionaux, issus eux aussi de ralliements plutôt que d'élections. Première candidature sous son propre nom aux municipales de Vigevano (Lombardie) le 24 mai 2026, où le candidat soutenu par le parti obtient 14,21% au premier tour sans se qualifier pour le second.",
-      regionalCouncillors: 7,
+        "Huit conseillers régionaux sur 896, venus d'autres partis. Première candidature sous son propre nom aux municipales de Vigevano (Lombardie), les 24 et 25 mai 2026 : Furio Suvilla arrive quatrième avec 14,21 % des voix. À l'élection partielle de Reggio de Calabre, à l'automne 2026, Domenico Giannetta arrive troisième avec environ 11 %.",
+      regionalCouncillors: 8,
+      regionalCouncillorsOf: 896,
       source: {
-        name: 'Wikipedia — National Future (Futuro Nazionale)',
-        url: 'https://en.wikipedia.org/wiki/National_Future',
-        accessedOn: '2026-09-15',
+        name: "Wikipedia — National Future",
+        url: "https://en.wikipedia.org/wiki/National_Future",
+        accessedOn: '2026-12-25',
       },
     },
     founded: 2026,
@@ -1717,12 +1737,25 @@ export const parties: Party[] = [
     },
     localImplantation: {
       summary:
-        "Implantation locale historiquement très faible : le PVV n'a présenté des listes que dans une minorité de communes lors des élections municipales de mars 2026, cohérent avec sa structure de parti centré sur la seule figure de Wilders plutôt que sur un maillage d'élus locaux.",
+        "Aux élections municipales du 18 mars 2026, le PVV s'est présenté dans une quarantaine des 340 communes appelées à voter. Il obtient 1,21 % des voix et 101 sièges de conseillers municipaux, 40 de plus qu'en 2022.",
+      localCouncillors: 101,
       source: {
-        name: 'NOS — gemeenteraadsverkiezingen 2026',
-        url: 'https://nos.nl/',
-        accessedOn: '2026-09-09',
+        name: "Wikipedia — 2026 Dutch municipal elections",
+        url: "https://en.wikipedia.org/wiki/2026_Dutch_municipal_elections",
+        accessedOn: '2026-12-25',
       },
+      moreSources: [
+        {
+          name: "Wikipedia — Nederlandse gemeenteraadsverkiezingen 2026",
+          url: "https://nl.wikipedia.org/wiki/Nederlandse_gemeenteraadsverkiezingen_2026",
+          accessedOn: '2026-12-25',
+        },
+        {
+          name: "NH Nieuws — PVV doet niet mee aan gemeenteraadsverkiezingen in Zandvoort en Velsen",
+          url: "https://www.nhnieuws.nl/nieuws/354928/pvv-doet-niet-mee-aan-gemeenteraadsverkiezingen-in-zandvoort-en-velsen",
+          accessedOn: '2026-12-25',
+        },
+      ],
     },
     founded: 2006,
     description:
@@ -2279,11 +2312,14 @@ export const parties: Party[] = [
     },
     localImplantation: {
       summary:
-        "Présent dans la quasi-totalité des 290 conseils municipaux suédois depuis 2022, avec plusieurs centaines d'élus locaux à l'échelle du pays — mais sans détenir la présidence (kommunstyrelsens ordförande) d'aucune grande municipalité, en raison de coalitions formées pour l'en exclure.",
+        "Aux élections locales du 13 septembre 2026, le parti obtient 13,4 % des voix et 1 950 des 12 536 sièges de conseillers municipaux, 141 de moins qu'en 2022. Dans les régions : 13,8 % des voix et 253 des 1 720 sièges, 22 de moins.",
+      regionalCouncillors: 253,
+      regionalCouncillorsOf: 1720,
+      localCouncillors: 1950,
       source: {
-        name: 'Sveriges Television (SVT)',
-        url: 'https://www.svt.se',
-        accessedOn: '2026-09-09',
+        name: "Wikipedia — 2026 Swedish local elections",
+        url: "https://en.wikipedia.org/wiki/2026_Swedish_local_elections",
+        accessedOn: '2026-12-25',
       },
     },
     founded: 1988,
@@ -2579,12 +2615,19 @@ export const parties: Party[] = [
     },
     localImplantation: {
       summary:
-        "Partenaire de coalitions régionales en Basse-Autriche et à Salzbourg depuis 2023, mais sans détenir la présidence d'aucun Land — contrairement aux années 2000, où le parti dirigeait la Carinthie sous Jörg Haider.",
+        "Dirige la Styrie, où Mario Kunasek est gouverneur (Landeshauptmann) depuis le 18 décembre 2024, le premier issu du FPÖ dans ce Land. Le parti gouverne aussi, comme partenaire minoritaire de l'ÖVP, en Haute-Autriche, en Basse-Autriche, à Salzbourg et dans le Vorarlberg. Il compte 110 des 440 sièges des Landtage.",
       source: {
-        name: 'Der Standard',
-        url: 'https://www.derstandard.at',
-        accessedOn: '2026-09-09',
+        name: "Wikipedia — Freedom Party of Austria",
+        url: "https://en.wikipedia.org/wiki/Freedom_Party_of_Austria",
+        accessedOn: '2026-12-25',
       },
+      moreSources: [
+        {
+          name: "Wikipedia — 2024 Styrian state election",
+          url: "https://en.wikipedia.org/wiki/2024_Styrian_state_election",
+          accessedOn: '2026-12-25',
+        },
+      ],
     },
     founded: 1956,
     description:
@@ -3046,11 +3089,11 @@ export const parties: Party[] = [
     },
     localImplantation: {
       summary:
-        "Longtemps dominant dans la quasi-totalité des municipalités hongroises, le Fidesz a perdu Budapest dès 2019 puis l'a reperdue en 2024 face à l'opposition ; son maillage local reste toutefois le plus dense du pays en zone rurale.",
+        "Aux élections locales du 9 juin 2024, la liste commune Fidesz–KDNP arrive en tête dans les 19 assemblées départementales et à Budapest (28,69 % des voix, 10 sièges sur 33). La mairie de Budapest reste à Gergely Karácsony, soutenu par une partie de l'opposition et réélu avec 47,53 % des voix, contre 47,49 % pour Dávid Vitézy.",
       source: {
-        name: 'HVG',
-        url: 'https://hvg.hu',
-        accessedOn: '2026-09-09',
+        name: "Wikipedia — 2024 Hungarian local elections",
+        url: "https://en.wikipedia.org/wiki/2024_Hungarian_local_elections",
+        accessedOn: '2026-12-25',
       },
     },
     founded: 1988,
@@ -3307,11 +3350,12 @@ export const parties: Party[] = [
     },
     localImplantation: {
       summary:
-        "Devenu, lors des élections municipales de 2021, le premier ou deuxième parti dans de nombreuses communes d'Ostrobotnie et de la région d'Helsinki, avec plusieurs centaines de conseillers municipaux élus à l'échelle du pays.",
+        "Aux élections municipales du 13 avril 2025, le parti obtient 7,6 % des voix et 651 des 8 586 sièges de conseillers municipaux, 700 de moins qu'en 2021.",
+      localCouncillors: 651,
       source: {
-        name: 'Yle',
-        url: 'https://yle.fi',
-        accessedOn: '2026-09-09',
+        name: "Wikipedia — 2025 Finnish municipal elections",
+        url: "https://en.wikipedia.org/wiki/2025_Finnish_municipal_elections",
+        accessedOn: '2026-12-25',
       },
     },
     founded: 1995,
@@ -3459,12 +3503,19 @@ export const parties: Party[] = [
     },
     localImplantation: {
       summary:
-        "Premier ou deuxième parti dans plusieurs grandes villes flamandes dont Anvers, mais sans détenir un seul mandat de bourgmestre : le cordon sanitaire exclut systématiquement le parti de toute coalition communale, quel que soit son score.",
+        "Aux élections locales du 13 octobre 2024, Guy D'haeseleer devient à Ninove le premier bourgmestre élu du Vlaams Belang, avec une majorité absolue au conseil communal. À Ranst, le parti entre dans une coalition communale, première rupture officielle du « cordon sanitaire ». Aux élections provinciales du même jour, il obtient 17,7 % des voix et 33 sièges, neuf de plus qu'en 2018.",
       source: {
-        name: 'VRT NWS',
-        url: 'https://www.vrt.be/vrtnws/',
-        accessedOn: '2026-09-09',
+        name: "Wikipedia — Vlaams Belang",
+        url: "https://en.wikipedia.org/wiki/Vlaams_Belang",
+        accessedOn: '2026-12-25',
       },
+      moreSources: [
+        {
+          name: "Wikipedia — 2024 Belgian local elections",
+          url: "https://en.wikipedia.org/wiki/2024_Belgian_local_elections",
+          accessedOn: '2026-12-25',
+        },
+      ],
     },
     founded: 2004,
     description:
@@ -3569,12 +3620,19 @@ export const parties: Party[] = [
     ],
     localImplantation: {
       summary:
-        "Premier parti dans la plupart des gouvernements cantonaux (Regierungsrat/Staatsrat), avec une représentation particulièrement forte en Suisse alémanique ; siège en permanence au Conseil fédéral depuis 1929 (2 sièges sur 7 depuis 2003).",
+        "Parti qui compte le plus de sièges dans les parlements cantonaux : plus d'un sur cinq en octobre 2025. Il détient en revanche moins d'un cinquième des sièges des gouvernements cantonaux.",
       source: {
-        name: 'Chancellerie fédérale — admin.ch',
-        url: 'https://www.admin.ch',
-        accessedOn: '2026-09-09',
+        name: "SRF — SVP im Hoch: Ist der kantonale Trend auch der nationale Trend?",
+        url: "https://www.srf.ch/news/schweiz/zwei-jahre-vor-den-wahlen-svp-im-hoch-ist-der-kantonale-trend-auch-der-nationale-trend",
+        accessedOn: '2026-12-25',
       },
+      moreSources: [
+        {
+          name: "Wikipedia — Swiss People's Party",
+          url: "https://en.wikipedia.org/wiki/Swiss_People's_Party",
+          accessedOn: '2026-12-25',
+        },
+      ],
     },
     founded: 1971,
     description:
@@ -3731,11 +3789,14 @@ export const parties: Party[] = [
     },
     localImplantation: {
       summary:
-        "Implantation locale encore limitée : le parti n'a remporté aucune mairie lors des élections municipales de 2025, mais a fait élire plusieurs centaines d'élus locaux et progresse rapidement dans les grandes agglomérations.",
+        "Aux élections locales du 12 octobre 2025, Chega remporte ses trois premières mairies (Albufeira, Entroncamento et São Vicente, à Madère), avec 11,86 % des voix. Il obtient 137 sièges dans les exécutifs municipaux, 118 de plus qu'en 2021, et 13 présidences de paroisse.",
+      mayors: 3,
+      mayorsOf: 308,
+      localCouncillors: 137,
       source: {
-        name: 'Diário de Notícias',
-        url: 'https://www.dn.pt',
-        accessedOn: '2026-09-09',
+        name: "Wikipedia — 2025 Portuguese local elections",
+        url: "https://en.wikipedia.org/wiki/2025_Portuguese_local_elections",
+        accessedOn: '2026-12-25',
       },
     },
     founded: 2019,
@@ -4080,11 +4141,11 @@ export const parties: Party[] = [
     },
     localImplantation: {
       summary:
-        "Implantation locale encore modeste comparée à son poids national, avec des élus dans plusieurs assemblées régionales (sejmiki) depuis 2024 mais aucune présidence de voïvodie ni de grande ville.",
+        "Aux élections locales du 7 avril 2024, sa liste commune avec les élus locaux sans étiquette (Bezpartyjni Samorządowcy) obtient 7,23 % des voix et 6 des 552 sièges des diétines de voïvodie.",
       source: {
-        name: 'Polskie Radio',
-        url: 'https://www.polskieradio.pl',
-        accessedOn: '2026-09-09',
+        name: "Wikipedia — 2024 Polish local elections",
+        url: "https://en.wikipedia.org/wiki/2024_Polish_local_elections",
+        accessedOn: '2026-12-25',
       },
     },
     founded: 2018,
@@ -4274,11 +4335,12 @@ export const parties: Party[] = [
     ],
     localImplantation: {
       summary:
-        "Troisième parti aux élections locales de septembre 2023 avec 11,3% des voix (+3,1 points), en nette progression dans les conseils municipaux et de comté à l'échelle du pays.",
+        "Troisième parti aux élections locales du 11 septembre 2023, avec 11,4 % des voix dans les communes et 948 conseillers municipaux, 247 de plus qu'en 2019.",
+      localCouncillors: 948,
       source: {
-        name: 'Statistisk sentralbyrå (SSB) — Municipal elections 2023',
-        url: 'https://www.ssb.no/en/valg/kommunestyre-og-fylkestingsvalg/artikler/municipal-elections-2023-and-2019',
-        accessedOn: '2026-09-09',
+        name: "Wikipedia — 2023 Norwegian local elections",
+        url: "https://en.wikipedia.org/wiki/2023_Norwegian_local_elections",
+        accessedOn: '2026-12-25',
       },
     },
     founded: 1973,
@@ -4548,15 +4610,6 @@ export const parties: Party[] = [
         url: "https://data.europarl.europa.eu/api/v2/meps/show-current",
         accessedOn: '2026-12-25',
         note: "Emmanouil Fragkos et Galato Alexandraki.",
-      },
-    },
-    localImplantation: {
-      summary:
-        "Implantation locale restée modeste : quelques dizaines d'élus municipaux et régionaux, sans mairie ni présidence de région, le parti restant centré sur la personnalité de son fondateur et son activité parlementaire nationale.",
-      source: {
-        name: 'Kathimerini',
-        url: 'https://www.kathimerini.gr',
-        accessedOn: '2026-09-09',
       },
     },
     founded: 2016,
@@ -5716,12 +5769,24 @@ export const parties: Party[] = [
     ],
     localImplantation: {
       summary:
-        "Représenté dans plusieurs parlements d'État, notamment le Queensland, l'Australie-Occidentale et désormais l'Australie-Méridionale. Deuxième place (24,5%) à l'élection partielle d'État de Nepean (Victoria, 2 mai 2026) ; candidatures déposées dans toutes les circonscriptions de la chambre basse pour l'élection générale de Victoria de novembre 2026.",
+        "Représenté dans plusieurs parlements d'État : 7 des 465 sièges des chambres basses et 14 des 156 sièges des chambres hautes des États et territoires. En 2026, le parti gagne 4 sièges à la House of Assembly d'Australie-Méridionale (21 mars), puis 2 à l'Assemblée législative et 9 au Conseil législatif du Victoria (28 novembre). Il était arrivé deuxième en voix, avec 24,5 %, à l'élection partielle de Nepean (Victoria, 2 mai 2026).",
       source: {
-        name: 'ABC News — One Nation Victoria candidates revealed',
-        url: 'https://www.abc.net.au/news/2026-08-03/one-nation-victoria-candiates-revealed/106989410',
-        accessedOn: '2026-09-10',
+        name: "Wikipedia — One Nation",
+        url: "https://en.wikipedia.org/wiki/One_Nation",
+        accessedOn: '2026-12-25',
       },
+      moreSources: [
+        {
+          name: "Wikipedia — 2026 Victorian state election",
+          url: "https://en.wikipedia.org/wiki/2026_Victorian_state_election",
+          accessedOn: '2026-12-25',
+        },
+        {
+          name: "Wikipedia — 2026 Nepean state by-election",
+          url: "https://en.wikipedia.org/wiki/2026_Nepean_state_by-election",
+          accessedOn: '2026-12-25',
+        },
+      ],
     },
     founded: 1997,
     description:
@@ -6357,15 +6422,6 @@ export const parties: Party[] = [
         },
       },
     ],
-    localImplantation: {
-      summary:
-        "Parti centré sur la figure nationale de Winston Peters, sans ancrage municipal spécifique dans un pays où les maires ne sont traditionnellement pas affiliés aux partis politiques nationaux.",
-      source: {
-        name: 'NZ Herald',
-        url: 'https://www.nzherald.co.nz',
-        accessedOn: '2026-09-09',
-      },
-    },
     founded: 1993,
     description:
       "Fondé en 1993 par Winston Peters, ancien député du National Party. A participé à plusieurs gouvernements de coalition, travaillistes et nationaux, depuis sa fondation.",

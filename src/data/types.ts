@@ -146,7 +146,11 @@ export interface LocalImplantation {
   regionalCouncillorsOf?: number;
   /** Source of the totals, when it is not `source`. */
   totalsSource?: Source;
+  /** What the mayors' count covers, when it is wider than the party itself (its allies). */
+  mayorsNote?: string;
   source: Source;
+  /** Further sources for `summary`, when one page does not cover it all (lot 10). */
+  moreSources?: Source[];
 }
 
 export interface Party {

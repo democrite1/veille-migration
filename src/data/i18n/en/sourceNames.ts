@@ -151,7 +151,6 @@ export const SOURCE_NAMES_EN: Pair[] = [
   ["Wikipédia — Folketingsvalget 2022", "Wikipedia — Folketingsvalget 2022"],
   ["Parlement suisse — Marco Chiesa wird neuer Bundesrat", "Swiss Parliament — Marco Chiesa wird neuer Bundesrat"],
   ["Conseil fédéral — admin.ch", "Federal Council — admin.ch"],
-  ["Chancellerie fédérale — admin.ch", "Federal Chancellery — admin.ch"],
   ["Sénat de Roumanie — groupes parlementaires", "Romanian Senate — parliamentary groups"],
   ["Valmyndigheten (Autorité électorale suédoise)", "Valmyndigheten (Swedish Election Authority)"],
   ["Sejm — impression n° 1043 (Xe législature)", "Sejm — print no. 1043 (10th term)"],
