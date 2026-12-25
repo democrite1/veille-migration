@@ -65,3 +65,5 @@ export const monthStart = (iso: string, delta: number) => {
  */
 export const UPCOMING_UNTIL = monthStart(CONTENT_UPDATED, 13);
 export const isShownUpcoming = (e: { status: string; date: string }) => e.status === 'a_venir' && e.date < UPCOMING_UNTIL;
+/** Past elections, plus those of the coming twelve months: what /elections lists and the home page counts. */
+export const isShownElection = (e: { status: string; date: string }) => e.status !== 'a_venir' || isShownUpcoming(e);

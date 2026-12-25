@@ -49,7 +49,7 @@
     "sourcesCaption": "Fig. 3 — Each source shows the date it was checked and a link to its archived copy; {count, plural, one {# is} other {# are}} still marked \"not verified\".",
     "readTitle": "Reading a profile",
     "axis1": "Axis 1 — intention",
-    "axis1Text": "Thin rule for reduction, heavy rule for remigration: one neutral tint, told apart by shape and label.",
+    "axis1Text": "Thin rule and ochre marker for reduction, heavy rule and plum marker for remigration; the written label alone is enough to tell them apart.",
     "axis2": "Axis 2 — action status",
     "axis2Text": "Dotted rule for a programme, double rule for an adopted text or a measure in force, struck through when the measure has been repealed."
   },

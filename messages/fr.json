@@ -49,7 +49,7 @@
     "sourcesCaption": "Fig. 3 — Chaque source porte sa date de consultation et un lien vers sa copie archivée ; {count, plural, one {# reste marquée} other {# restent marquées}} « non vérifiée ».",
     "readTitle": "Lire une fiche",
     "axis1": "Axe 1 — intention",
-    "axis1Text": "Filet simple pour la réduction, filet épais pour la remigration : une même teinte neutre, distinguée par la forme et le libellé.",
+    "axis1Text": "Filet simple et repère ocre pour la réduction, filet épais et repère prune pour la remigration ; le libellé, toujours écrit, suffit à les distinguer.",
     "axis2": "Axe 2 — statut d'action",
     "axis2Text": "Filet pointillé pour un programme, double filet pour un texte adopté ou une mesure en vigueur, barré quand la mesure a été abrogée."
   },

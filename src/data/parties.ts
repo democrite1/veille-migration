@@ -6187,11 +6187,12 @@ export const parties: Party[] = [
         date: '2024-10-27',
         seats: 33,
         totalSeats: 240,
+        votePercent: 12.92,
         source: {
-          name: 'Wikipedia — 2026 Bulgarian parliamentary election',
-          url: 'https://en.wikipedia.org/wiki/2026_Bulgarian_parliamentary_election',
-          accessedOn: '2026-09-09',
-          note: "Deuxième force politique du pays avant le net recul de 2026 (-21 sièges).",
+          name: 'Wikipedia — October 2024 Bulgarian parliamentary election',
+          url: 'https://en.wikipedia.org/wiki/October_2024_Bulgarian_parliamentary_election',
+          accessedOn: '2026-12-25',
+          note: "Troisième force politique du pays. Les 35 sièges annoncés après le vote ont été ramenés à 33 par le nouveau calcul ordonné par la Cour constitutionnelle en février 2025.",
         },
       },
       {

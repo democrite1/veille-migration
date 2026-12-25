@@ -7,7 +7,7 @@ import { elections } from '@/data/elections';
 import { localize } from '@/data/i18n';
 import { legislation } from '@/data/legislation';
 import { SOURCE_KINDS, sourceBreakdown } from '@/lib/sourceStats';
-import { CONTENT_UPDATED, isoDay, monthStart, UPCOMING_UNTIL } from '@/lib/freshness';
+import { CONTENT_UPDATED, isoDay, isShownElection, monthStart, UPCOMING_UNTIL } from '@/lib/freshness';
 import PageHeader from '@/components/PageHeader';
 import Cartogram from '@/components/Cartogram';
 import { DotKey, WindowTimeline } from '@/components/ElectionTimeline';
@@ -39,6 +39,7 @@ function HomePageInner() {
   const windowFrom = monthStart(CONTENT_UPDATED, -6);
   const windowTo = UPCOMING_UNTIL;
   const recent = elections.filter((e) => e.date >= windowFrom && e.date <= CONTENT_UPDATED).length;
+  const shown = elections.filter(isShownElection).length;
   const coming = elections.filter((e) => e.date > CONTENT_UPDATED && e.date < windowTo).length;
   const count = (f: (p: (typeof parties)[number]) => boolean) => parties.filter(f).length;
   // Each row links to the directory filtered on it (lot 5, G2).
@@ -55,7 +56,7 @@ function HomePageInner() {
   const stats: [number, string][] = [
     [parties.length, t('statParties', { count: parties.length })],
     [Object.keys(perCountry).length, t('statCountries', { count: Object.keys(perCountry).length })],
-    [elections.length, t('statElections', { count: elections.length })],
+    [shown, t('statElections', { count: shown })],
     [legislation.length, t('statLaws', { count: legislation.length })],
     [sources.total, t('statSources', { count: sources.total })],
   ];

@@ -513,7 +513,7 @@ export const corrections: Correction[] = [
     kind: 'correction',
     page: '/partis/perussuomalaiset',
     summary: {
-      fr: "Vrais Finlandais : 1 eurodéputé élu en 2024, et non 2. Lega : 7 eurodéputés aujourd'hui, et non 8, Roberto Vannacci siégeant depuis 2026 avec Futuro Nazionale au groupe ENS.",
+      fr: "Vrais Finlandais : 1 eurodéputé élu en 2024, et non 2. Lega : 7 eurodéputés aujourd'hui, et non 8, Roberto Vannacci siégeant depuis 2026 avec Futuro Nazionale au groupe ESN.",
       en: "Finns Party: 1 MEP elected in 2024, not 2. Lega: 7 MEPs today, not 8, as Roberto Vannacci has sat with Futuro Nazionale in the ESN group since 2026.",
     },
     source: {
