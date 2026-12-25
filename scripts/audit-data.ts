@@ -92,6 +92,8 @@ function checkSource(where: string, s: Source | undefined, onBare: 'ok' | 'warn'
 // ------------------------------------------------- chamber size cross-checks
 // Two fiches citing the same chamber on the same date must agree on its size.
 const chamberSizes = new Map<string, { total: number; who: string[] }>();
+// Same rule for the seats held today (lot 10), whatever the date they were read.
+const currentSizes = new Map<string, { total: number; who: string }>();
 
 for (const p of parties) {
   const w = `parti ${p.slug}`;
@@ -143,6 +145,23 @@ for (const p of parties) {
       } else if (prev) prev.who.push(p.slug);
       else chamberSizes.set(key, { total: r.totalSeats, who: [p.slug] });
     }
+  }
+
+  for (const c of p.currentSeats ?? []) {
+    const cw = `${w} / sièges actuels « ${c.chamber} »`;
+    checkSource(cw, c.source, 'warn');
+    if (c.seats < 0 || c.totalSeats <= 0 || c.seats > c.totalSeats) err(cw, `${c.seats} sièges sur une assemblée de ${c.totalSeats}`);
+    const last = (p.electoralHistory ?? [])
+      .filter((r) => r.chamber === c.chamber)
+      .sort((a, b) => b.date.localeCompare(a.date))[0];
+    if (last && last.totalSeats !== c.totalSeats)
+      err(cw, `assemblée de ${c.totalSeats} sièges, mais ${last.totalSeats} au scrutin du ${last.date}`);
+    if (last && c.source.accessedOn < last.date) err(cw, `relevé le ${c.source.accessedOn}, avant le scrutin du ${last.date}`);
+    const key = `${p.countryCode}|${c.chamber}`;
+    const prev = currentSizes.get(key);
+    if (prev && prev.total !== c.totalSeats)
+      err('cohérence inter-fiches', `« ${c.chamber} » : ${prev.total} sièges selon ${prev.who} mais ${c.totalSeats} selon ${p.slug}`);
+    else if (!prev) currentSizes.set(key, { total: c.totalSeats, who: p.slug });
   }
 }
 
@@ -294,6 +313,7 @@ function checkNeutral(where: string, s: Source | undefined) {
 for (const p of parties) {
   checkNeutral(`parti ${p.slug} / electoralStatusSource`, p.electoralStatusSource);
   for (const r of p.electoralHistory ?? []) checkNeutral(`parti ${p.slug} / « ${r.label} »`, r.source);
+  for (const c of p.currentSeats ?? []) checkNeutral(`parti ${p.slug} / sièges actuels « ${c.chamber} »`, c.source);
 }
 for (const e of elections) checkNeutral(`élection ${e.id}`, e.source);
 for (const l of legislation) checkNeutral(`législation ${l.id}`, l.source);

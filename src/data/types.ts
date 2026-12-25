@@ -109,6 +109,19 @@ export interface ElectoralResult {
   government?: { summary: string; source: Source };
 }
 
+/**
+ * Seats a party holds in a national assembly today (lot 10), read on the
+ * assembly's own site, or on Wikipedia when that site refuses automated
+ * reading. Shown beside the seats won at the last election, which change when
+ * members leave, join or are unseated.
+ */
+export interface CurrentSeats {
+  chamber: string; // the name used in electoralHistory, so both figures meet
+  seats: number;
+  totalSeats: number;
+  source: CheckedSource; // accessedOn is the date the figure is given for
+}
+
 /** European Parliament representation, tracked separately from national assemblies. */
 export interface EuropeanRepresentation {
   meps: number;
@@ -144,6 +157,7 @@ export interface Party {
   electoralStatus: ElectoralStatus;
   electoralStatusDetail: string;
   electoralStatusSource: Source;
+  currentSeats?: CurrentSeats[];
   officialWebsite: string;
   socialAccounts: SocialAccount[];
   /** Source justifying inclusion in the directory (Manifesto Project / ParlGov / PopuList / CHES) */

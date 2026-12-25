@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { Link } from '@/i18n/navigation';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { getPartyBySlug, getParties } from '@/lib/queries';
-import type { ElectoralResult, Party, ResultLevel, Source } from '@/data/types';
+import type { CurrentSeats, ElectoralResult, Party, ResultLevel, Source } from '@/data/types';
 import {
   ActionStatusBadge,
   ElectoralStatusBadge,
@@ -70,24 +70,27 @@ const Ref = ({ n }: { n: number | number[] }) => (
 
 /**
  * Note numbers in reading order. Every source gets one number, the same
- * wherever it is cited, so a margin note and the text it supports agree.
+ * wherever it is cited, so a margin note and the text it supports agree. One
+ * page read on one day is one note (lot 10), whatever figures it supports.
  */
+const pageKey = (s: Source) => `${s.url}|${s.accessedOn ?? s.unverified}`;
 function numberSources(sources: (Source | undefined)[]): (s: Source) => number {
-  const numbers = new Map<Source, number>();
-  for (const s of sources) if (s && !numbers.has(s)) numbers.set(s, numbers.size + 1);
-  return (s) => numbers.get(s) ?? 0;
+  const numbers = new Map<string, number>();
+  for (const s of sources) if (s && !numbers.has(pageKey(s))) numbers.set(pageKey(s), numbers.size + 1);
+  return (s) => numbers.get(pageKey(s)) ?? 0;
 }
+const onePerPage = (sources: Source[]) => sources.filter((s, i, all) => all.findIndex((x) => pageKey(x) === pageKey(s)) === i);
 
 /** One tile of the current situation: a pie and its figures, or a bare count. */
 type NowItem = { key: string; title: string; pie?: { seats: number; total: number }; lines: ReactNode[]; sources: Source[]; note?: string };
 
 /**
  * Profile order (lot 4): the party's current situation first (F3: national
- * status, then one pie per assembly at each tier, from its latest election),
- * then what it wants and what it has done (the two axes of the method), its
- * results, its local presence and its identity card (F4). National and
- * European results are kept apart from regional and local ones, which do not
- * compare.
+ * status, then one pie per assembly at each tier, from its current seats when
+ * they are recorded (lot 10) and its latest election otherwise), then what it
+ * wants and what it has done (the two axes of the method), its results, its
+ * local presence and its identity card (F4). National and European results are
+ * kept apart from regional and local ones, which do not compare.
  */
 function PartyPageInner({ party }: { party: Party }) {
   const t = useTranslations('parties');
@@ -116,6 +119,8 @@ function PartyPageInner({ party }: { party: Party }) {
       return true;
     });
   };
+  const resultSources = (r: ElectoralResult): Source[] =>
+    !r.government ? [r.source] : r.government.source.url === r.source.url ? [r.government.source] : [r.source, r.government.source];
   const resultItem = (r: ElectoralResult): NowItem => ({
     key: `${r.chamber}-${r.date}`,
     title: r.chamber ?? r.label,
@@ -128,7 +133,30 @@ function PartyPageInner({ party }: { party: Party }) {
       </span>,
     ],
     note: r.government?.summary,
-    sources: !r.government ? [r.source] : r.government.source.url === r.source.url ? [r.government.source] : [r.source, r.government.source],
+    sources: resultSources(r),
+  });
+  // Seats held today, then the result they come from (lot 10): members leave,
+  // join or lose their seat between two elections.
+  const currentItem = (c: CurrentSeats, r?: ElectoralResult): NowItem => ({
+    key: `${c.chamber}-now`,
+    title: c.chamber,
+    pie: { seats: c.seats, total: c.totalSeats },
+    lines: [
+      <span key="now">
+        {t('seats', { seats: c.seats, total: c.totalSeats, share: share(c.seats, c.totalSeats) })}{' '}
+        {t.rich('asOf', { date: () => day(c.source.accessedOn) })}
+      </span>,
+      ...(r
+        ? [
+            <span key="won" className="text-muted">
+              {t.rich('wonOn', { seats: r.seats, date: () => day(r.date) })}
+              {r.votePercent != null ? ` · ${t('votes', { pct: pct(r.votePercent) })}` : ''}
+            </span>,
+          ]
+        : []),
+    ],
+    note: [c.source.note && prose(c.source.note), r?.government?.summary].filter(Boolean).join(' ') || undefined,
+    sources: [c.source, ...(r ? resultSources(r) : [])],
   });
   // Elected officials counted in the profile's local presence: a pie when the
   // whole is sourced too (communes, regional seats), a bare count otherwise.
@@ -146,12 +174,24 @@ function PartyPageInner({ party }: { party: Party }) {
     lines: [of && withTotal ? withTotal(n, of) : bare(n)],
     sources: of && local?.totalsSource ? [local.source, local.totalsSource] : local ? [local.source] : [],
   });
+  const nationalNow = latest(['national']);
+  const current = party.currentSeats ?? [];
   const euVote = latest(['european'])[0];
   const regionalNow = latest(['regional']);
   // The profile's regional seat count, unless a result already shows the same seats (lot 6).
   const regionalCount = local?.regionalCouncillors != null && !regionalNow.some((r) => r.seats === local.regionalCouncillors && r.totalSeats === local.regionalCouncillorsOf);
   const nowGroups: { level: ResultLevel; items: NowItem[] }[] = [
-    { level: 'national' as const, items: latest(['national']).map(resultItem) },
+    {
+      level: 'national' as const,
+      items: [
+        ...nationalNow.map((r) => {
+          const c = current.find((x) => x.chamber === r.chamber);
+          return c ? currentItem(c, r) : resultItem(r);
+        }),
+        // Seats held without a national election of its own: members who joined the party (UDR, Futuro Nazionale).
+        ...current.filter((c) => !nationalNow.some((r) => r.chamber === c.chamber)).map((c) => currentItem(c)),
+      ],
+    },
     {
       level: 'european' as const,
       items: eu
@@ -272,11 +312,9 @@ function PartyPageInner({ party }: { party: Party }) {
       <Section
         id="s-now"
         title={t('sectionNow')}
-        notes={[party.electoralStatusSource, ...nowGroups.flatMap((g) => g.items.flatMap((i) => i.sources))]
-          .filter((src, i, all) => all.indexOf(src) === i)
-          .map((src, i) => (
-            <SourceCite key={i} source={src} refNo={refOf(src)} hideNote={src !== party.electoralStatusSource} />
-          ))}
+        notes={onePerPage([party.electoralStatusSource, ...nowGroups.flatMap((g) => g.items.flatMap((i) => i.sources))]).map((src) => (
+          <SourceCite key={refOf(src)} source={src} refNo={refOf(src)} hideNote={src !== party.electoralStatusSource} />
+        ))}
       >
         <p className="mb-6 font-serif text-[1.6rem] leading-tight">{t(`now.${party.electoralStatus}`)}</p>
         {nowGroups.length > 0 ? (
@@ -356,8 +394,8 @@ function PartyPageInner({ party }: { party: Party }) {
         <Section
           id="s-history"
           title={t('sectionHistory')}
-          notes={[...nationalResults, ...regionalResults].map((r, i) => (
-            <SourceCite key={i} source={r.source} refNo={refOf(r.source)} hideNote />
+          notes={onePerPage([...nationalResults, ...regionalResults].map((r) => r.source)).map((src) => (
+            <SourceCite key={refOf(src)} source={src} refNo={refOf(src)} hideNote />
           ))}
         >
           <p className="mb-5 text-sm text-muted">{t('historyIntro')}</p>

@@ -21,6 +21,30 @@ export const parties: Party[] = [
       url: 'https://www.touteleurope.eu/vie-politique-des-etats-membres/resultats-des-elections-legislatives-2024-le-rassemblement-national-en-echec-l-assemblee-nationale-partagee-en-trois-blocs/',
       accessedOn: '2026-09-09',
     },
+    currentSeats: [
+      {
+        chamber: "Assemblée nationale",
+        seats: 120,
+        totalSeats: 577,
+        source: {
+          name: "Assemblée nationale — effectif des groupes politiques",
+          url: "https://www2.assemblee-nationale.fr/instances/liste/groupes_politiques/effectif",
+          accessedOn: '2026-12-25',
+          note: "117 membres et 3 apparentés.",
+        },
+      },
+      {
+        chamber: "Sénat",
+        seats: 12,
+        totalSeats: 348,
+        source: {
+          name: "Wikipédia — Groupe Union nationale pour les territoires",
+          url: "https://fr.wikipedia.org/wiki/Groupe_Union_nationale_pour_les_territoires",
+          accessedOn: '2026-12-25',
+          note: "Groupe commun avec l'Union des droites pour la République, 15 membres au total selon la page du Sénat consultée le même jour.",
+        },
+      },
+    ],
     officialWebsite: 'https://rassemblementnational.fr',
     socialAccounts: [
       { platform: 'X', url: 'https://x.com/RNational_off' },
@@ -238,6 +262,29 @@ export const parties: Party[] = [
       url: 'https://fr.wikipedia.org/wiki/Union_des_droites_pour_la_R%C3%A9publique',
       accessedOn: '2026-09-15',
     },
+    currentSeats: [
+      {
+        chamber: "Assemblée nationale",
+        seats: 17,
+        totalSeats: 577,
+        source: {
+          name: "Assemblée nationale — effectif des groupes politiques",
+          url: "https://www2.assemblee-nationale.fr/instances/liste/groupes_politiques/effectif",
+          accessedOn: '2026-12-25',
+        },
+      },
+      {
+        chamber: "Sénat",
+        seats: 2,
+        totalSeats: 348,
+        source: {
+          name: "Wikipédia — Union des droites pour la République",
+          url: "https://fr.wikipedia.org/wiki/Union_des_droites_pour_la_R%C3%A9publique",
+          accessedOn: '2026-12-25',
+          note: "Laurent Castillo et Gaëlle Frontoni ; Sylvie Goy-Chavent est rattachée au parti dans le groupe commun avec le RN.",
+        },
+      },
+    ],
     officialWebsite: 'https://www.udr.fr',
     socialAccounts: [
       { platform: 'X', url: 'https://x.com/ECiotti', leader: 'Éric Ciotti' },
@@ -311,6 +358,19 @@ export const parties: Party[] = [
       accessedOn: '2026-12-23',
       note: "Chiffres fédéraux revérifiés le 2026-12-23. Gouvernement de Saxe-Anhalt : The Guardian, « Far-right politician elected as German state premier for first time since 1945 », 8 décembre 2026 (https://www.theguardian.com/world/2026/dec/08/far-right-afd-ulrich-siegmund-elected-germany-saxony-anhalt), consulté le 2026-12-23.",
     },
+    currentSeats: [
+      {
+        chamber: "Bundestag",
+        seats: 150,
+        totalSeats: 630,
+        source: {
+          name: "Wikipédia — Liste der Mitglieder des Deutschen Bundestages (21. Wahlperiode)",
+          url: "https://de.wikipedia.org/wiki/Liste_der_Mitglieder_des_Deutschen_Bundestages_(21._Wahlperiode)",
+          accessedOn: '2026-12-25',
+          note: "Groupe réduit de 152 à 150 membres : Sieghard Knodel a quitté le parti en mai 2025, Jan Wenzel Schmidt a été exclu du groupe en mars 2026.",
+        },
+      },
+    ],
     officialWebsite: 'https://www.afd.de',
     socialAccounts: [
       { platform: 'X', url: 'https://x.com/AfD' },
@@ -677,6 +737,18 @@ export const parties: Party[] = [
       url: 'https://members.parliament.uk/member/5091/career',
       accessedOn: '2026-08-18',
     },
+    currentSeats: [
+      {
+        chamber: "Chambre des communes",
+        seats: 8,
+        totalSeats: 650,
+        source: {
+          name: "UK Parliament — composition actuelle de la Chambre des communes",
+          url: "https://members-api.parliament.uk/api/Parties/StateOfTheParties/1/2026-12-25",
+          accessedOn: '2026-12-25',
+        },
+      },
+    ],
     officialWebsite: 'https://www.reformparty.uk',
     socialAccounts: [
       { platform: 'X', url: 'https://x.com/reformparty_uk' },
@@ -738,7 +810,7 @@ export const parties: Party[] = [
       },
       {
         label: 'Élections générales 2024',
-        chamber: 'Chambre des Communes',
+        chamber: 'Chambre des communes',
         level: 'national',
         date: '2024-07-04',
         seats: 5,
@@ -779,6 +851,18 @@ export const parties: Party[] = [
       accessedOn: '2026-09-13',
       note: "Dissolution d'Advance UK documentée par Left Foot Forward (https://leftfootforward.org/2026/06/ben-habib-winds-up-advance-uk-to-clear-the-way-for-restore-britain/).",
     },
+    currentSeats: [
+      {
+        chamber: "Chambre des communes",
+        seats: 1,
+        totalSeats: 650,
+        source: {
+          name: "UK Parliament — composition actuelle de la Chambre des communes",
+          url: "https://members-api.parliament.uk/api/Parties/StateOfTheParties/1/2026-12-25",
+          accessedOn: '2026-12-25',
+        },
+      },
+    ],
     officialWebsite: 'https://www.restorebritain.org.uk',
     socialAccounts: [
       { platform: 'X', url: 'https://x.com/RestoreBritain' },
@@ -867,6 +951,18 @@ export const parties: Party[] = [
       url: 'https://www.governo.it',
       accessedOn: '2026-08-18',
     },
+    currentSeats: [
+      {
+        chamber: "Camera dei Deputati",
+        seats: 117,
+        totalSeats: 400,
+        source: {
+          name: "Camera dei deputati — composition actuelle des groupes",
+          url: "https://www.camera.it/leg19/46",
+          accessedOn: '2026-12-25',
+        },
+      },
+    ],
     officialWebsite: 'https://www.fratelli-italia.it',
     socialAccounts: [
       { platform: 'X', url: 'https://x.com/FratellidItalia' },
@@ -1101,6 +1197,18 @@ export const parties: Party[] = [
       url: 'https://www.governo.it',
       accessedOn: '2026-09-09',
     },
+    currentSeats: [
+      {
+        chamber: "Camera dei Deputati",
+        seats: 55,
+        totalSeats: 400,
+        source: {
+          name: "Camera dei deputati — composition actuelle des groupes",
+          url: "https://www.camera.it/leg19/46",
+          accessedOn: '2026-12-25',
+        },
+      },
+    ],
     officialWebsite: 'https://www.legaonline.it',
     socialAccounts: [
       { platform: 'X', url: 'https://x.com/LegaSalvini' },
@@ -1336,6 +1444,18 @@ export const parties: Party[] = [
       url: 'https://en.wikipedia.org/wiki/National_Future',
       accessedOn: '2026-09-15',
     },
+    currentSeats: [
+      {
+        chamber: "Camera dei Deputati",
+        seats: 9,
+        totalSeats: 400,
+        source: {
+          name: "Camera dei deputati — composition actuelle des groupes",
+          url: "https://www.camera.it/leg19/46",
+          accessedOn: '2026-12-25',
+        },
+      },
+    ],
     officialWebsite: 'https://www.futuronazionale.it',
     socialAccounts: [
       { platform: 'X', url: 'https://x.com/RoVannacci', leader: 'Roberto Vannacci' },
@@ -1403,6 +1523,18 @@ export const parties: Party[] = [
       url: 'https://nos.nl/collectie/14006/liveblog/2588474-nog-altijd-onzeker-wie-de-grootste-partij-is-d66-of-pvv-aanwijzen-verkenner-uitgesteld-tot-dinsdag',
       accessedOn: '2026-08-18',
     },
+    currentSeats: [
+      {
+        chamber: "Tweede Kamer",
+        seats: 19,
+        totalSeats: 150,
+        source: {
+          name: "Tweede Kamer, données ouvertes — groupes parlementaires (fracties)",
+          url: "https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Fractie",
+          accessedOn: '2026-12-25',
+        },
+      },
+    ],
     officialWebsite: 'https://www.pvv.nl',
     socialAccounts: [
       { platform: 'X', url: 'https://x.com/geertwilderspvv', leader: 'Geert Wilders' },
@@ -1527,6 +1659,18 @@ export const parties: Party[] = [
       url: 'https://nltimes.nl/2025/06/24/former-pvv-state-secs-switch-ja21-wins-party-7-seats-polls',
       accessedOn: '2026-09-09',
     },
+    currentSeats: [
+      {
+        chamber: "Tweede Kamer",
+        seats: 9,
+        totalSeats: 150,
+        source: {
+          name: "Tweede Kamer, données ouvertes — groupes parlementaires (fracties)",
+          url: "https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Fractie",
+          accessedOn: '2026-12-25',
+        },
+      },
+    ],
     officialWebsite: 'https://ja21.nl',
     socialAccounts: [
       { platform: 'X', url: 'https://x.com/JuisteAntwoord' },
@@ -1641,6 +1785,18 @@ export const parties: Party[] = [
       url: 'https://allecijfers.nl/politieke-partij/fvd/',
       accessedOn: '2026-09-09',
     },
+    currentSeats: [
+      {
+        chamber: "Tweede Kamer",
+        seats: 7,
+        totalSeats: 150,
+        source: {
+          name: "Tweede Kamer, données ouvertes — groupes parlementaires (fracties)",
+          url: "https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Fractie",
+          accessedOn: '2026-12-25',
+        },
+      },
+    ],
     officialWebsite: 'https://fvd.nl',
     socialAccounts: [
       { platform: 'X', url: 'https://x.com/fvdemocratie' },
@@ -1885,6 +2041,18 @@ export const parties: Party[] = [
       url: 'https://en.wikipedia.org/wiki/2026_Swedish_general_election',
       accessedOn: '2026-10-05',
     },
+    currentSeats: [
+      {
+        chamber: "Riksdag",
+        seats: 62,
+        totalSeats: 349,
+        source: {
+          name: "Sveriges riksdag, données ouvertes — députés SD en exercice",
+          url: "https://data.riksdagen.se/personlista/?iid=&fnamn=&enamn=&f_ar=&kn=&parti=SD&valkrets=&rdlstatus=tjanst&org=&utformat=json&termlista=",
+          accessedOn: '2026-12-25',
+        },
+      },
+    ],
     officialWebsite: 'https://sd.se',
     socialAccounts: [
       { platform: 'X', url: 'https://x.com/sdriks' },
@@ -2009,6 +2177,18 @@ export const parties: Party[] = [
       url: 'https://www.euronews.com/2025/03/03/centre-right-ovps-christian-stocker-sworn-in-as-new-austrian-chancellor',
       accessedOn: '2026-08-18',
     },
+    currentSeats: [
+      {
+        chamber: "Nationalrat",
+        seats: 57,
+        totalSeats: 183,
+        source: {
+          name: "Wikipedia — Freedom Party of Austria",
+          url: "https://en.wikipedia.org/wiki/Freedom_Party_of_Austria",
+          accessedOn: '2026-12-25',
+        },
+      },
+    ],
     officialWebsite: 'https://www.fpoe.at',
     socialAccounts: [
       { platform: 'X', url: 'https://x.com/fpoe_at' },
@@ -2563,6 +2743,19 @@ export const parties: Party[] = [
       accessedOn: '2026-09-15',
       note: "Chiffres définitifs. Une version antérieure de cette fiche indiquait 55 sièges et 37%, estimations de soir de scrutin reprises d'un direct de presse et corrigées depuis.",
     },
+    currentSeats: [
+      {
+        chamber: "Országgyűlés (Assemblée nationale)",
+        seats: 52,
+        totalSeats: 199,
+        source: {
+          name: "Wikipedia — National Assembly (Hungary)",
+          url: "https://en.wikipedia.org/wiki/National_Assembly_(Hungary)",
+          accessedOn: '2026-12-25',
+          note: "Groupe commun Fidesz-KDNP.",
+        },
+      },
+    ],
     officialWebsite: 'https://fidesz.hu',
     socialAccounts: [
     ],
@@ -2690,6 +2883,18 @@ export const parties: Party[] = [
       url: 'https://en.wikipedia.org/wiki/2026_Hungarian_parliamentary_election',
       accessedOn: '2026-10-21',
     },
+    currentSeats: [
+      {
+        chamber: "Országgyűlés (Assemblée nationale)",
+        seats: 6,
+        totalSeats: 199,
+        source: {
+          name: "Wikipedia — National Assembly (Hungary)",
+          url: "https://en.wikipedia.org/wiki/National_Assembly_(Hungary)",
+          accessedOn: '2026-12-25',
+        },
+      },
+    ],
     officialWebsite: 'https://mihazank.hu',
     socialAccounts: [
     ],
@@ -2720,7 +2925,7 @@ export const parties: Party[] = [
     electoralHistory: [
       {
         label: 'Élections législatives 2026',
-        chamber: 'Országgyűlés',
+        chamber: 'Országgyűlés (Assemblée nationale)',
         level: 'national',
         date: '2026-04-12',
         seats: 6,
@@ -2734,7 +2939,7 @@ export const parties: Party[] = [
       },
       {
         label: 'Élections législatives 2022',
-        chamber: 'Országgyűlés',
+        chamber: 'Országgyűlés (Assemblée nationale)',
         level: 'national',
         date: '2022-04-03',
         seats: 6,
@@ -2805,6 +3010,18 @@ export const parties: Party[] = [
       url: 'https://fi.wikipedia.org/wiki/Perussuomalaiset',
       accessedOn: '2026-09-07',
     },
+    currentSeats: [
+      {
+        chamber: "Eduskunta",
+        seats: 45,
+        totalSeats: 200,
+        source: {
+          name: "Wikipédia — Eduskunta",
+          url: "https://fi.wikipedia.org/wiki/Eduskunta",
+          accessedOn: '2026-12-25',
+        },
+      },
+    ],
     officialWebsite: 'https://www.perussuomalaiset.fi',
     socialAccounts: [
       { platform: 'X', url: 'https://x.com/persut' },
@@ -2928,6 +3145,18 @@ export const parties: Party[] = [
       url: 'https://www.sampol.be/2024/06/naar-een-nieuw-normaal-over-migratie-onder-invloed-van-vlaams-belang',
       accessedOn: '2026-09-07',
     },
+    currentSeats: [
+      {
+        chamber: "Chambre des représentants",
+        seats: 20,
+        totalSeats: 150,
+        source: {
+          name: "Chambre des représentants de Belgique — liste des députés",
+          url: "https://www.dekamer.be/kvvcr/showpage.cfm?section=/depute&language=nl&cfm=/site/wwwcfm/depute/cvlist54.cfm",
+          accessedOn: '2026-12-25',
+        },
+      },
+    ],
     officialWebsite: 'https://www.vlaamsbelang.org',
     socialAccounts: [
       { platform: 'X', url: 'https://x.com/vlbelang' },
@@ -3052,6 +3281,18 @@ export const parties: Party[] = [
       url: 'https://www.admin.ch/de/bundesrat-mitglieder',
       accessedOn: '2026-09-07',
     },
+    currentSeats: [
+      {
+        chamber: "Conseil national",
+        seats: 62,
+        totalSeats: 200,
+        source: {
+          name: "Wikipédia — Nationalrat (Schweiz)",
+          url: "https://de.wikipedia.org/wiki/Nationalrat_(Schweiz)",
+          accessedOn: '2026-12-25',
+        },
+      },
+    ],
     officialWebsite: 'https://www.svp.ch',
     socialAccounts: [
       { platform: 'X', url: 'https://x.com/SVPch' },
@@ -3139,6 +3380,19 @@ export const parties: Party[] = [
       accessedOn: '2026-09-13',
       note: "Statut de chef de l'opposition documenté par le Diário de Notícias (https://www.dn.pt). Deuxième second tour présidentiel seulement de l'histoire portugaise, après celui de 1986.",
     },
+    currentSeats: [
+      {
+        chamber: "Assembleia da República",
+        seats: 59,
+        totalSeats: 230,
+        source: {
+          name: "Wikipedia — Assembly of the Republic (Portugal)",
+          url: "https://en.wikipedia.org/wiki/Assembly_of_the_Republic_(Portugal)",
+          accessedOn: '2026-12-25',
+          note: "Le député Bruno Nunes a quitté le groupe le 11 décembre 2026.",
+        },
+      },
+    ],
     officialWebsite: 'https://partidochega.pt',
     socialAccounts: [
     ],
@@ -3277,6 +3531,28 @@ export const parties: Party[] = [
       url: 'https://en.wikipedia.org/wiki/2023_Polish_parliamentary_election',
       accessedOn: '2026-09-13',
     },
+    currentSeats: [
+      {
+        chamber: "Sejm",
+        seats: 147,
+        totalSeats: 460,
+        source: {
+          name: "Sejm RP — clubs et cercles parlementaires (10e législature), données ouvertes",
+          url: "https://api.sejm.gov.pl/sejm/term10/clubs",
+          accessedOn: '2026-12-25',
+        },
+      },
+      {
+        chamber: "Sénat",
+        seats: 31,
+        totalSeats: 100,
+        source: {
+          name: "Wikipedia — Law and Justice",
+          url: "https://en.wikipedia.org/wiki/Law_and_Justice",
+          accessedOn: '2026-12-25',
+        },
+      },
+    ],
     officialWebsite: 'https://pis.org.pl',
     socialAccounts: [
       { platform: 'X', url: 'https://x.com/pisorgpl' },
@@ -3443,6 +3719,18 @@ export const parties: Party[] = [
       accessedOn: '2026-10-21',
       note: 'Seize membres, dont Krzysztof Bosak. Fonction de vice-maréchal de la Diète : Wikipédia, https://en.wikipedia.org/wiki/Krzysztof_Bosak (consulté le 2026-10-21).',
     },
+    currentSeats: [
+      {
+        chamber: "Sejm",
+        seats: 16,
+        totalSeats: 460,
+        source: {
+          name: "Sejm RP — clubs et cercles parlementaires (10e législature), données ouvertes",
+          url: "https://api.sejm.gov.pl/sejm/term10/clubs",
+          accessedOn: '2026-12-25',
+        },
+      },
+    ],
     officialWebsite: 'https://konfederacja.pl',
     socialAccounts: [
       { platform: 'X', url: 'https://x.com/KONFEDERACJA_' },
@@ -3569,6 +3857,18 @@ export const parties: Party[] = [
       url: 'https://notesfrompoland.com/2025/11/13/polish-far-right-leader-braun-again-stripped-of-legal-immunity-by-european-parliament/',
       accessedOn: '2026-09-09',
     },
+    currentSeats: [
+      {
+        chamber: "Sejm",
+        seats: 3,
+        totalSeats: 460,
+        source: {
+          name: "Sejm RP — clubs et cercles parlementaires (10e législature), données ouvertes",
+          url: "https://api.sejm.gov.pl/sejm/term10/clubs",
+          accessedOn: '2026-12-25',
+        },
+      },
+    ],
     officialWebsite: 'https://konfederacjakoronypolskiej.pl',
     socialAccounts: [
       { platform: 'X', url: 'https://x.com/GrzegorzBraun_', leader: 'Grzegorz Braun' },
@@ -3625,6 +3925,18 @@ export const parties: Party[] = [
       url: 'https://www.nrk.no/norge/ny-valgstudie_-ideologisk-skifte-mot-hoyre-1.17991477',
       accessedOn: '2026-09-07',
     },
+    currentSeats: [
+      {
+        chamber: "Storting",
+        seats: 47,
+        totalSeats: 169,
+        source: {
+          name: "Stortinget, données ouvertes — députés en exercice",
+          url: "https://data.stortinget.no/eksport/dagensrepresentanter?format=json",
+          accessedOn: '2026-12-25',
+        },
+      },
+    ],
     officialWebsite: 'https://www.frp.no',
     socialAccounts: [
       { platform: 'X', url: 'https://x.com/Fremskrittsp' },
@@ -3725,6 +4037,18 @@ export const parties: Party[] = [
       url: 'https://www.irozhlas.cz/zpravy-domov/tomio-okamura-byl-ano-spd-a-motoristy-nominovan-do-cela-snemovny-program-koalice_2510291414_cen',
       accessedOn: '2026-09-07',
     },
+    currentSeats: [
+      {
+        chamber: "Chambre des députés",
+        seats: 15,
+        totalSeats: 200,
+        source: {
+          name: "Chambre des députés tchèque — groupes parlementaires",
+          url: "https://www.psp.cz/sqw/organy2.sqw?k=1",
+          accessedOn: '2026-12-25',
+        },
+      },
+    ],
     officialWebsite: 'https://www.spd.cz',
     socialAccounts: [
       { platform: 'X', url: 'https://x.com/SPD_CZ' },
@@ -3855,6 +4179,18 @@ export const parties: Party[] = [
       url: 'https://www.hellenicparliament.gr/vouleftes/ana-koinovouleftiki-omada/?partyId=c69150dd-3ea9-4abb-a756-aa8d00a2f334',
       accessedOn: '2026-09-07',
     },
+    currentSeats: [
+      {
+        chamber: "Vouli ton Ellinon",
+        seats: 11,
+        totalSeats: 300,
+        source: {
+          name: "Wikipedia — Hellenic Parliament",
+          url: "https://en.wikipedia.org/wiki/Hellenic_Parliament",
+          accessedOn: '2026-12-25',
+        },
+      },
+    ],
     officialWebsite: 'https://elliniki-lisi.gr',
     socialAccounts: [
       { platform: 'X', url: 'https://x.com/kvelopoulos', leader: 'Kyriakos Velopoulos' },
@@ -3954,6 +4290,18 @@ export const parties: Party[] = [
       url: 'https://www.aljazeera.com/news/2023/6/30/very-worrying-three-far-right-parties-enter-greek-parliament',
       accessedOn: '2026-09-09',
     },
+    currentSeats: [
+      {
+        chamber: "Vouli ton Ellinon",
+        seats: 8,
+        totalSeats: 300,
+        source: {
+          name: "Wikipedia — Hellenic Parliament",
+          url: "https://en.wikipedia.org/wiki/Hellenic_Parliament",
+          accessedOn: '2026-12-25',
+        },
+      },
+    ],
     officialWebsite: 'https://nikh.gr',
     socialAccounts: [
       { platform: 'X', url: 'https://x.com/NIKI_official_' },
@@ -4041,6 +4389,19 @@ export const parties: Party[] = [
       url: 'https://www.nbcnews.com/news/world/election-greece-right-wing-spartans-trend-europe-italy-lepen-vox-rcna91094',
       accessedOn: '2026-09-09',
     },
+    currentSeats: [
+      {
+        chamber: "Vouli ton Ellinon",
+        seats: 0,
+        totalSeats: 300,
+        source: {
+          name: "Wikipedia — Hellenic Parliament",
+          url: "https://en.wikipedia.org/wiki/Hellenic_Parliament",
+          accessedOn: '2026-12-25',
+          note: "Groupe dissous le 12 juin 2025 ; deux élus de 2023 siègent parmi les indépendants.",
+        },
+      },
+    ],
     officialWebsite: 'https://spartiates.gr',
     socialAccounts: [
       { platform: 'X', url: 'https://x.com/spartiates_PO' },
@@ -4112,6 +4473,18 @@ export const parties: Party[] = [
       url: 'https://www.euronews.ro/articole/george-simion-nu-suntem-in-alianta-cu-psd-nici-cu-pnl',
       accessedOn: '2026-09-07',
     },
+    currentSeats: [
+      {
+        chamber: "Chambre des députés",
+        seats: 62,
+        totalSeats: 331,
+        source: {
+          name: "Chambre des députés de Roumanie — groupe AUR (législature 2024-2028)",
+          url: "https://www.cdep.ro/ords/pls/parlam/structura2015.gp?cam=2&leg=2024&idl=1&idg=2",
+          accessedOn: '2026-12-25',
+        },
+      },
+    ],
     officialWebsite: 'https://partidulaur.ro',
     socialAccounts: [
       { platform: 'X', url: 'https://x.com/partidulaur' },
@@ -4213,6 +4586,18 @@ export const parties: Party[] = [
       url: 'https://www.rferl.org/a/sosoaca-romania-far-right-presidential-election/33209702.html',
       accessedOn: '2026-09-09',
     },
+    currentSeats: [
+      {
+        chamber: "Chambre des députés",
+        seats: 13,
+        totalSeats: 331,
+        source: {
+          name: "Chambre des députés de Roumanie — groupe SOS România (législature 2024-2028)",
+          url: "https://www.cdep.ro/ords/pls/parlam/structura2015.gp?cam=2&leg=2024&idl=1&idg=5",
+          accessedOn: '2026-12-25',
+        },
+      },
+    ],
     officialWebsite: 'https://sosro.ro',
     socialAccounts: [
       { platform: 'X', url: 'https://x.com/sosoacadiana', leader: 'Diana Șoșoacă' },
@@ -4470,6 +4855,18 @@ export const parties: Party[] = [
       url: 'https://www.kristeligt-dagblad.dk/danmark/stoejberg-skoser-regerings-udlaendingepolitik-et-svigt-af-danmark',
       accessedOn: '2026-09-07',
     },
+    currentSeats: [
+      {
+        chamber: "Folketing",
+        seats: 10,
+        totalSeats: 179,
+        source: {
+          name: "Wikipédia — Folketinget",
+          url: "https://da.wikipedia.org/wiki/Folketinget",
+          accessedOn: '2026-12-25',
+        },
+      },
+    ],
     officialWebsite: 'https://danmarksdemokraterne.dk',
     socialAccounts: [
     ],
@@ -4584,6 +4981,18 @@ export const parties: Party[] = [
       url: 'https://en.wikipedia.org/wiki/2026_Danish_general_election',
       accessedOn: '2026-10-21',
     },
+    currentSeats: [
+      {
+        chamber: "Folketing",
+        seats: 16,
+        totalSeats: 179,
+        source: {
+          name: "Wikipédia — Folketinget",
+          url: "https://da.wikipedia.org/wiki/Folketinget",
+          accessedOn: '2026-12-25',
+        },
+      },
+    ],
     officialWebsite: 'https://danskfolkeparti.dk',
     socialAccounts: [
       { platform: 'X', url: 'https://x.com/MrMesserschmidt', leader: 'Morten Messerschmidt' },
@@ -4699,6 +5108,18 @@ export const parties: Party[] = [
       url: 'https://nyheder.tv2.dk/politik/2026-03-24-borgernes-parti-kommer-i-folketinget',
       accessedOn: '2026-09-10',
     },
+    currentSeats: [
+      {
+        chamber: "Folketing",
+        seats: 1,
+        totalSeats: 179,
+        source: {
+          name: "Wikipédia — Folketinget",
+          url: "https://da.wikipedia.org/wiki/Folketinget",
+          accessedOn: '2026-12-25',
+        },
+      },
+    ],
     officialWebsite: 'https://borgernesparti.dk',
     socialAccounts: [
       { platform: 'X', url: 'https://x.com/borgernesparti' },
@@ -4761,6 +5182,28 @@ export const parties: Party[] = [
       url: 'https://theconversation.com/labor-easily-wins-south-australian-election-with-one-nation-beating-liberals-into-second-on-primary-votes-278423',
       accessedOn: '2026-09-10',
     },
+    currentSeats: [
+      {
+        chamber: "Chambre des représentants",
+        seats: 2,
+        totalSeats: 150,
+        source: {
+          name: "Wikipedia — Barnaby Joyce",
+          url: "https://en.wikipedia.org/wiki/Barnaby_Joyce",
+          accessedOn: '2026-12-25',
+        },
+      },
+      {
+        chamber: "Sénat australien",
+        seats: 5,
+        totalSeats: 76,
+        source: {
+          name: "Parlement australien — composition du Sénat",
+          url: "https://www.aph.gov.au/Senators_and_Members/Senators/Senate_composition",
+          accessedOn: '2026-12-25',
+        },
+      },
+    ],
     officialWebsite: 'https://www.onenation.org.au',
     socialAccounts: [
       { platform: 'X', url: 'https://x.com/PaulineHansonOz', leader: 'Pauline Hanson' },
@@ -4952,6 +5395,19 @@ export const parties: Party[] = [
       url: 'https://www.slobodnaevropa.org/a/hrvatska-vlada-parlamentarna-vecina/32938194.html',
       accessedOn: '2026-09-07',
     },
+    currentSeats: [
+      {
+        chamber: "Sabor",
+        seats: 6,
+        totalSeats: 151,
+        source: {
+          name: "Parlement croate — groupe du Domovinski pokret (11e législature)",
+          url: "https://www.sabor.hr/hr/zastupnici/klubovi-zastupnika/klub-zastupnika-domovinskog-pokreta-11-saziv",
+          accessedOn: '2026-12-25',
+          note: "Six membres, dont un indépendant, contre 14 élus en avril 2024.",
+        },
+      },
+    ],
     officialWebsite: 'https://dp.hr',
     socialAccounts: [
     ],
@@ -5046,6 +5502,19 @@ export const parties: Party[] = [
       url: 'https://vijesti.hrt.hr/hrvatska/domovinski-pokret-izgubio-vukovar-pobijedio-suverenist-m-pavlicek-12184051',
       accessedOn: '2026-09-10',
     },
+    currentSeats: [
+      {
+        chamber: "Sabor",
+        seats: 1,
+        totalSeats: 151,
+        source: {
+          name: "Parlement croate — groupe Dom i nacionalno okupljanje et Hrvatski suverenisti (11e législature)",
+          url: "https://www.sabor.hr/hr/zastupnici/klubovi-zastupnika/klub-zastupnika-dom-i-nacionalno-okupljanje-i-hrvatski-suverenisti-11",
+          accessedOn: '2026-12-25',
+          note: "Martin Kordić, dans un groupe commun de quatre membres avec DOMiNO.",
+        },
+      },
+    ],
     officialWebsite: 'https://suverenisti.hr',
     socialAccounts: [
     ],
@@ -5141,6 +5610,18 @@ export const parties: Party[] = [
       url: 'https://www.sta.si/v-srediscu/vlada2026',
       accessedOn: '2026-09-07',
     },
+    currentSeats: [
+      {
+        chamber: "Assemblée nationale (Državni zbor)",
+        seats: 29,
+        totalSeats: 90,
+        source: {
+          name: "Wikipedia — National Assembly (Slovenia)",
+          url: "https://en.wikipedia.org/wiki/National_Assembly_(Slovenia)",
+          accessedOn: '2026-12-25',
+        },
+      },
+    ],
     officialWebsite: 'https://www.sds.si',
     socialAccounts: [
     ],
@@ -5239,6 +5720,18 @@ export const parties: Party[] = [
       url: 'https://en.wikipedia.org/wiki/2026_Bulgarian_parliamentary_election',
       accessedOn: '2026-12-15',
     },
+    currentSeats: [
+      {
+        chamber: "Assemblée nationale (Narodno sabranie)",
+        seats: 12,
+        totalSeats: 240,
+        source: {
+          name: "Assemblée nationale de Bulgarie — groupes parlementaires, données ouvertes",
+          url: "https://www.parliament.bg/api/v1/coll-list-ns/bg",
+          accessedOn: '2026-12-25',
+        },
+      },
+    ],
     officialWebsite: 'https://vazrazhdane.bg',
     socialAccounts: [
     ],
@@ -5423,6 +5916,19 @@ export const parties: Party[] = [
       url: 'https://www.riigikogu.ee/fraktsioonide-teated/eesti-konservatiivse-rahvaerakonna-fraktsioon/ekre-alustab-riigikogus-taiemahulist-obstruktsiooni-valitsuse-poliitika-pidurdamiseks/',
       accessedOn: '2026-09-08',
     },
+    currentSeats: [
+      {
+        chamber: "Riigikogu",
+        seats: 9,
+        totalSeats: 101,
+        source: {
+          name: "Riigikogu, données ouvertes — membres du parlement",
+          url: "https://api.riigikogu.ee/api/plenary-members?lang=et",
+          accessedOn: '2026-12-25',
+          note: "Membres du groupe parlementaire EKRE.",
+        },
+      },
+    ],
     officialWebsite: 'https://ekre.ee',
     socialAccounts: [
     ],
@@ -5522,6 +6028,18 @@ export const parties: Party[] = [
       url: 'https://www.lsm.lv/raksts/zinas/latvija/28.05.2026-apvienotais-saraksts-nacionala-apvieniba-jauna-vienotiba-un-zzs-paraksta-koalicijas-ligumu-un-valdibas-deklaraciju.a649007/',
       accessedOn: '2026-09-08',
     },
+    currentSeats: [
+      {
+        chamber: "Saeima",
+        seats: 10,
+        totalSeats: 100,
+        source: {
+          name: "Wikipédia — 15. Saeima",
+          url: "https://lv.wikipedia.org/wiki/15._Saeima",
+          accessedOn: '2026-12-25',
+        },
+      },
+    ],
     officialWebsite: 'https://www.nacionalaapvieniba.lv',
     socialAccounts: [
       { platform: 'X', url: 'https://x.com/vl_tblnnk' },
@@ -5622,6 +6140,18 @@ export const parties: Party[] = [
       url: 'https://en.wikipedia.org/wiki/Frieden-Bettel_Government',
       accessedOn: '2026-09-08',
     },
+    currentSeats: [
+      {
+        chamber: "Chambre des députés",
+        seats: 5,
+        totalSeats: 60,
+        source: {
+          name: "Chambre des députés du Luxembourg — liste des députés",
+          url: "https://www.chd.lu/en/deputies",
+          accessedOn: '2026-12-25',
+        },
+      },
+    ],
     officialWebsite: 'https://adr.lu',
     socialAccounts: [
       { platform: 'X', url: 'https://x.com/adr_lu' },
@@ -5709,6 +6239,18 @@ export const parties: Party[] = [
       url: 'https://en.wikipedia.org/wiki/2026_Cypriot_legislative_election',
       accessedOn: '2026-10-21',
     },
+    currentSeats: [
+      {
+        chamber: "Chambre des représentants",
+        seats: 8,
+        totalSeats: 56,
+        source: {
+          name: "Wikipedia — ELAM (Cyprus)",
+          url: "https://en.wikipedia.org/wiki/ELAM_(Cyprus)",
+          accessedOn: '2026-12-25',
+        },
+      },
+    ],
     officialWebsite: 'https://elamcy.com',
     socialAccounts: [
       { platform: 'X', url: 'https://x.com/ELAM_official' },
@@ -5810,6 +6352,18 @@ export const parties: Party[] = [
       url: 'https://www.icelandreview.com/news/major-changes-ahead-for-reykjavik-city-council-after-election-results/',
       accessedOn: '2026-09-10',
     },
+    currentSeats: [
+      {
+        chamber: "Althing",
+        seats: 8,
+        totalSeats: 63,
+        source: {
+          name: "Wikipedia — Centre Party (Iceland)",
+          url: "https://en.wikipedia.org/wiki/Centre_Party_(Iceland)",
+          accessedOn: '2026-12-25',
+        },
+      },
+    ],
     officialWebsite: 'https://midflokkurinn.is',
     socialAccounts: [
       { platform: 'X', url: 'https://x.com/midflokkurinn' },
@@ -5872,6 +6426,28 @@ export const parties: Party[] = [
       url: 'https://en.wikipedia.org/wiki/2026_Japanese_general_election',
       accessedOn: '2026-09-13',
     },
+    currentSeats: [
+      {
+        chamber: "Chambre des représentants (Shūgiin)",
+        seats: 15,
+        totalSeats: 465,
+        source: {
+          name: "Shūgiin — composition par groupe",
+          url: "https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/shiryo/kaiha_m.htm",
+          accessedOn: '2026-12-25',
+        },
+      },
+      {
+        chamber: "Chambre des conseillers (Sangiin)",
+        seats: 15,
+        totalSeats: 248,
+        source: {
+          name: "Sangiin — composition par groupe",
+          url: "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/221/giinsu.htm",
+          accessedOn: '2026-12-25',
+        },
+      },
+    ],
     officialWebsite: 'https://sanseito.jp',
     socialAccounts: [
       { platform: 'X', url: 'https://x.com/sansei411' },

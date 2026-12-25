@@ -115,12 +115,14 @@
       "regional": "Échelon régional",
       "local": "Échelon local"
     },
-    "nowCaption": "Sièges obtenus au dernier scrutin de chaque assemblée ; le trait sous chaque disque marque la moitié des sièges. Scrutins précédents en section « Résultats électoraux ».",
+    "nowCaption": "Sièges détenus à la date indiquée ou, à défaut, sièges obtenus au dernier scrutin de chaque assemblée ; le trait sous chaque disque marque la moitié des sièges. Scrutins précédents en section « Résultats électoraux ».",
     "mepsOfTotalShare": "{count, plural, one {# député européen} other {# députés européens}} sur {total} pour le pays ({share})",
     "regionalCouncillorsTitle": "Conseils régionaux",
     "regionalCouncillors": "{count, plural, one {# conseiller régional} other {# conseillers régionaux}}",
     "mayorsTitle": "Mairies",
     "heldOn": "Scrutin du <date></date>",
+    "asOf": "au <date></date>",
+    "wonOn": "{seats, plural, one {# siège gagné} other {# sièges gagnés}} au scrutin du <date></date>",
     "breadcrumb": "Fil d'Ariane",
     "filterCountries": "Filtrer par pays",
     "filterBadges": "Filtrer par classement",
@@ -171,7 +173,8 @@
         "party": "Documents et comptes des partis"
       },
       "kindLine": "{label} : {count} ({percent})",
-      "dates": "Chaque source porte sa date de consultation et un lien vers sa copie archivée dans la Wayback Machine. Les liens sont contrôlés et archivés chaque semaine. Une source qui n'a pas pu être vérifiée est signalée comme telle sur la page, avec la raison : {count, plural, one {# source} other {# sources}} aujourd'hui."
+      "dates": "Chaque source porte sa date de consultation et un lien vers sa copie archivée dans la Wayback Machine. Les liens sont contrôlés et archivés chaque semaine. Une source qui n'a pas pu être vérifiée est signalée comme telle sur la page, avec la raison : {count, plural, one {# source} other {# sources}} aujourd'hui.",
+      "seats": "En tête de fiche, les sièges d'un parti dans son parlement national sont ceux qu'il détient à la date indiquée, relevés sur le site de l'assemblée ou, quand ce site ne peut pas être lu automatiquement, sur Wikipédia ou dans la presse. Les sièges gagnés au dernier scrutin sont rappelés en dessous."
     },
     "corrections": {
       "title": "Politique de correction",

@@ -95,6 +95,7 @@ function MethodologyPageInner() {
           ))}
         </ul>
         <p className="text-sm">{t('sources.dates', { count: sources.unverified })}</p>
+        <p className="text-sm">{t('sources.seats')}</p>
       </Section>
 
       <Section title={t('corrections.title')}>

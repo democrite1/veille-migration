@@ -115,12 +115,14 @@
       "regional": "Regional level",
       "local": "Local level"
     },
-    "nowCaption": "Seats won at the latest election to each assembly; the tick under each disc marks half of the seats. Earlier elections under “Election results”.",
+    "nowCaption": "Seats held on the date shown or, failing that, seats won at the latest election to each assembly; the tick under each disc marks half of the seats. Earlier elections under “Election results”.",
     "mepsOfTotalShare": "{count, plural, one {# MEP} other {# MEPs}} of the country's {total} ({share})",
     "regionalCouncillorsTitle": "Regional councils",
     "regionalCouncillors": "{count, plural, one {# regional councillor} other {# regional councillors}}",
     "mayorsTitle": "Mayors",
     "heldOn": "Election of <date></date>",
+    "asOf": "as of <date></date>",
+    "wonOn": "{seats, plural, one {# seat won} other {# seats won}} in the election of <date></date>",
     "breadcrumb": "Breadcrumb",
     "filterCountries": "Filter by country",
     "filterBadges": "Filter by classification",
@@ -171,7 +173,8 @@
         "party": "Party documents and accounts"
       },
       "kindLine": "{label}: {count} ({percent})",
-      "dates": "Each source shows the date it was checked and a link to its archived copy in the Wayback Machine. Links are checked and archived every week. A source that could not be verified is marked as such on the page, with the reason: {count, plural, one {# source} other {# sources}} today."
+      "dates": "Each source shows the date it was checked and a link to its archived copy in the Wayback Machine. Links are checked and archived every week. A source that could not be verified is marked as such on the page, with the reason: {count, plural, one {# source} other {# sources}} today.",
+      "seats": "At the top of a profile, the seats a party has in its national parliament are those it holds on the date shown, read on the assembly's own website or, when that site cannot be read automatically, on Wikipedia or in the press. The seats won at the last election are given underneath."
     },
     "corrections": {
       "title": "Corrections policy",
