@@ -4215,7 +4215,7 @@ export const parties: Party[] = [
     },
     founded: 2001,
     description:
-      "Fondé le 13 juin 2001 par les frères Jarosław et Lech Kaczyński, et dirigé par Jarosław Kaczyński depuis 2003. Au pouvoir de 2015 à 2023, il s'est opposé aux quotas européens de relocalisation des migrants et a fait construire une barrière à la frontière biélorusse. L'immigration de travail est restée importante sous son gouvernement : en 2022, la Pologne a délivré un visa de travail sur trois dans l'Union européenne.",
+      "Fondé le 13 juin 2001 par les frères Jarosław et Lech Kaczyński, et dirigé par Jarosław Kaczyński depuis 2003. Au pouvoir de 2015 à 2023, il s'est opposé aux quotas européens de relocalisation des migrants et a fait construire une barrière à la frontière biélorusse. Sous ce gouvernement, en 2022, la Pologne a aussi délivré un visa de travail sur trois dans l'Union européenne.",
     descriptionSources: [
       {
         name: "Wikipedia — Law and Justice",
