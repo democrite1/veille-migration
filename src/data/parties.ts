@@ -96,13 +96,14 @@ export const parties: Party[] = [
         chamber: 'Assemblée nationale',
         level: 'national',
         date: '2024-07-07',
-        seats: 126,
+        seats: 125,
         totalSeats: 577,
-        votePercent: 37.1,
+        votePercent: 32.05,
         source: {
-          name: 'Touteleurope.eu',
-          url: 'https://www.touteleurope.eu/vie-politique-des-etats-membres/resultats-des-elections-legislatives-2024-le-rassemblement-national-en-echec-l-assemblee-nationale-partagee-en-trois-blocs/',
-          accessedOn: '2026-09-09',
+          name: "Wikipedia — 2024 French legislative election",
+          url: "https://en.wikipedia.org/wiki/2024_French_legislative_election",
+          accessedOn: '2026-12-25',
+          note: "Candidats classés RN par le ministère de l'Intérieur : 37 élus au premier tour et 88 au second. Part des voix au second tour (32,05 %) ; 29,26 % au premier tour, le 30 juin 2024. Avec les 17 élus de ses alliés conduits par Éric Ciotti, le total est de 142 sièges et 37,1 % des voix au second tour.",
         },
       },
       {
@@ -112,10 +113,12 @@ export const parties: Party[] = [
         date: '2022-06-19',
         seats: 89,
         totalSeats: 577,
+        votePercent: 17.3,
         source: {
-          name: 'Touteleurope.eu',
-          url: 'https://www.touteleurope.eu/vie-politique-des-etats-membres/resultats-des-elections-legislatives-2024-le-rassemblement-national-en-echec-l-assemblee-nationale-partagee-en-trois-blocs/',
-          accessedOn: '2026-09-09',
+          name: "Wikipedia — 2022 French legislative election",
+          url: "https://en.wikipedia.org/wiki/2022_French_legislative_election",
+          accessedOn: '2026-12-25',
+          note: "Part des voix au second tour (17,30 %) ; 18,68 % au premier tour, le 12 juin 2022.",
         },
       },
       {
@@ -439,7 +442,7 @@ export const parties: Party[] = [
         source: {
           name: "Wikipedia — Landtagswahl in Mecklenburg-Vorpommern 2026",
           url: 'https://de.wikipedia.org/wiki/Landtagswahl_in_Mecklenburg-Vorpommern_2026',
-          accessedOn: '2026-10-05',
+          accessedOn: '2026-12-25',
           note: "Le parti arrive en tête devant le SPD (35,5 %) ; la CDU échoue sous le seuil de 5 %. Tenu à l'écart de toute coalition par les autres partis.",
         },
       },
@@ -449,12 +452,12 @@ export const parties: Party[] = [
         level: 'regional',
         date: '2026-09-20',
         seats: 29,
-        totalSeats: 158,
+        totalSeats: 153,
         votePercent: 16.3,
         source: {
           name: "Wikipedia — Wahl zum Abgeordnetenhaus von Berlin 2026",
           url: 'https://de.wikipedia.org/wiki/Wahl_zum_Abgeordnetenhaus_von_Berlin_2026',
-          accessedOn: '2026-10-05',
+          accessedOn: '2026-12-25',
           note: "Troisième force, derrière Die Linke et la CDU.",
         },
       },
@@ -467,9 +470,9 @@ export const parties: Party[] = [
         totalSeats: 83,
         votePercent: 43.8,
         source: {
-          name: 'ZDFheute — Wahl in Sachsen-Anhalt: AfD liegt klar vor CDU',
-          url: 'https://www.zdfheute.de/politik/deutschland/landtagswahl-sachsen-anhalt-wahlergebnisse-cdu-afd-schulze-siegmund-100.html',
-          accessedOn: '2026-09-10',
+          name: 'Wikipedia — Landtagswahl in Sachsen-Anhalt 2026',
+          url: 'https://de.wikipedia.org/wiki/Landtagswahl_in_Sachsen-Anhalt_2026',
+          accessedOn: '2026-12-25',
           note: "Meilleur score régional de l'histoire du parti ; à 3 sièges seulement de la majorité absolue (42).",
         },
         government: {
@@ -644,7 +647,7 @@ export const parties: Party[] = [
         source: {
           name: "Wikipedia — Landtagswahl in Mecklenburg-Vorpommern 2026",
           url: 'https://de.wikipedia.org/wiki/Landtagswahl_in_Mecklenburg-Vorpommern_2026',
-          accessedOn: '2026-10-05',
+          accessedOn: '2026-12-25',
           note: "Sous le seuil de 5 %.",
         },
       },
@@ -654,12 +657,12 @@ export const parties: Party[] = [
         level: 'regional',
         date: '2026-09-20',
         seats: 0,
-        totalSeats: 158,
+        totalSeats: 153,
         votePercent: 4.7,
         source: {
           name: "Wikipedia — Wahl zum Abgeordnetenhaus von Berlin 2026",
           url: 'https://de.wikipedia.org/wiki/Wahl_zum_Abgeordnetenhaus_von_Berlin_2026',
-          accessedOn: '2026-10-05',
+          accessedOn: '2026-12-25',
           note: "Sous le seuil de 5 %.",
         },
       },
@@ -672,9 +675,9 @@ export const parties: Party[] = [
         totalSeats: 83,
         votePercent: 5.3,
         source: {
-          name: 'Politpro — Saxony-Anhalt State Election',
-          url: 'https://politpro.eu/en/saxony-anhalt/election/parliament/2026',
-          accessedOn: '2026-09-10',
+          name: 'Wikipedia — Landtagswahl in Sachsen-Anhalt 2026',
+          url: 'https://de.wikipedia.org/wiki/Landtagswahl_in_Sachsen-Anhalt_2026',
+          accessedOn: '2026-12-25',
         },
       },
       {
@@ -771,7 +774,7 @@ export const parties: Party[] = [
     positioning: 'National-populiste, droite radicale',
     electoralStatus: 'opposition',
     electoralStatusDetail:
-      "Huit députés à la Chambre des communes : Nigel Farage (Clacton), Lee Anderson (Ashfield), Suella Braverman (Fareham and Waterlooville), Robert Jenrick (Newark), Danny Kruger (East Wiltshire), Sarah Pochin (Runcorn and Helsby), Andrew Rosindell (Romford) et Richard Tice (Boston and Skegness), dont plusieurs venus du Parti conservateur. Visé par une enquête du commissaire aux normes du Parlement sur des dons non déclarés, Nigel Farage a démissionné de son siège en juillet 2026, puis l'a retrouvé à l'élection partielle du 13 août 2026 (63,3 % des voix). Le 7 mai 2026, le parti est entré au Senedd gallois (34 sièges, deuxième force) et au Parlement écossais (17 sièges, deuxième force à égalité avec le Labour) ; il contrôle de nombreux conseils locaux anglais.",
+      "Huit députés à la Chambre des communes : Nigel Farage (Clacton), Lee Anderson (Ashfield), Suella Braverman (Fareham and Waterlooville), Robert Jenrick (Newark), Danny Kruger (East Wiltshire), Sarah Pochin (Runcorn and Helsby), Andrew Rosindell (Romford) et Richard Tice (Boston and Skegness), dont plusieurs venus du Parti conservateur. Visé par une enquête du commissaire aux normes du Parlement sur des dons non déclarés, Nigel Farage a démissionné de son siège en juillet 2026, puis l'a retrouvé à l'élection partielle du 13 août 2026 (63,3 % des voix). Le 7 mai 2026, le parti a gagné 34 sièges au Senedd gallois (deuxième force) et 17 au Parlement écossais (deuxième force à égalité avec le Labour) ; il contrôle de nombreux conseils locaux anglais.",
     electoralStatusSource: {
       name: "UK Parliament, données ouvertes — députés Reform UK en exercice",
       url: "https://members-api.parliament.uk/api/Members/Search?PartyId=1036&House=1&IsCurrentMember=true",
@@ -839,10 +842,10 @@ export const parties: Party[] = [
         totalSeats: 96,
         votePercent: 29.3,
         source: {
-          name: 'Swansea Bay News — Senedd Election 2026',
-          url: 'https://swanseabaynews.com/senedd-election-2026-plaid-cymru-largest-party-reform-uk-historic-breakthrough-welsh-labour-reduced-to-nine-seats-the-new-political-map-of-wales/',
-          accessedOn: '2026-09-10',
-          note: "Première entrée du parti au Senedd (élargi à 96 sièges pour ce scrutin), devenant la deuxième force politique du pays derrière Plaid Cymru, très loin devant le Labour gallois (9 sièges seulement) qui dirigeait le pays depuis la dévolution.",
+          name: "Wikipedia — 2026 Senedd election",
+          url: "https://en.wikipedia.org/wiki/2026_Senedd_election",
+          accessedOn: '2026-12-25',
+          note: "Premiers sièges gagnés par le parti à une élection du Senedd, élargi à 96 sièges pour ce scrutin. Il devient la deuxième force politique du pays, derrière Plaid Cymru et devant le Labour gallois (9 sièges), qui dirigeait le pays depuis la dévolution.",
         },
       },
       {
@@ -852,12 +855,12 @@ export const parties: Party[] = [
         date: '2026-05-07',
         seats: 17,
         totalSeats: 129,
-        votePercent: 18.5,
+        votePercent: 16.6,
         source: {
-          name: 'YouGov — How Scotland voted at the 2026 Holyrood election',
-          url: 'https://yougov.com/en-gb/articles/54908-how-scotland-voted-in-the-2026-holyrood-election',
-          accessedOn: '2026-09-10',
-          note: "Première entrée au Parlement écossais, à égalité de sièges avec le Labour (17 chacun) pour la deuxième place, très loin derrière le SNP qui reste le premier parti sans majorité absolue.",
+          name: "Wikipedia — 2026 Scottish Parliament election",
+          url: "https://en.wikipedia.org/wiki/2026_Scottish_Parliament_election",
+          accessedOn: '2026-12-25',
+          note: "Part des voix de liste régionale (16,6 %) ; 15,8 % dans les circonscriptions. Premiers sièges gagnés par le parti à une élection du Parlement écossais, à égalité avec le Labour (17 chacun), derrière le SNP, qui reste premier sans majorité absolue.",
         },
       },
       {
@@ -1651,11 +1654,11 @@ export const parties: Party[] = [
         date: '2025-10-29',
         seats: 26,
         totalSeats: 150,
-        votePercent: 15.3,
+        votePercent: 16.66,
         source: {
-          name: 'Kiesraad — uitslag Tweede Kamerverkiezing 2025',
-          url: 'https://www.kiesraad.nl/verkiezingen/tweede-kamer',
-          accessedOn: '2026-09-09',
+          name: "Kiesraad — Verkiezingsuitslagen, Tweede Kamer 29 oktober 2025",
+          url: "https://www.verkiezingsuitslagen.nl/verkiezingen/detail/TK20251029",
+          accessedOn: '2026-12-25',
           note: "Arrivé à égalité de sièges avec D66, qui a finalement été désigné premier parti sur la base du nombre de voix et a formé le gouvernement sans le PVV.",
         },
       },
@@ -1666,11 +1669,11 @@ export const parties: Party[] = [
         date: '2023-11-22',
         seats: 37,
         totalSeats: 150,
-        votePercent: 23.5,
+        votePercent: 23.49,
         source: {
-          name: 'Kiesraad — uitslag Tweede Kamerverkiezing 2023',
-          url: 'https://www.kiesraad.nl/verkiezingen/tweede-kamer',
-          accessedOn: '2026-09-09',
+          name: "Kiesraad — Verkiezingsuitslagen, Tweede Kamer 22 november 2023",
+          url: "https://www.verkiezingsuitslagen.nl/verkiezingen/detail/TK20231122",
+          accessedOn: '2026-12-25',
         },
       },
       {
@@ -1930,11 +1933,12 @@ export const parties: Party[] = [
         date: '2025-10-29',
         seats: 7,
         totalSeats: 150,
+        votePercent: 4.54,
         source: {
-          name: 'AlleCijfers.nl',
-          url: 'https://allecijfers.nl/politieke-partij/fvd/',
-          accessedOn: '2026-09-09',
-          note: 'Plus du double du nombre de sièges obtenus en 2023 (3 sièges).',
+          name: "Kiesraad — Verkiezingsuitslagen, Tweede Kamer 29 oktober 2025",
+          url: "https://www.verkiezingsuitslagen.nl/verkiezingen/detail/TK20251029",
+          accessedOn: '2026-12-25',
+          note: "Plus du double du nombre de sièges obtenus en 2023 (3 sièges).",
         },
       },
       {
@@ -1944,10 +1948,11 @@ export const parties: Party[] = [
         date: '2023-11-22',
         seats: 3,
         totalSeats: 150,
+        votePercent: 2.23,
         source: {
-          name: 'DutchNews.nl',
-          url: 'https://www.dutchnews.nl/2025/01/sixth-mp-for-forum-voor-democratie-the-party-with-three-seats/',
-          accessedOn: '2026-09-09',
+          name: "Kiesraad — Verkiezingsuitslagen, Tweede Kamer 22 november 2023",
+          url: "https://www.verkiezingsuitslagen.nl/verkiezingen/detail/TK20231122",
+          accessedOn: '2026-12-25',
         },
       },
       {
@@ -2689,8 +2694,16 @@ export const parties: Party[] = [
         source: {
           name: 'Wikipedia — 2026 Andalusian regional election',
           url: 'https://en.wikipedia.org/wiki/2026_Andalusian_regional_election',
-          accessedOn: '2026-09-10',
-          note: "Le PP conserve la présidence de la région (Juanma Moreno) mais perd sa majorité absolue et dépend désormais de Vox pour gouverner.",
+          accessedOn: '2026-12-25',
+          note: "Le PP perd sa majorité absolue mais conserve la présidence de la région (Juanma Moreno).",
+        },
+        government: {
+          summary: "Au pouvoir : partenaire minoritaire de la coalition PP–Vox du président Juanma Moreno (PP), en fonction depuis le 9 juillet 2026.",
+          source: {
+            name: "Wikipedia — Third government of Juanma Moreno",
+            url: "https://en.wikipedia.org/wiki/Third_government_of_Juanma_Moreno",
+            accessedOn: '2026-12-25',
+          },
         },
       },
       {
@@ -2704,7 +2717,15 @@ export const parties: Party[] = [
         source: {
           name: 'Wikipedia — 2026 Castilian-Leonese regional election',
           url: 'https://en.wikipedia.org/wiki/2026_Castilian-Leonese_regional_election',
-          accessedOn: '2026-09-10',
+          accessedOn: '2026-12-25',
+        },
+        government: {
+          summary: "Au pouvoir : partenaire minoritaire de la coalition PP–Vox du président Alfonso Fernández Mañueco (PP), en fonction depuis le 15 juin 2026.",
+          source: {
+            name: "Wikipedia — Third government of Alfonso Fernández Mañueco",
+            url: "https://en.wikipedia.org/wiki/Third_government_of_Alfonso_Fern%C3%A1ndez_Ma%C3%B1ueco",
+            accessedOn: '2026-12-25',
+          },
         },
       },
       {
@@ -2718,7 +2739,15 @@ export const parties: Party[] = [
         source: {
           name: 'Wikipedia — 2026 Aragonese regional election',
           url: 'https://en.wikipedia.org/wiki/2026_Aragonese_regional_election',
-          accessedOn: '2026-09-10',
+          accessedOn: '2026-12-25',
+        },
+        government: {
+          summary: "Au pouvoir : partenaire minoritaire de la coalition PP–Vox du président Jorge Azcón (PP), en fonction depuis le 4 mai 2026.",
+          source: {
+            name: "Wikipedia — Second government of Jorge Azcón",
+            url: "https://en.wikipedia.org/wiki/Second_government_of_Jorge_Azc%C3%B3n",
+            accessedOn: '2026-12-25',
+          },
         },
       },
       {
@@ -2732,8 +2761,16 @@ export const parties: Party[] = [
         source: {
           name: 'Wikipedia — 2025 Extremaduran regional election',
           url: 'https://en.wikipedia.org/wiki/2025_Extremaduran_regional_election',
-          accessedOn: '2026-09-10',
+          accessedOn: '2026-12-25',
           note: "Gain de 6 sièges, ouvrant la série de scrutins régionaux qui ont marqué le début de l'année 2026 en Espagne.",
+        },
+        government: {
+          summary: "Au pouvoir : partenaire minoritaire de la coalition PP–Vox de la présidente María Guardiola (PP), en fonction depuis le 30 avril 2026.",
+          source: {
+            name: "Wikipedia — Second government of María Guardiola",
+            url: "https://en.wikipedia.org/wiki/Second_government_of_Mar%C3%ADa_Guardiola",
+            accessedOn: '2026-12-25',
+          },
         },
       },
       {
@@ -2763,12 +2800,12 @@ export const parties: Party[] = [
     },
     localImplantation: {
       summary:
-        "Sans présidence régionale propre. Entré pour la première fois dans un gouvernement régional en Castille-et-León en 2022, Vox détenait quatre vice-présidences et onze postes ministériels (« consejerías ») dans des gouvernements de coalition avec le PP quand il les a tous quittés le 11 juillet 2024, après l'accord du PP sur la répartition des mineurs étrangers non accompagnés. Il est revenu au gouvernement en 2026 en Estrémadure, en Aragon et en Castille-et-León.",
+        "Sans présidence régionale propre. Entré pour la première fois dans un gouvernement régional en Castille-et-León en 2022, Vox détenait quatre vice-présidences et onze postes ministériels (« consejerías ») dans des gouvernements de coalition avec le PP quand il les a tous quittés le 11 juillet 2024, après l'accord du PP sur la répartition des mineurs étrangers non accompagnés. Il gouverne de nouveau quatre régions avec le PP depuis 2026 : Estrémadure, Aragon, Castille-et-León et Andalousie.",
       source: {
         name: "El Debate — Vox pierde cuatro vicepresidencias, once consejerías e influencia sobre 11,5 millones de españoles",
         url: 'https://www.eldebate.com/espana/20240711/vox-pierde-cuatro-vicepresidencias-once-consejerias-abandonar-gobiernos-pp_212495.html',
         accessedOn: '2026-12-23',
-        note: "Retour au gouvernement en 2026 : Aragon (gouvernement Azcón II, formé le 4 mai 2026 : https://en.wikipedia.org/wiki/Second_government_of_Jorge_Azc%C3%B3n), Castille-et-León (accord de coalition du 3 juin 2026 : https://www.elespanol.com/castilla-y-leon/region/20260603/pp-vox-cierran-fin-acuerdo-gobierno-castilla-leon/1003744271498_0.html), Estrémadure (vice-présidence d'Óscar Fernández Calle, EFE, 23 décembre 2026 : https://www.infobae.com/espana/agencias/2026/12/23/guardiola-en-este-momento-no-hay-propuesta-para-incluir-la-prioridad-nacional-en-vivienda/).",
+        note: "Gouvernements régionaux formés en 2026 : sources citées avec chaque résultat régional.",
       },
     },
     founded: 2013,
@@ -2944,10 +2981,10 @@ export const parties: Party[] = [
         totalSeats: 199,
         votePercent: 38.61,
         source: {
-          name: 'Wikipedia — 2026 Hungarian parliamentary election',
-          url: 'https://en.wikipedia.org/wiki/2026_Hungarian_parliamentary_election',
-          accessedOn: '2026-09-15',
-          note: "Perte de plus de 80 sièges par rapport à 2022. Le parti progresse pourtant en pourcentage de voix de liste : c'est la coalition d'opposition unifiée autour de Tisza qui fait basculer la quasi-totalité des circonscriptions uninominales.",
+          name: "Wikipedia — 2026 Hungarian parliamentary election",
+          url: "https://en.wikipedia.org/wiki/2026_Hungarian_parliamentary_election",
+          accessedOn: '2026-12-25',
+          note: "Liste commune Fidesz–KDNP. Recul de 135 à 52 sièges et de 54,13 % à 38,61 % des voix par rapport à 2022.",
         },
       },
       {
@@ -3618,9 +3655,9 @@ export const parties: Party[] = [
         totalSeats: 230,
         votePercent: 22.8,
         source: {
-          name: 'CNN — Portugal ruling alliance wins election, far-right makes record gains',
-          url: 'https://www.cnn.com/2025/05/19/europe/portugals-ruling-center-right-alliance-wins-election-intl',
-          accessedOn: '2026-09-09',
+          name: "Wikipedia — 2025 Portuguese legislative election",
+          url: "https://en.wikipedia.org/wiki/2025_Portuguese_legislative_election",
+          accessedOn: '2026-12-25',
           note: "Devance le Parti socialiste (58 sièges) grâce au système électoral, malgré un nombre de voix inférieur à celui du PS dans le décompte national.",
         },
       },
@@ -3634,9 +3671,9 @@ export const parties: Party[] = [
         votePercent: 18.1,
         source: {
           name: "Wikipedia — 2024 Portuguese legislative election",
-          url: 'https://en.wikipedia.org/wiki/2024_Portuguese_legislative_election',
-          accessedOn: '2026-09-15',
-          note: "Le parti plus que quadruple son nombre de sièges et devient la troisième force du Parlement.",
+          url: "https://en.wikipedia.org/wiki/2024_Portuguese_legislative_election",
+          accessedOn: '2026-12-25',
+          note: "Le parti passe de 12 à 50 sièges et reste la troisième force du Parlement.",
         },
       },
       {
@@ -3827,10 +3864,10 @@ export const parties: Party[] = [
         totalSeats: 100,
         votePercent: 34.81,
         source: {
-          name: 'Wikipedia — 2023 Polish parliamentary election',
-          url: 'https://en.wikipedia.org/wiki/2023_Polish_parliamentary_election',
-          accessedOn: '2026-09-13',
-          note: 'Recul de 46 à 34 sièges par rapport à 2019.',
+          name: "Wikipedia — 2023 Polish parliamentary election",
+          url: "https://en.wikipedia.org/wiki/2023_Polish_parliamentary_election",
+          accessedOn: '2026-12-25',
+          note: "Recul de 48 à 34 sièges par rapport à 2019.",
         },
       },
       {
@@ -3994,9 +4031,9 @@ export const parties: Party[] = [
         votePercent: 6.81,
         source: {
           name: "Wikipedia — 2019 Polish parliamentary election",
-          url: 'https://en.wikipedia.org/wiki/2019_Polish_parliamentary_election',
-          accessedOn: '2026-09-15',
-          note: "Gain de 8 sièges par rapport au scrutin précédent.",
+          url: "https://en.wikipedia.org/wiki/2019_Polish_parliamentary_election",
+          accessedOn: '2026-12-25',
+          note: "Premières élections législatives de la coalition, formée en décembre 2018.",
         },
       },
       {
@@ -4199,10 +4236,10 @@ export const parties: Party[] = [
         totalSeats: 169,
         votePercent: 23.8,
         source: {
-          name: 'NRK',
-          url: 'https://www.nrk.no/norge/ny-valgstudie_-ideologisk-skifte-mot-hoyre-1.17991477',
-          accessedOn: '2026-09-09',
-          note: 'Meilleur résultat du parti à une élection législative.',
+          name: "Wikipedia — 2025 Norwegian parliamentary election",
+          url: "https://en.wikipedia.org/wiki/2025_Norwegian_parliamentary_election",
+          accessedOn: '2026-12-25',
+          note: "Meilleur résultat du parti à une élection législative.",
         },
       },
       {
@@ -4336,11 +4373,12 @@ export const parties: Party[] = [
         date: '2025-10-03',
         seats: 15,
         totalSeats: 200,
-        votePercent: 7.77,
+        votePercent: 7.78,
         source: {
-          name: 'IPU Parline — Czechia Chamber of Deputies October 2025 Election',
-          url: 'https://data.ipu.org/parliament/CZ/CZ-LC01/election/CZ-LC01-E20251003/',
-          accessedOn: '2026-09-09',
+          name: "Wikipedia — 2025 Czech parliamentary election",
+          url: "https://en.wikipedia.org/wiki/2025_Czech_parliamentary_election",
+          accessedOn: '2026-12-25',
+          note: "Liste du SPD, qui accueillait des candidats de Trikolora, de PRO et de Svobodní.",
         },
       },
       {
@@ -4600,10 +4638,10 @@ export const parties: Party[] = [
         totalSeats: 300,
         votePercent: 3.7,
         source: {
-          name: 'IPU Parline — Greece Hellenic Parliament June 2023 Election',
-          url: 'https://data.ipu.org/parliament/GR/GR-LC01/election/GR-LC01-E20230625/',
-          accessedOn: '2026-09-09',
-          note: "Première entrée au Parlement, un an après sa fondation.",
+          name: "Wikipedia — June 2023 Greek parliamentary election",
+          url: "https://en.wikipedia.org/wiki/June_2023_Greek_parliamentary_election",
+          accessedOn: '2026-12-25',
+          note: "Première entrée au Parlement, quatre ans après sa fondation.",
         },
       },
       {
@@ -4812,10 +4850,10 @@ export const parties: Party[] = [
         totalSeats: 331,
         votePercent: 18.01,
         source: {
-          name: 'IPU Parline — Romania Chamber of Deputies December 2024 Election',
-          url: 'https://data.ipu.org/parliament/RO/RO-LC01/election/RO-LC01-E20241201/',
-          accessedOn: '2026-09-09',
-          note: "Deuxième force politique du pays, avec un gain de 30 sièges par rapport à 2020 ; a également remporté 28 sièges sur 136 au Sénat.",
+          name: "Wikipedia — 2024 Romanian parliamentary election",
+          url: "https://en.wikipedia.org/wiki/2024_Romanian_parliamentary_election",
+          accessedOn: '2026-12-25',
+          note: "Deuxième parti du pays, avec 30 sièges de plus qu'en 2020 ; il obtient aussi 28 des 134 sièges pourvus au Sénat.",
         },
       },
       {
@@ -4948,10 +4986,10 @@ export const parties: Party[] = [
         totalSeats: 331,
         votePercent: 7.36,
         source: {
-          name: 'RFE/RL',
-          url: 'https://www.rferl.org/a/sosoaca-romania-far-right-presidential-election/33209702.html',
-          accessedOn: '2026-09-09',
-          note: "Entrée au Parlement pour la première fois ; a également remporté 12 sièges sur 136 au Sénat le même jour.",
+          name: "Wikipedia — 2024 Romanian parliamentary election",
+          url: "https://en.wikipedia.org/wiki/2024_Romanian_parliamentary_election",
+          accessedOn: '2026-12-25',
+          note: "Premiers sièges gagnés par le parti à des élections législatives ; il obtient aussi 12 des 134 sièges pourvus au Sénat.",
         },
       },
       {
@@ -5260,12 +5298,12 @@ export const parties: Party[] = [
         date: '2022-11-01',
         seats: 14,
         totalSeats: 179,
-        votePercent: 8.08,
+        votePercent: 8.12,
         source: {
-          name: 'Wikipedia — 2022 Danish general election',
-          url: 'https://en.wikipedia.org/wiki/2022_Danish_general_election',
-          accessedOn: '2026-09-09',
-          note: 'Premier scrutin du parti, fondé quelques mois plus tôt la même année.',
+          name: "Wikipedia — 2022 Danish general election",
+          url: "https://en.wikipedia.org/wiki/2022_Danish_general_election",
+          accessedOn: '2026-12-25',
+          note: "Premier scrutin du parti, fondé quelques mois plus tôt la même année.",
         },
       },
       {
@@ -5528,7 +5566,7 @@ export const parties: Party[] = [
     positioning: 'National-populiste, droite radicale',
     electoralStatus: 'opposition',
     electoralStatusDetail:
-      "Sept parlementaires fédéraux. Au Sénat, cinq sièges sur 76 : quatre issus des élections de 2022 et 2025, dont celui de Pauline Hanson, et celui de Leah Blyth, sénatrice venue du Parti libéral en novembre 2026. À la Chambre des représentants, deux députés : Barnaby Joyce, ancien vice-Premier ministre, passé des Nationals à One Nation le 8 décembre 2025, et David Farley, vainqueur de l'élection partielle de Farrer le 9 mai 2026, premier député élu sous l'étiquette du parti à la chambre basse. En 2026, le parti est aussi arrivé deuxième à l'élection partielle de Nepean (Victoria, 2 mai) et a devancé les Libéraux en voix en Australie-Méridionale (21 mars), une première dans cet État. Il reste dans l'opposition au gouvernement travailliste d'Anthony Albanese.",
+      "Sept parlementaires fédéraux. Au Sénat, cinq sièges sur 76 : quatre issus des élections de 2022 et 2025, dont celui de Pauline Hanson, et celui de Leah Blyth, sénatrice venue du Parti libéral en novembre 2026. À la Chambre des représentants, deux députés : Barnaby Joyce, ancien vice-Premier ministre, passé des Nationals à One Nation le 8 décembre 2025, et David Farley, vainqueur de l'élection partielle de Farrer le 9 mai 2026, premier député élu sous l'étiquette du parti à la chambre basse. En 2026, le parti a aussi devancé les Libéraux en voix en Australie-Méridionale (21 mars), une première dans cet État, puis gagné deux sièges à l'Assemblée législative et neuf au Conseil législatif du Victoria (28 novembre). Il reste dans l'opposition au gouvernement travailliste d'Anthony Albanese.",
     electoralStatusSource: {
       name: "Parlement australien — composition du Sénat",
       url: "https://www.aph.gov.au/Senators_and_Members/Senators/Senate_composition",
@@ -5602,6 +5640,21 @@ export const parties: Party[] = [
       },
     },
     electoralHistory: [
+      {
+        label: "Élection générale du Victoria 2026",
+        chamber: "Assemblée législative du Victoria",
+        level: 'regional',
+        date: '2026-11-28',
+        seats: 2,
+        totalSeats: 88,
+        votePercent: 20.47,
+        source: {
+          name: "Wikipedia — 2026 Victorian state election",
+          url: "https://en.wikipedia.org/wiki/2026_Victorian_state_election",
+          accessedOn: '2026-12-25',
+          note: "Élus à Eureka (Paul Ballinger) et à Lara (Steven Spyros). Le parti obtient aussi 9 des 40 sièges du Conseil législatif, avec 21,06 % des voix.",
+        },
+      },
       {
         label: 'Élection partielle fédérale de Farrer 2026',
         chamber: 'Chambre des représentants',
@@ -6002,7 +6055,7 @@ export const parties: Party[] = [
     positioning: 'National-conservateur, droite radicale',
     electoralStatus: 'pouvoir',
     electoralStatusDetail:
-      "Aux élections législatives du 22 mars 2026, le SDS arrive deuxième de très peu (28 sièges, 28,21% des voix) derrière le mouvement Svoboda de Robert Golob (29 sièges, 28,55%). N'ayant pas réussi à former de gouvernement, Svoboda cède la place : Janez Janša est élu Premier ministre le 22 mai 2026 par l'Assemblée nationale (51 voix), à la tête d'une coalition SDS-Demokrati-NSi-SLS-Fokus (2026-2030). Son équipe ministérielle a été confirmée le 4 juin 2026. La coalition, qui détient 44 sièges sur 90, dépend d'un soutien extérieur, notamment celui du parti Resni.ca.",
+      "Aux élections législatives du 22 mars 2026, le SDS arrive deuxième de très peu (28 sièges, 27,88 % des voix) derrière le mouvement Svoboda de Robert Golob (29 sièges, 28,66 %). N'ayant pas réussi à former de gouvernement, Svoboda cède la place : Janez Janša est élu Premier ministre le 22 mai 2026 par l'Assemblée nationale (51 voix), à la tête d'une coalition SDS-Demokrati-NSi-SLS-Fokus (2026-2030). Son équipe ministérielle a été confirmée le 4 juin 2026. La coalition, qui détient 44 sièges sur 90, dépend d'un soutien extérieur, notamment celui du parti Resni.ca.",
     electoralStatusSource: {
       name: "Wikipedia — 16th Government of Slovenia",
       url: "https://en.wikipedia.org/wiki/16th_Government_of_Slovenia",
@@ -6010,9 +6063,9 @@ export const parties: Party[] = [
     },
     electoralStatusMoreSources: [
       {
-        name: "STA (Agence de presse slovène)",
-        url: "https://www.sta.si/v-srediscu/vlada2026",
-        accessedOn: '2026-09-07',
+        name: "Wikipedia — 2026 Slovenian parliamentary election",
+        url: "https://en.wikipedia.org/wiki/2026_Slovenian_parliamentary_election",
+        accessedOn: '2026-12-25',
       },
     ],
     currentSeats: [
@@ -6062,11 +6115,11 @@ export const parties: Party[] = [
         date: '2026-03-22',
         seats: 28,
         totalSeats: 90,
-        votePercent: 28.21,
+        votePercent: 27.88,
         source: {
-          name: 'STA (Agence de presse slovène)',
-          url: 'https://www.sta.si/v-srediscu/vlada2026',
-          accessedOn: '2026-09-09',
+          name: "Wikipedia — 2026 Slovenian parliamentary election",
+          url: "https://en.wikipedia.org/wiki/2026_Slovenian_parliamentary_election",
+          accessedOn: '2026-12-25',
         },
       },
       {
@@ -6531,10 +6584,10 @@ export const parties: Party[] = [
         totalSeats: 100,
         votePercent: 9.4,
         source: {
-          name: 'Wikipedia — 2022 Latvian parliamentary election',
-          url: 'https://en.wikipedia.org/wiki/2022_Latvian_parliamentary_election',
-          accessedOn: '2026-09-09',
-          note: 'Score quasiment stable par rapport à 2018 ; entré dans la coalition gouvernementale de Krišjānis Kariņš après ce scrutin.',
+          name: "Wikipedia — 2022 Latvian parliamentary election",
+          url: "https://en.wikipedia.org/wiki/2022_Latvian_parliamentary_election",
+          accessedOn: '2026-12-25',
+          note: "13 sièges, comme en 2018, avec une part de voix en recul (environ 11 % en 2018) ; entré dans la coalition gouvernementale de Krišjānis Kariņš après ce scrutin.",
         },
       },
       {
@@ -6735,10 +6788,10 @@ export const parties: Party[] = [
         totalSeats: 56,
         votePercent: 10.9,
         source: {
-          name: 'Elections Stats — résultats Chypre 2026',
-          url: 'https://x.com/ElectionsStats/status/2058601894902124607',
-          accessedOn: '2026-09-09',
-          note: "Plus forte progression de ce scrutin (+4 points), faisant d'ELAM la troisième force du pays.",
+          name: "Wikipedia — 2026 Cypriot legislative election",
+          url: "https://en.wikipedia.org/wiki/2026_Cypriot_legislative_election",
+          accessedOn: '2026-12-25',
+          note: "De 4 à 8 sièges. Troisième parti en voix, à égalité de sièges avec DIKO (8).",
         },
       },
       {

@@ -197,6 +197,8 @@ export interface Election {
    */
   seatsContested?: number;
   source: Source;
+  /** What followed the vote (a government, a recount), when another page says it. */
+  moreSources?: Source[];
 }
 
 export type LegislationLevel = 'national' | 'EU';

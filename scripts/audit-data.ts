@@ -232,6 +232,7 @@ for (const e of elections) {
   // present the whole chamber as up for election.
   if (e.level === 'partial' && e.seatsContested == null) err(w, 'élection partielle sans seatsContested');
   checkSource(w, e.source, e.status === 'resultat_connu' ? 'warn' : 'ok');
+  for (const s of e.moreSources ?? []) checkSource(`${w} / moreSources`, s);
 }
 
 // Elections and party fiches must agree on the size of the body being elected —

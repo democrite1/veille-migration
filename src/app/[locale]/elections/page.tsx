@@ -188,7 +188,9 @@ function ElectionsPageInner({
                 ))}
               </div>
               <aside className="atlas-notes self-start lg:border-t-0 lg:pt-0">
-                <SourceCite source={e.source} />
+                {[e.source, ...(e.moreSources ?? [])].map((s) => (
+                  <SourceCite key={s.url} source={s} />
+                ))}
               </aside>
             </li>
           ))}

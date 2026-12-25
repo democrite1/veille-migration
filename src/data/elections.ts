@@ -288,14 +288,21 @@ export const elections: Election[] = [
     date: '2026-11-29',
     status: 'resultat_connu',
     result:
-      "Élections anticipées, convoquées par Pedro Sánchez après le rejet de son plan pour le logement par le PP, Vox et Junts en octobre 2026. Le PP d'Alberto Núñez Feijóo arrive en tête (33,0 %, 134 sièges avec l'UPN), devant le PSOE (28,9 %, 117 sièges). Vox obtient 16,1 % des voix, son meilleur pourcentage à des élections générales, et 52 sièges (+19), autant qu'en novembre 2019. Se Acabó La Fiesta (1,6 %) n'obtient aucun siège. Le PP et Vox détiennent ensemble la majorité absolue (186 sièges sur 350). Pedro Sánchez a reconnu sa défaite ; le PP et Vox négocient un gouvernement de coalition, Vox conditionnant sa participation à un accord programmatique. Les nouvelles Cortes se réunissent le 23 décembre 2026.",
+      "Élections anticipées, convoquées par Pedro Sánchez après le rejet de son plan pour le logement par le PP, Vox et Junts en octobre 2026. Le PP d'Alberto Núñez Feijóo arrive en tête (33,0 %, 134 sièges avec l'UPN), devant le PSOE (28,9 %, 117 sièges). Vox obtient 16,1 % des voix, son meilleur pourcentage à des élections générales, et 52 sièges (+19), autant qu'en novembre 2019. Se Acabó La Fiesta (1,6 %) n'obtient aucun siège. Le PP et Vox détiennent ensemble la majorité absolue (186 sièges sur 350). Pedro Sánchez a reconnu sa défaite. Les nouvelles Cortes siègent depuis le 23 décembre 2026 ; la veille, Vox a garanti ses voix pour l'investiture d'Alberto Núñez Feijóo, même sans accord entre les deux partis avant les consultations du roi, prévues les 28 et 29 décembre. L'entrée de Vox au gouvernement n'est pas tranchée.",
     totalSeats: 350,
     source: {
       name: "Wikipedia — 2026 Spanish general election",
       url: "https://en.wikipedia.org/wiki/2026_Spanish_general_election",
-      accessedOn: '2026-12-15',
+      accessedOn: '2026-12-25',
       note: "Résultats provisoires du dépouillement (99,99 % des bureaux) publiés par le ministère de l'Intérieur dans la nuit du 29 au 30 novembre, tels que repris par Wikipedia. Le site officiel des résultats refuse les accès automatisés et n'a pas pu être consulté directement.",
     },
+    moreSources: [
+      {
+        name: "Diari Més — Abascal garantiza la investidura de Feijóo aunque no haya acuerdo antes de la ronda de Felipe VI",
+        url: 'https://www.diarimes.com/es/actualidad/espana/261222/abascal-garantiza-investidura-feijoo-haya-acuerdo-ronda-felipe-vi_248092.html',
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     id: 'bg-presidentielle-2026',
@@ -325,12 +332,12 @@ export const elections: Election[] = [
     date: '2026-09-20',
     status: 'resultat_connu',
     result:
-      "L'AfD arrive en tête avec 38,2 % des voix et 32 sièges sur 71, devant le SPD de la ministre-présidente sortante Manuela Schwesig (35,5 %, 29 sièges). La CDU, à 4,9 %, échoue pour la première fois à franchir le seuil de 5 % dans un Land ; le BSW aussi (4,8 %). Tous les autres partis excluant de gouverner avec l'AfD, seule une coalition SPD-Linke-Verts (39 sièges) est envisageable. Participation : 78,0 %.",
+      "L'AfD arrive en tête avec 38,2 % des voix et 32 sièges sur 71, devant le SPD de la ministre-présidente sortante Manuela Schwesig (35,5 %, 29 sièges). La CDU, à 4,9 %, échoue pour la première fois à franchir le seuil de 5 % dans un Land ; le BSW aussi (4,8 %). Participation : 78,0 %. Tous les autres partis ayant exclu de gouverner avec l'AfD, le SPD, Die Linke et les Verts (39 sièges) forment une coalition ; Manuela Schwesig a été réélue ministre-présidente le 16 novembre 2026.",
     totalSeats: 71,
     source: {
       name: "Wikipedia — Landtagswahl in Mecklenburg-Vorpommern 2026",
       url: 'https://de.wikipedia.org/wiki/Landtagswahl_in_Mecklenburg-Vorpommern_2026',
-      accessedOn: '2026-10-05',
+      accessedOn: '2026-12-25',
     },
   },
   {
@@ -343,13 +350,20 @@ export const elections: Election[] = [
     date: '2026-09-20',
     status: 'resultat_connu',
     result:
-      "Die Linke arrive en tête (25,7 %, 47 sièges), devant la CDU (18,8 %, 34 sièges) et l'AfD (16,3 %, 29 sièges sur 158). Le BSW (4,7 %) n'entre pas au Parlement. Participation : 74,2 %, la plus élevée depuis 1990.",
-    totalSeats: 158,
+      "Die Linke arrive en tête (25,7 %, 45 sièges sur 153), devant la CDU (18,8 %, 33 sièges) et l'AfD (16,3 %, 29 sièges). Le BSW (4,7 %) n'entre pas au Parlement. Participation : 74,2 %.",
+    totalSeats: 153,
     source: {
       name: "Wikipedia — Wahl zum Abgeordnetenhaus von Berlin 2026",
       url: 'https://de.wikipedia.org/wiki/Wahl_zum_Abgeordnetenhaus_von_Berlin_2026',
-      accessedOn: '2026-10-05',
+      accessedOn: '2026-12-25',
     },
+    moreSources: [
+      {
+        name: "Abgeordnetenhaus Berlin — Fraktionen",
+        url: 'https://www.parlament-berlin.de/das-parlament/fraktionen',
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     id: 'de-landtagswahl-rheinland-pfalz-2026',
@@ -397,13 +411,20 @@ export const elections: Election[] = [
     date: '2026-05-17',
     status: 'resultat_connu',
     result:
-      "Vox obtient 13,8% et 15 sièges sur 109. Le PP de Juanma Moreno conserve la présidence de la région mais perd sa majorité absolue et dépend désormais de Vox pour gouverner.",
+      "Vox obtient 13,8 % et 15 sièges sur 109. Le PP de Juanma Moreno perd sa majorité absolue mais conserve la présidence de la région : réinvesti le 2 juillet 2026 avec les voix de Vox, Juanma Moreno dirige depuis le 9 juillet une coalition des deux partis.",
     totalSeats: 109,
     source: {
       name: 'Wikipedia — 2026 Andalusian regional election',
       url: 'https://en.wikipedia.org/wiki/2026_Andalusian_regional_election',
-      accessedOn: '2026-09-15',
+      accessedOn: '2026-12-25',
     },
+    moreSources: [
+      {
+        name: "Wikipedia — Third government of Juanma Moreno",
+        url: 'https://en.wikipedia.org/wiki/Third_government_of_Juanma_Moreno',
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     id: 'es-elecciones-castilla-y-leon-2026',
@@ -415,13 +436,20 @@ export const elections: Election[] = [
     date: '2026-03-15',
     status: 'resultat_connu',
     result:
-      "Vox obtient 18,9% et 14 sièges sur 82 (237 100 voix), en hausse d'un siège et de 1,3 point par rapport à 2022. Le PP arrive en tête avec 33 sièges et le PSOE en obtient 30 : la majorité absolue étant à 42, le PP se retrouve de nouveau dépendant de Vox pour gouverner, deux ans après la rupture de leur pacte régional en juillet 2024.",
+      "Vox obtient 18,9 % et 14 sièges sur 82 (237 100 voix), en hausse d'un siège et de 1,3 point par rapport à 2022. Le PP arrive en tête avec 33 sièges et le PSOE en obtient 30 ; la majorité absolue est à 42. Réinvesti le 9 juin 2026 avec les voix de Vox, Alfonso Fernández Mañueco (PP) dirige depuis le 15 juin une coalition des deux partis, près de deux ans après la rupture de la précédente, en juillet 2024.",
     totalSeats: 82,
     source: {
       name: 'Wikipedia — 2026 Castilian-Leonese regional election',
       url: 'https://en.wikipedia.org/wiki/2026_Castilian-Leonese_regional_election',
-      accessedOn: '2026-09-15',
+      accessedOn: '2026-12-25',
     },
+    moreSources: [
+      {
+        name: "Wikipedia — Third government of Alfonso Fernández Mañueco",
+        url: 'https://en.wikipedia.org/wiki/Third_government_of_Alfonso_Fern%C3%A1ndez_Ma%C3%B1ueco',
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     id: 'es-elecciones-aragon-2026',
@@ -433,13 +461,20 @@ export const elections: Election[] = [
     date: '2026-02-08',
     status: 'resultat_connu',
     result:
-      'Vox obtient 17,85% et 14 sièges sur 67, premier des quatre scrutins régionaux espagnols de la séquence 2025-2026.',
+      "Vox obtient 17,85 % et 14 sièges sur 67, au deuxième des quatre scrutins régionaux espagnols de 2025-2026, après celui d'Estrémadure. Réinvesti le 29 avril 2026 avec les voix de Vox, Jorge Azcón (PP) dirige depuis le 4 mai une coalition des deux partis.",
     totalSeats: 67,
     source: {
       name: 'Wikipedia — 2026 Aragonese regional election',
       url: 'https://en.wikipedia.org/wiki/2026_Aragonese_regional_election',
-      accessedOn: '2026-09-15',
+      accessedOn: '2026-12-25',
     },
+    moreSources: [
+      {
+        name: "Wikipedia — Second government of Jorge Azcón",
+        url: 'https://en.wikipedia.org/wiki/Second_government_of_Jorge_Azc%C3%B3n',
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     id: 'nl-gemeenteraadsverkiezingen-2026',
@@ -451,12 +486,54 @@ export const elections: Election[] = [
     date: '2026-03-18',
     status: 'resultat_connu',
     result:
-      "Scrutin organisé dans 340 des 342 communes. Le Forum voor Democratie quadruple son nombre de voix et remporte 299 sièges dans 104 communes — dont la première place à Velsen et à Epe — tout en n'entrant dans aucun exécutif municipal. Le PVV, dépourvu de maillage local, n'a présenté de listes que dans une minorité de communes.",
+      "Scrutin organisé dans 340 des 342 communes ; participation : 53,75 %. Le Forum voor Democratie obtient 4,03 % des voix et 299 sièges, contre 55 avant le scrutin, et arrive en tête à Velsen et à Epe. Le PVV, présent dans une quarantaine de communes, obtient 1,21 % des voix et 101 sièges.",
     source: {
-      name: 'Wikipedia — 2026 Dutch municipal elections',
-      url: 'https://en.wikipedia.org/wiki/2026_Dutch_municipal_elections',
-      accessedOn: '2026-09-15',
+      name: "Wikipedia — Nederlandse gemeenteraadsverkiezingen 2026",
+      url: 'https://nl.wikipedia.org/wiki/Nederlandse_gemeenteraadsverkiezingen_2026',
+      accessedOn: '2026-12-25',
     },
+    moreSources: [
+      {
+        name: "StukRoodVlees — Waarom deed Forum het zo goed bij de Raadsverkiezingen?",
+        url: 'https://stukroodvlees.nl/waarom-deed-forum-het-zo-goed-bij-de-raadsverkiezingen/',
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "NH Nieuws — PVV doet niet mee aan gemeenteraadsverkiezingen in Zandvoort en Velsen",
+        url: 'https://www.nhnieuws.nl/nieuws/354928/pvv-doet-niet-mee-aan-gemeenteraadsverkiezingen-in-zandvoort-en-velsen',
+        accessedOn: '2026-12-25',
+      },
+    ],
+  },
+  {
+    id: 'au-victoria-2026',
+    countryCode: 'AU',
+    level: 'regional',
+    scopeName: "Victorian state election (élection générale du Victoria)",
+    mandateDuration: "4 ans",
+    powers: "Renouvellement des deux chambres de l'État : l'Assemblée législative, dont la majorité désigne le Premier ministre d'État, et le Conseil législatif.",
+    date: '2026-11-28',
+    status: 'resultat_connu',
+    result:
+      "La coalition des libéraux et des nationaux, conduite par Jess Wilson, l'emporte avec 35,28 % des voix et 74 sièges sur 88 ; elle succède aux travaillistes, qui n'ont plus que 3 sièges (17,93 %) ; les Verts en ont 9 (15,03 %). One Nation obtient 20,47 % des voix et deux sièges à l'Assemblée législative (Eureka et Lara), ainsi que 9 des 40 sièges du Conseil législatif.",
+    totalSeats: 88,
+    source: {
+      name: "Wikipedia — 2026 Victorian state election",
+      url: 'https://en.wikipedia.org/wiki/2026_Victorian_state_election',
+      accessedOn: '2026-12-25',
+    },
+    moreSources: [
+      {
+        name: "ABC News — Victorian Election 2026 Live Results",
+        url: 'https://www.abc.net.au/news/elections/vic/2026/results',
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "The Nightly — Labor loses third-party status as upper house confirmed",
+        url: 'https://thenightly.com.au/australia/victoria/labor-loses-third-party-status-as-upper-house-confirmed-c-23311379',
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     id: 'au-south-australia-2026',
@@ -471,9 +548,9 @@ export const elections: Election[] = [
       "Large victoire travailliste ; à droite, One Nation obtient 22,9% et 4 sièges sur 47, devançant les Libéraux en voix pour la première fois dans cet État. Meilleur résultat du parti à une élection d'État ou fédérale depuis le Queensland en 1998. Il gagne également 3 sièges au Conseil législatif.",
     totalSeats: 47,
     source: {
-      name: 'The Conversation — Labor easily wins South Australian election with One Nation beating Liberals into second',
-      url: 'https://theconversation.com/labor-easily-wins-south-australian-election-with-one-nation-beating-liberals-into-second-on-primary-votes-278423',
-      accessedOn: '2026-09-15',
+      name: "Wikipedia — 2026 South Australian state election",
+      url: 'https://en.wikipedia.org/wiki/2026_South_Australian_state_election',
+      accessedOn: '2026-12-25',
     },
   },
   {
@@ -486,14 +563,13 @@ export const elections: Election[] = [
     date: '2026-05-09',
     status: 'resultat_connu',
     result:
-      'Première victoire de One Nation dans une circonscription de la Chambre des représentants : David Farley devient le premier député du parti directement élu à la chambre basse fédérale, les précédents y étant arrivés par défection.',
+      "Première victoire de One Nation dans une circonscription de la Chambre des représentants : David Farley (39,5 % des voix au premier décompte, 57,5 % après répartition des préférences) devient le premier député du parti directement élu à la chambre basse fédérale, les précédents y étant arrivés par défection.",
     totalSeats: 150,
     seatsContested: 1,
     source: {
-      name: 'The Conversation',
-      url: 'https://theconversation.com/labor-easily-wins-south-australian-election-with-one-nation-beating-liberals-into-second-on-primary-votes-278423',
-      accessedOn: '2026-09-15',
-      note: 'Résultat détaillé documenté sur la fiche du parti One Nation.',
+      name: "Wikipedia — 2026 Farrer by-election",
+      url: 'https://en.wikipedia.org/wiki/2026_Farrer_by-election',
+      accessedOn: '2026-12-25',
     },
   },
   {
@@ -506,12 +582,19 @@ export const elections: Election[] = [
     date: '2026-05-16',
     status: 'resultat_connu',
     result:
-      "Le Miðflokkurinn entre pour la première fois au conseil municipal de Reykjavik avec 11,36% et 3 sièges sur 23, après un score nul en 2022.",
+      "Le Miðflokkurinn obtient 11,36 % des voix et 3 sièges sur 23 au conseil municipal de Reykjavik, où il avait eu un siège en 2018 et aucun en 2022.",
     source: {
-      name: 'Iceland Review — Major changes ahead for Reykjavik City Council',
-      url: 'https://www.icelandreview.com/news/major-changes-ahead-for-reykjavik-city-council-after-election-results/',
-      accessedOn: '2026-09-15',
+      name: "Wikipedia — 2026 Reykjavík City Council election",
+      url: 'https://en.wikipedia.org/wiki/2026_Reykjav%C3%ADk_City_Council_election',
+      accessedOn: '2026-12-25',
     },
+    moreSources: [
+      {
+        name: "Wikipedia — Reykjavík City Council",
+        url: 'https://en.wikipedia.org/wiki/Reykjav%C3%ADk_City_Council',
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     id: 'gb-greater-manchester-mayoral-by-election-2026',
@@ -604,9 +687,9 @@ export const elections: Election[] = [
     result:
       "Premier tour le 18 janvier : António José Seguro (PS) 31,1%, André Ventura (Chega) 23,5% — première qualification de l'extrême droite portugaise pour un second tour présidentiel. Second tour le 8 février : Seguro l'emporte avec 66,84% contre 33,16% à Ventura, devenant le candidat le plus voté de l'histoire électorale du pays. Deuxième second tour présidentiel seulement depuis 1976.",
     source: {
-      name: 'Al Jazeera — Portugal votes in first presidential run-off in 40 years',
-      url: 'https://www.aljazeera.com/news/2026/2/8/polls-open-in-second-round-of-portugal-presidential-election',
-      accessedOn: '2026-09-13',
+      name: "Wikipedia — 2026 Portuguese presidential election",
+      url: 'https://en.wikipedia.org/wiki/2026_Portuguese_presidential_election',
+      accessedOn: '2026-12-25',
     },
   },
   {
@@ -620,13 +703,25 @@ export const elections: Election[] = [
     date: '2026-09-06',
     status: 'resultat_connu',
     result:
-      "Meilleur score de l'AfD dans un scrutin régional allemand : 43,8 % et 39 sièges sur 83, loin devant la CDU (17,2 %). Le BSW obtient 5,3 % ; AfD et BSW totaliseraient 44 sièges, soit la majorité absolue.",
+      "Meilleur score de l'AfD dans un scrutin régional allemand : 43,8 % et 39 sièges sur 83, loin devant la CDU (17,2 %, 15 sièges). Le BSW obtient 5,3 % et 5 sièges ; les deux partis totalisent 44 sièges, soit la majorité absolue, sans avoir formé de coalition. Ulrich Siegmund (AfD) a été élu ministre-président le 8 décembre 2026 : son gouvernement minoritaire est le premier que le parti dirige dans un Land.",
     totalSeats: 83,
     source: {
-      name: "ZDFheute — Wahl in Sachsen-Anhalt : AfD liegt klar vor CDU",
-      url: 'https://www.zdfheute.de/politik/deutschland/landtagswahl-sachsen-anhalt-wahlergebnisse-cdu-afd-schulze-siegmund-100.html',
-      accessedOn: '2026-10-20',
+      name: "Wikipedia — Landtagswahl in Sachsen-Anhalt 2026",
+      url: 'https://de.wikipedia.org/wiki/Landtagswahl_in_Sachsen-Anhalt_2026',
+      accessedOn: '2026-12-25',
     },
+    moreSources: [
+      {
+        name: "Wikipédia — Kabinett Siegmund",
+        url: 'https://de.wikipedia.org/wiki/Kabinett_Siegmund',
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "The Guardian — Far-right politician elected as German state premier for first time since 1945",
+        url: 'https://www.theguardian.com/world/2026/dec/08/far-right-afd-ulrich-siegmund-elected-germany-saxony-anhalt',
+        accessedOn: '2026-12-23',
+      },
+    ],
   },
   {
     id: 'us-midterms-2026',
@@ -657,13 +752,20 @@ export const elections: Election[] = [
     date: '2026-10-03',
     status: 'resultat_connu',
     result:
-      "La Liste unie (Apvienotais saraksts) arrive largement en tête avec 35 % des voix et 42 sièges sur 100, sans majorité. Suivent Latvija pirmajā vietā (17 sièges), l'alliance Pouvoir souverain (15), Nacionālā apvienība (10), les Progressistes (9) et Nouvelle Unité (7). La coalition la plus probable réunirait la Liste unie, Nacionālā apvienība et Nouvelle Unité (59 sièges). Résultats préliminaires, à 99,9 % des bulletins dépouillés.",
+      "La Liste unie (Apvienotais saraksts) arrive largement en tête avec 35,76 % des voix et 41 sièges sur 100, sans majorité. Suivent Latvija pirmajā vietā (13,25 %, 17 sièges), l'alliance Pouvoir souverain (11,87 %, 15 sièges), Nacionālā apvienība (9,02 %, 10 sièges), les Progressistes (7,98 %, 10 sièges) et Nouvelle Unité (6,45 %, 7 sièges). Participation : 51,79 %. La Liste unie et Nacionālā apvienība, qui réunissent 51 sièges, gouvernent ensemble depuis le 17 novembre 2026, sous la direction d'Andris Kulbergs.",
     totalSeats: 100,
     source: {
-      name: "LSM — The votes are in: United List handed massive mandate by Latvian voters",
-      url: 'https://eng.lsm.lv/article/politics/election/04.10.2026-the-votes-are-in-united-list-handed-massive-mandate-by-latvian-voters.a666044/',
-      accessedOn: '2026-10-05',
+      name: "Wikipedia — 2026 Latvian parliamentary election",
+      url: 'https://en.wikipedia.org/wiki/2026_Latvian_parliamentary_election',
+      accessedOn: '2026-12-25',
     },
+    moreSources: [
+      {
+        name: "Wikipedia — Second Kulbergs cabinet",
+        url: 'https://en.wikipedia.org/wiki/Second_Kulbergs_cabinet',
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     id: 'cz-senatni-volby-2026',
@@ -696,12 +798,12 @@ export const elections: Election[] = [
     date: '2026-05-07',
     status: 'resultat_connu',
     result:
-      "Reform UK devient la deuxième force du pays avec 34 sièges (29,3%) sur un Senedd élargi à 96 sièges pour ce scrutin, juste derrière Plaid Cymru (43 sièges). Le Labour gallois, au pouvoir sans interruption depuis la dévolution, tombe à 9 sièges.",
+      "Reform UK devient la deuxième force du pays avec 34 sièges (29,3 %) sur un Senedd élargi à 96 sièges pour ce scrutin, derrière Plaid Cymru (43 sièges). Le Labour gallois, au pouvoir sans interruption depuis la dévolution, tombe à 9 sièges.",
     totalSeats: 96,
     source: {
-      name: 'Swansea Bay News',
-      url: 'https://swanseabaynews.com/senedd-election-2026-plaid-cymru-largest-party-reform-uk-historic-breakthrough-welsh-labour-reduced-to-nine-seats-the-new-political-map-of-wales/',
-      accessedOn: '2026-09-10',
+      name: "Wikipedia — 2026 Senedd election",
+      url: 'https://en.wikipedia.org/wiki/2026_Senedd_election',
+      accessedOn: '2026-12-25',
     },
   },
   {
@@ -715,12 +817,12 @@ export const elections: Election[] = [
     date: '2026-05-07',
     status: 'resultat_connu',
     result:
-      "Première entrée de Reform UK au Parlement écossais : 17 sièges (18-19% des voix selon le mode de scrutin), à égalité avec le Labour pour la deuxième place. Le SNP reste le premier parti (58 sièges) mais sans majorité absolue.",
+      "Reform UK gagne ses premiers sièges à une élection du Parlement écossais : 17 sur 129, avec 15,8 % des voix dans les circonscriptions et 16,6 % sur les listes régionales, à égalité avec le Labour pour la deuxième place. Le SNP reste le premier parti (58 sièges), sans majorité absolue (65).",
     totalSeats: 129,
     source: {
-      name: 'YouGov — How Scotland voted at the 2026 Holyrood election',
-      url: 'https://yougov.com/en-gb/articles/54908-how-scotland-voted-in-the-2026-holyrood-election',
-      accessedOn: '2026-09-10',
+      name: "Wikipedia — 2026 Scottish Parliament election",
+      url: 'https://en.wikipedia.org/wiki/2026_Scottish_Parliament_election',
+      accessedOn: '2026-12-25',
     },
   },
   {
@@ -734,12 +836,19 @@ export const elections: Election[] = [
     date: '2026-03-15',
     status: 'resultat_connu',
     result:
-      "1er/2e tour (15 et 22 mars 2026) : le RN passe de 17 à 62 communes dirigées, dont Nice (avec son allié Éric Ciotti, seule ville de plus de 200 000 habitants gagnée par l'extrême droite), Carcassonne, Castres, Agde. Défaites à Toulon, Marseille et Nîmes.",
+      "Deux tours, les 15 et 22 mars 2026. Le RN et ses alliés de l'UDR remportent 74 mairies, dont 31 dès le premier tour ; le RN en détenait 22 avant le scrutin. Éric Ciotti (UDR) l'emporte à Nice, Christophe Barthès (RN) à Carcassonne et Aurélien Lopez-Liguori (RN) à Agde ; le RN échoue à Toulon et à Marseille. Les décomptes varient selon la façon de classer les listes sans étiquette : d'après les chiffres du ministère de l'Intérieur, l'AFP relève pour le RN et ses alliés 55 communes de plus de 3 500 habitants et 3 006 conseillers municipaux.",
     source: {
-      name: 'Vert / Sciences Po Cevipof',
-      url: 'https://vert.eco/chaleurs-actuelles/resultats-des-elections-municipales-2026-le-rassemblement-national-espere-lemporter-a-nice-toulon-marseille-et-carcassonne/',
-      accessedOn: '2026-08-18',
+      name: "Wikipédia — Élections municipales françaises de 2026",
+      url: 'https://fr.wikipedia.org/wiki/%C3%89lections_municipales_fran%C3%A7aises_de_2026',
+      accessedOn: '2026-12-25',
     },
+    moreSources: [
+      {
+        name: "Public Sénat — Municipales 2026 : le RN a « suffisamment de forces vives pour espérer pouvoir constituer un groupe au Sénat »",
+        url: 'https://www.publicsenat.fr/actualites/politique/municipales-2026-le-rn-a-suffisamment-de-forces-vives-pour-esperer-pouvoir-constituer-un-groupe-au-senat',
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     id: 'fr-legislatives-2029',
@@ -770,11 +879,12 @@ export const elections: Election[] = [
     date: '2025-02-23',
     status: 'resultat_connu',
     result:
-      'CDU/CSU 28,6% (208 sièges), AfD 20,8% (152 sièges, 2e force politique), SPD 16,4% (120 sièges), Grünen 11,6% (85 sièges). Participation 82,5%.',
+      "CDU/CSU 28,5 % (208 sièges), AfD 20,8 % (152 sièges, deuxième force politique), SPD 16,4 % (120 sièges), Verts 11,6 % (85 sièges). Participation : 82,5 %.",
+    totalSeats: 630,
     source: {
-      name: 'Die Bundeswahlleiterin',
-      url: 'https://www.bundeswahlleiterin.de/info/presse/mitteilungen/bundestagswahl-2025/29_25_endgueltiges-ergebnis.html',
-      accessedOn: '2026-08-18',
+      name: "Die Bundeswahlleiterin — Bundestagswahl 2025, Ergebnisse Deutschland",
+      url: 'https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/bund-99.html',
+      accessedOn: '2026-12-25',
     },
   },
   {
@@ -788,12 +898,11 @@ export const elections: Election[] = [
     date: '2026-05-07',
     status: 'resultat_connu',
     result:
-      "Reform UK gagne 1 451 sièges de conseillers — portant son total à 1 453 — et prend le contrôle de 14 councils, sans en détenir aucun auparavant : la plus forte progression jamais enregistrée par un parti hors des deux principaux dans l'histoire des élections locales anglaises. Labour subit les pertes les plus lourdes (−1 496 conseillers, −38 councils) et se classe pour la première fois troisième en part de voix équivalente ; les conservateurs perdent 563 conseillers et 6 councils. Les Verts gagnent 441 sièges, les libéraux-démocrates 155. Soixante-quatre councils se retrouvent sans majorité, soit 23 de plus qu'auparavant.",
+      "Reform UK remporte 1 453 des 5 066 sièges en jeu, soit 1 451 de plus qu'avant le scrutin, et prend le contrôle de 14 councils. Labour subit les pertes les plus lourdes : 1 496 sièges et 38 councils. Les conservateurs perdent 563 sièges et 6 councils ; les libéraux-démocrates gagnent 155 sièges. Les Verts obtiennent 587 sièges et prennent cinq councils. Vingt-trois councils de plus se retrouvent sans majorité. Part des voix projetée à l'échelle nationale par la BBC : Reform UK 26 %, Verts 18 %, Labour et conservateurs 17 % chacun, libéraux-démocrates 16 %.",
     source: {
-      name: 'Wikipedia — 2026 United Kingdom local elections',
+      name: "Wikipedia — 2026 United Kingdom local elections",
       url: 'https://en.wikipedia.org/wiki/2026_United_Kingdom_local_elections',
-      accessedOn: '2026-09-15',
-      note: "Une version antérieure de cette entrée, tirée d'un direct de résultats, annonçait « plus de 1 000 » sièges Reform et « une dizaine » de councils : chiffres de nuit électorale nettement inférieurs au décompte définitif.",
+      accessedOn: '2026-12-25',
     },
   },
   {
@@ -822,14 +931,26 @@ export const elections: Election[] = [
     date: '2026-09-13',
     status: 'resultat_connu',
     result:
-      "Défaite du bloc Tidö de trois sièges (173 contre 176) et premier recul électoral de Sverigedemokraterna depuis son entrée au Riksdag en 2010 : 17,48 % et 62 sièges, contre 20,5 % et 73 sièges en 2022. SD perd sa deuxième place au profit des Modérés (19,85 %, 70 sièges). Les sociaux-démocrates de Magdalena Andersson restent premier parti (28,02 %, 99 sièges). Le 1er avril 2026, les quatre partis du bloc Tidö avaient annoncé qu'en cas de victoire, SD entrerait pour la première fois au gouvernement avec des ministres : le scrutin a écarté cette hypothèse. Ulf Kristersson a annoncé sa démission et Magdalena Andersson a engagé des négociations avec les partis d'opposition. Participation : 84,9 %.",
+      "Défaite du bloc Tidö de trois sièges (173 contre 176) et premier recul électoral de Sverigedemokraterna depuis son entrée au Riksdag en 2010 : 17,48 % et 62 sièges, contre 20,5 % et 73 sièges en 2022. SD perd sa deuxième place au profit des Modérés (19,85 %, 70 sièges). Les sociaux-démocrates de Magdalena Andersson restent premier parti (28,02 %, 99 sièges). Participation : 84,9 %. Le 1er avril 2026, les quatre partis du bloc Tidö avaient annoncé qu'en cas de victoire, SD entrerait pour la première fois au gouvernement avec des ministres. Après le rejet par le Riksdag des candidatures de Magdalena Andersson (15 octobre) et d'Elisabeth Thand Ringqvist (Centre, 3 novembre), Ulf Kristersson a été réélu Premier ministre le 30 novembre, SD s'abstenant. Son gouvernement minoritaire (Modérés, Centre, Chrétiens-démocrates et Libéraux, 136 sièges sur 349) est en fonction depuis le 4 décembre 2026, sans SD.",
     totalSeats: 349,
     source: {
       name: 'Wikipedia — 2026 Swedish general election',
       url: 'https://en.wikipedia.org/wiki/2026_Swedish_general_election',
-      accessedOn: '2026-09-15',
+      accessedOn: '2026-12-25',
       note: "Résultat définitif certifié le 17 septembre 2026.",
     },
+    moreSources: [
+      {
+        name: "Wikipédia — Regeringen Kristersson II",
+        url: 'https://sv.wikipedia.org/wiki/Regeringen_Kristersson_II',
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "Euronews — Swedish MPs elect Ulf Kristersson to second term as prime minister",
+        url: 'https://www.euronews.com/2026/11/30/swedish-lawmakers-elect-ulf-kristersson-to-second-term-as-prime-minister',
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     id: 'hu-legislatives-2026',
@@ -859,11 +980,12 @@ export const elections: Election[] = [
     date: '2025-05-18',
     status: 'resultat_connu',
     result:
-      "L'Alliance Démocratique (AD, centre-droit) remporte 89 sièges (32,7%) sans majorité absolue. Chega double son score et obtient 58 sièges, à égalité avec le Parti socialiste (PS, 23,4%), devenant de facto la deuxième force politique du pays et mettant fin, selon André Ventura, au bipartisme traditionnel PS-PSD.",
+      "L'Alliance démocratique (AD, centre-droit) l'emporte avec 31,8 % des voix et 91 sièges sur 230, sans majorité absolue (116). Chega obtient 22,8 % et 60 sièges, contre 18,1 % et 50 sièges en 2024 : il devance le Parti socialiste en sièges (58) mais pas en voix (22,8 % aussi, avec environ 4 000 voix de plus pour le PS), et devient la deuxième force du Parlement.",
+    totalSeats: 230,
     source: {
-      name: 'Idealista / RTP',
-      url: 'https://www.idealista.pt/news/financas/economia/2025/05/19/69725-ad-vence-legislativas-2025-chega-ganha-terreno-e-ps-sai-derrotado',
-      accessedOn: '2026-09-07',
+      name: "Wikipedia — 2025 Portuguese legislative election",
+      url: 'https://en.wikipedia.org/wiki/2025_Portuguese_legislative_election',
+      accessedOn: '2026-12-25',
     },
   },
   {
@@ -893,11 +1015,12 @@ export const elections: Election[] = [
     date: '2026-03-22',
     status: 'resultat_connu',
     result:
-      "Résultat extrêmement serré : le mouvement Svoboda de Robert Golob arrive en tête avec 29 sièges (28,55% des voix), devant le SDS de Janez Janša avec 28 sièges (28,21%) — un écart d'un seul mandat. Svoboda échoue toutefois à former un gouvernement ; le SDS y parvient en coalition avec Demokrati, NSi, SLS et Fokus, et Janša est élu Premier ministre par l'Assemblée le 22 mai 2026 (51 voix), pour un quatrième mandat.",
+      "Le mouvement Svoboda de Robert Golob arrive en tête avec 28,66 % des voix et 29 sièges sur 90, devant le SDS de Janez Janša (27,88 %, 28 sièges). Svoboda n'ayant pas réussi à former un gouvernement, le SDS y parvient avec Demokrati, NSi, SLS et Fokus ; Janez Janša est élu Premier ministre par l'Assemblée le 22 mai 2026 avec 51 voix, pour un quatrième mandat.",
+    totalSeats: 90,
     source: {
-      name: 'STA (Agence de presse slovène)',
-      url: 'https://www.sta.si/v-srediscu/vlada2026',
-      accessedOn: '2026-09-07',
+      name: "Wikipedia — 2026 Slovenian parliamentary election",
+      url: 'https://en.wikipedia.org/wiki/2026_Slovenian_parliamentary_election',
+      accessedOn: '2026-12-25',
     },
   },
   {
@@ -928,13 +1051,20 @@ export const elections: Election[] = [
     date: '2026-11-07',
     status: 'resultat_connu',
     result:
-      "Résultats officiels déclarés le 27 novembre 2026. Le Parti travailliste arrive en tête des voix de liste (29,88 %, 36 sièges), devant le Parti national (28,35 %, 40 sièges grâce aux circonscriptions). La coalition sortante National–ACT–NZ First obtient 65 sièges sur 130, un de moins que la majorité de 66 ; NZ First passe de 8 à 12 sièges (9,60 %). Le maintien du gouvernement dépend du soutien du Parti Opportunity (7 sièges) ; les négociations étaient en cours au 1er décembre 2026. Participation : 77,2 %.",
+      "Résultats officiels déclarés le 27 novembre 2026. Le Parti travailliste arrive en tête des voix de liste (29,88 %, 36 sièges), devant le Parti national (28,35 %, 40 sièges grâce aux circonscriptions). La coalition sortante National–ACT–NZ First obtient 65 sièges sur 130, un de moins que la majorité de 66 ; NZ First passe de 8 à 12 sièges (9,60 %). Les recomptages demandés par le Parti national dans deux circonscriptions n'ont rien changé (5 décembre). Participation : 77,2 %. Le maintien du gouvernement dépend du soutien du Parti Opportunity (7 sièges) : au 24 décembre 2026, aucun gouvernement n'était formé et les négociations devaient reprendre le 27 décembre.",
     totalSeats: 130,
     source: {
       name: 'Wikipedia — 2026 New Zealand general election',
       url: 'https://en.wikipedia.org/wiki/2026_New_Zealand_general_election',
-      accessedOn: '2026-12-01',
+      accessedOn: '2026-12-25',
     },
+    moreSources: [
+      {
+        name: "1News — No govt by Xmas: Luxon, Seymour say 'important', 'difficult' issues remain",
+        url: 'https://www.1news.co.nz/2026/12/24/no-govt-by-xmas-luxon-seymour-say-important-difficult-issues-remain/',
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     id: 'it-elezioni-generali-2022',
@@ -964,13 +1094,20 @@ export const elections: Election[] = [
     date: '2025-10-29',
     status: 'resultat_connu',
     result:
-      "D66 et le PVV arrivent à égalité de sièges (26 chacun) ; D66 est désigné premier parti sur la base du nombre de voix et forme le cabinet Jetten (D66-VVD-CDA, minoritaire) en février 2026, sans le PVV. JA21 (9 sièges) et le FvD (7 sièges) progressent fortement à droite du PVV.",
+      "D66 (16,94 % des voix) et le PVV (16,66 %) arrivent à égalité avec 26 sièges chacun. D66, premier en voix, forme en février 2026 le cabinet minoritaire Jetten (D66–VVD–CDA), sans le PVV. JA21 passe de 1 à 9 sièges et le FvD de 3 à 7.",
     totalSeats: 150,
     source: {
-      name: 'Kiesraad',
-      url: 'https://www.kiesraad.nl/verkiezingen/tweede-kamer',
-      accessedOn: '2026-09-10',
+      name: "Kiesraad — Verkiezingsuitslagen, Tweede Kamer 29 oktober 2025",
+      url: 'https://www.verkiezingsuitslagen.nl/verkiezingen/detail/TK20251029',
+      accessedOn: '2026-12-25',
     },
+    moreSources: [
+      {
+        name: "Wikipedia — 2025 Dutch general election",
+        url: 'https://en.wikipedia.org/wiki/2025_Dutch_general_election',
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     id: 'at-nationalratswahl-2024',
@@ -1093,9 +1230,9 @@ export const elections: Election[] = [
       "Le Fremskrittspartiet (FrP) réalise son meilleur score à des législatives (47 sièges, 23,8 %) mais le bloc rouge-vert emmené par le Parti travailliste conserve, de justesse, sa majorité. Le FrP reste dans l'opposition.",
     totalSeats: 169,
     source: {
-      name: 'NRK',
-      url: 'https://www.nrk.no/norge/ny-valgstudie_-ideologisk-skifte-mot-hoyre-1.17991477',
-      accessedOn: '2026-09-10',
+      name: "Wikipedia — 2025 Norwegian parliamentary election",
+      url: 'https://en.wikipedia.org/wiki/2025_Norwegian_parliamentary_election',
+      accessedOn: '2026-12-25',
     },
   },
   {
@@ -1108,12 +1245,12 @@ export const elections: Election[] = [
     date: '2024-12-01',
     status: 'resultat_connu',
     result:
-      "Trois partis souverainistes/anti-système — AUR (63 sièges), S.O.S. România (28 sièges) et POT (24 sièges) — totalisent ensemble environ 35% des sièges à la Chambre des députés, un poids presque triplé par rapport à la législature précédente. Le PSD reste la première force mais doit former une coalition élargie.",
+      "Trois partis souverainistes, AUR (63 sièges), S.O.S. România (28) et POT (24), réunissent 115 des 331 sièges de la Chambre des députés (34,7 %) ; en 2020, AUR y était seul, avec 33 sièges. Le PSD reste le premier parti (86 sièges), sans majorité.",
     totalSeats: 331,
     source: {
-      name: 'IPU Parline — Romania Chamber of Deputies December 2024 Election',
-      url: 'https://data.ipu.org/parliament/RO/RO-LC01/election/RO-LC01-E20241201/',
-      accessedOn: '2026-09-10',
+      name: "Wikipedia — 2024 Romanian parliamentary election",
+      url: 'https://en.wikipedia.org/wiki/2024_Romanian_parliamentary_election',
+      accessedOn: '2026-12-25',
     },
   },
   {
@@ -1144,13 +1281,20 @@ export const elections: Election[] = [
     date: '2026-03-24',
     status: 'resultat_connu',
     result:
-      "Scrutin marqué par la fragmentation du paysage anti-immigration danois : le Dansk Folkeparti se redresse fortement (16 sièges, 9,1%), le Danmarksdemokraterne d'Inger Støjberg recule à 10 sièges, et le tout nouveau Borgernes Parti de Lars Boje Mathiesen entre au Parlement dès sa première élection (4 sièges, 2,1%) avant de perdre trois de ses quatre élus par départs dès mai 2026.",
+      "Scrutin marqué par la fragmentation du paysage anti-immigration danois : le Dansk Folkeparti se redresse fortement (16 sièges, 9,1 %), le Danmarksdemokraterne d'Inger Støjberg recule à 10 sièges, et le tout nouveau Borgernes Parti de Lars Boje Mathiesen entre au Parlement dès sa première élection (4 sièges, 2,1 %) avant de perdre trois de ses quatre élus d'ici mai 2026 (une exclusion et deux départs).",
     totalSeats: 179,
     source: {
-      name: 'TV 2 — Valgresultater og mandatfordeling',
-      url: 'https://nyheder.tv2.dk/folketingsvalg/valgresultater',
-      accessedOn: '2026-09-10',
+      name: "Wikipedia — 2026 Danish general election",
+      url: 'https://en.wikipedia.org/wiki/2026_Danish_general_election',
+      accessedOn: '2026-12-25',
     },
+    moreSources: [
+      {
+        name: "Wikipedia — Citizens' Party (Denmark)",
+        url: "https://en.wikipedia.org/wiki/Citizens'_Party_(Denmark)",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     id: 'au-federal-election-2025',
@@ -1162,13 +1306,20 @@ export const elections: Election[] = [
     date: '2025-05-03',
     status: 'resultat_connu',
     result:
-      "Pauline Hanson's One Nation double sa représentation au Sénat (4 sièges, contre 2 auparavant), sa meilleure performance depuis près d'une décennie, avec des gains en Australie-Occidentale, en Nouvelle-Galles du Sud et dans le Queensland. Le gouvernement travailliste d'Anthony Albanese est reconduit à la Chambre des représentants.",
+      "Pauline Hanson's One Nation passe de 2 à 4 sièges au Sénat, autant qu'en 2016 : le parti garde son siège du Queensland renouvelé à cette élection et en gagne un en Nouvelle-Galles du Sud (Warwick Stacey) et un en Australie-Occidentale (Tyron Whitten). Le gouvernement travailliste d'Anthony Albanese est reconduit.",
     totalSeats: 76,
     source: {
-      name: 'ABC News',
-      url: 'https://www.abc.net.au/news/2025-05-30/pauline-hanson-one-nation-doubles-senate-representation/105357202',
-      accessedOn: '2026-09-10',
+      name: "Wikipedia — 2025 Australian federal election",
+      url: 'https://en.wikipedia.org/wiki/2025_Australian_federal_election',
+      accessedOn: '2026-12-25',
     },
+    moreSources: [
+      {
+        name: "ABC News — One Nation doubles its Senate representation",
+        url: 'https://www.abc.net.au/news/2025-05-30/pauline-hanson-one-nation-doubles-senate-representation/105357202',
+        accessedOn: '2026-09-10',
+      },
+    ],
   },
   {
     id: 'ca-federal-election-2025',
@@ -1216,13 +1367,20 @@ export const elections: Election[] = [
     date: '2025-10-26',
     status: 'resultat_connu',
     result:
-      "Large victoire de La Libertad Avanza (Javier Milei), qui remporte 64 des 127 sièges de députés renouvelés (40,68% des voix), portant son groupe parlementaire total à 92 sièges sur 257 — franchissant le seuil du tiers de la Chambre nécessaire pour bloquer une destitution ou soutenir un décret présidentiel par son seul veto.",
+      "Victoire de La Libertad Avanza (Javier Milei), qui remporte 64 des 127 sièges de députés renouvelés avec 40,7 % des voix. Son total atteint 92 sièges sur 257 d'après le décompte du Buenos Aires Herald, soit plus du tiers de la Chambre : un seuil qui permet de bloquer des textes de l'opposition et de soutenir les décrets présidentiels.",
     totalSeats: 257,
     source: {
       name: 'Buenos Aires Herald',
       url: 'https://buenosairesherald.com/politics/argentina-2025-midterms-lla-gets-landslide-win-reaches-key-number-of-congress-seats',
-      accessedOn: '2026-09-10',
+      accessedOn: '2026-12-25',
     },
+    moreSources: [
+      {
+        name: "Wikipedia — 2025 Argentine legislative election",
+        url: 'https://en.wikipedia.org/wiki/2025_Argentine_legislative_election',
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     id: 'lv-saeimas-velesanas-2022',
@@ -1234,12 +1392,12 @@ export const elections: Election[] = [
     date: '2022-10-01',
     status: 'resultat_connu',
     result:
-      "Nacionālā apvienība (Alliance nationale) conserve 13 sièges (9,4%), un score quasi stable, et intègre la coalition gouvernementale de Krišjānis Kariņš.",
+      "Nacionālā apvienība (Alliance nationale) conserve ses 13 sièges sur 100, avec 9,4 % des voix contre environ 11 % en 2018, et entre dans la coalition gouvernementale de Krišjānis Kariņš.",
     totalSeats: 100,
     source: {
       name: 'Wikipedia — 2022 Latvian parliamentary election',
       url: 'https://en.wikipedia.org/wiki/2022_Latvian_parliamentary_election',
-      accessedOn: '2026-09-10',
+      accessedOn: '2026-12-25',
     },
   },
   {
@@ -1270,12 +1428,12 @@ export const elections: Election[] = [
     date: '2026-05-24',
     status: 'resultat_connu',
     result:
-      "ELAM double sa représentation (8 sièges, 10,9% des voix, contre 4 en 2021), devenant la troisième force politique du pays derrière le DISY et l'AKEL — la plus forte progression de ce scrutin.",
+      "Le DISY (17 sièges sur 56) et l'AKEL (15) gardent les deux premières places. ELAM double sa représentation, de 4 à 8 sièges, avec 10,9 % des voix : il est troisième en voix, à égalité de sièges avec DIKO (8). Deux nouveaux partis, ALMA et Démocratie directe, entrent à la Chambre avec 4 sièges chacun.",
     totalSeats: 56,
     source: {
-      name: 'Elections Stats',
-      url: 'https://x.com/ElectionsStats/status/2058601894902124607',
-      accessedOn: '2026-09-10',
+      name: "Wikipedia — 2026 Cypriot legislative election",
+      url: 'https://en.wikipedia.org/wiki/2026_Cypriot_legislative_election',
+      accessedOn: '2026-12-25',
     },
   },
   {

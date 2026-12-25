@@ -23,6 +23,81 @@ export interface Correction {
 
 export const corrections: Correction[] = [
   {
+    id: '2026-12-25-resultats-page-elections',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/elections',
+    summary: {
+      fr: "Page des élections : résultats relus un par un. Portugal (18 mai 2025) : Chega a obtenu 60 sièges et non 58, l'Alliance démocratique 91 et non 89, et le score de Chega n'a pas doublé (18,1 %, puis 22,8 %). Slovénie (22 mars 2026) : 28,66 % pour Svoboda et 27,88 % pour le SDS, et non 28,55 % et 28,21 %. Allemagne (2025) : 28,5 % pour la CDU/CSU, et non 28,6 %. Australie (2025) : One Nation a gagné un siège au Sénat dans deux États, et non dans trois. Écosse (2026) : 15,8 % et 16,6 % pour Reform UK, et non « 18-19 % ». Municipales françaises de 2026 : 74 mairies pour le RN et l'UDR réunis, contre 22 pour le RN avant le scrutin ; la page donnait 62 et 17 pour le RN seul. Municipales néerlandaises de 2026 : le nombre d'électeurs du Forum voor Democratie a été multiplié par cinq, et non par quatre.",
+      en: "Elections page: results re-read one by one. Portugal (18 May 2025): Chega won 60 seats, not 58, the Democratic Alliance 91, not 89, and Chega's share did not double (18.1%, then 22.8%). Slovenia (22 March 2026): 28.66% for Svoboda and 27.88% for the SDS, not 28.55% and 28.21%. Germany (2025): 28.5% for the CDU/CSU, not 28.6%. Australia (2025): One Nation gained a Senate seat in two states, not three. Scotland (2026): 15.8% and 16.6% for Reform UK, not \"18-19%\". French municipal elections of 2026: 74 town halls for the RN and the UDR together, against 22 for the RN before the vote; the page gave 62 and 17 for the RN alone. Dutch municipal elections of 2026: the number of Forum voor Democratie voters grew fivefold, not fourfold.",
+    },
+    source: {
+      name: "Wikipedia — 2025 Portuguese legislative election",
+      url: 'https://en.wikipedia.org/wiki/2025_Portuguese_legislative_election',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-resultats-fiches',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/partis',
+    summary: {
+      fr: "Résultats électoraux des fiches, relus un par un. PVV (2025) : 16,66 % des voix, et non 15,3 %. Rassemblement National (2024) : 125 élus et 32,05 % des voix au second tour ; la fiche associait 126 sièges à un score de 37,1 %, qui compte aussi ses alliés. Reform UK (Écosse, 2026) : 16,6 % des voix de liste, et non 18,5 %. Fidesz (2026) : le parti recule en voix, de 54,13 % à 38,61 %, alors que la fiche disait qu'il progressait. PiS (Sénat, 2023) : recul de 48 à 34 sièges, et non de 46. Konfederacja (2019) : c'était la première élection de la coalition, qui n'avait donc pas « gagné 8 sièges ». Chega (2024) : le parti était déjà la troisième force du Parlement depuis 2022. Niki (2023) : entrée au Parlement quatre ans après sa fondation, et non un an. ELAM (2026) : ce n'était pas la plus forte progression du scrutin, car deux partis créés depuis 2021 ont obtenu quatre sièges chacun. SDS (2026) : 27,88 %, et non 28,21 %.",
+      en: "Election results on the party entries, re-read one by one. PVV (2025): 16.66% of the vote, not 15.3%. Rassemblement National (2024): 125 members elected and 32.05% of the second-round vote; the entry paired 126 seats with a share of 37.1%, which also counts its allies. Reform UK (Scotland, 2026): 16.6% of the list vote, not 18.5%. Fidesz (2026): the party lost votes, from 54.13% to 38.61%, whereas the entry said it had gained. PiS (Senate, 2023): down from 48 to 34 seats, not from 46. Konfederacja (2019): it was the coalition's first election, so it had not \"gained 8 seats\". Chega (2024): the party had already been the third force in parliament since 2022. Niki (2023): entered parliament four years after its founding, not one. ELAM (2026): this was not the largest gain of the election, as two parties created since 2021 won four seats each. SDS (2026): 27.88%, not 28.21%.",
+    },
+    source: {
+      name: "Kiesraad — Verkiezingsuitslagen, Tweede Kamer 29 oktober 2025",
+      url: 'https://www.verkiezingsuitslagen.nl/verkiezingen/detail/TK20251029',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-retrait-elections',
+    date: '2026-12-25',
+    kind: 'retrait',
+    page: '/elections',
+    summary: {
+      fr: "Affirmations retirées de la page des élections, faute de source : aux élections locales britanniques de 2026, « la plus forte progression jamais enregistrée par un parti hors des deux principaux » (Reform UK) et le gain de 441 sièges des Verts, que la source cite aussi à 411 ; aux municipales néerlandaises de 2026, les « 104 communes » du Forum voor Democratie et son absence de tout exécutif municipal ; aux municipales françaises de 2026, Nice comme « seule ville de plus de 200 000 habitants gagnée par l'extrême droite ».",
+      en: "Statements withdrawn from the elections page for lack of a source: for the 2026 United Kingdom local elections, \"the largest gain ever recorded by a party outside the main two\" (Reform UK) and the Greens' gain of 441 seats, which the source also gives as 411; for the 2026 Dutch municipal elections, Forum voor Democratie's \"104 municipalities\" and its absence from every municipal executive; for the 2026 French municipal elections, Nice as \"the only city of more than 200,000 inhabitants won by the far right\".",
+    },
+    source: {
+      name: "Wikipedia — 2026 United Kingdom local elections",
+      url: 'https://en.wikipedia.org/wiki/2026_United_Kingdom_local_elections',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-berlin-2026',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/elections',
+    summary: {
+      fr: "Élections de Berlin (20 septembre 2026) : la page des élections et les fiches de l'AfD et du BSW donnaient des chiffres provisoires pour définitifs. Le Parlement élu compte 153 sièges, et non 158 ; Die Linke en a obtenu 45, et non 47, la CDU 33, et non 34. La participation (74,2 %) n'était pas la plus élevée depuis 1990 : celle de 2021 l'avait dépassée.",
+      en: "Berlin election (20 September 2026): the elections page and the AfD and BSW entries gave provisional figures as final. The elected parliament has 153 seats, not 158; Die Linke won 45, not 47, and the CDU 33, not 34. Turnout (74.2%) was not the highest since 1990: it was higher in 2021.",
+    },
+    source: {
+      name: "Abgeordnetenhaus Berlin — Fraktionen",
+      url: 'https://www.parlament-berlin.de/das-parlament/fraktionen',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-vox-andalousie',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/partis/vox',
+    summary: {
+      fr: "Vox : la fiche oubliait l'Andalousie parmi les régions où le parti gouverne avec le PP. La coalition y est en fonction depuis le 9 juillet 2026. Sur la page des élections, le scrutin d'Aragon était présenté comme le premier des quatre votes régionaux espagnols de 2025-2026 ; l'Estrémadure avait voté avant lui, le 21 décembre 2025.",
+      en: "Vox: the entry left Andalusia out of the regions where the party governs with the PP. The coalition there has been in office since 9 July 2026. On the elections page, the Aragon vote was described as the first of Spain's four regional elections of 2025-2026; Extremadura had voted before it, on 21 December 2025.",
+    },
+    source: {
+      name: "Wikipedia — Third government of Juanma Moreno",
+      url: 'https://en.wikipedia.org/wiki/Third_government_of_Juanma_Moreno',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
     id: '2026-12-25-asielnoodmaatregelenwet',
     date: '2026-12-25',
     kind: 'correction',
@@ -278,8 +353,8 @@ export const corrections: Correction[] = [
     kind: 'correction',
     page: '/partis/midflokkurinn',
     summary: {
-      fr: "Miðflokkurinn : la fiche présentait les élections de mai 2026 à Reykjavik comme la première entrée du parti au conseil municipal. Il y avait déjà obtenu un siège en 2018.",
-      en: "Miðflokkurinn: the entry described the May 2026 election in Reykjavik as the party's first entry onto the city council. It had already won a seat there in 2018.",
+      fr: "Miðflokkurinn : la fiche et la page des élections présentaient le scrutin de mai 2026 à Reykjavik comme la première entrée du parti au conseil municipal. Il y avait déjà obtenu un siège en 2018.",
+      en: "Miðflokkurinn: the entry and the elections page described the May 2026 election in Reykjavik as the party's first entry onto the city council. It had already won a seat there in 2018.",
     },
     source: {
       name: "Wikipedia — Reykjavík City Council",
