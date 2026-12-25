@@ -243,10 +243,11 @@
   },
   "legislation": {
     "title": "Legislative tracker",
-    "intro": "Immigration legislation (laws, decrees, EU acts) adopted or under advanced discussion, by country and at EU level.",
+    "intro": "Immigration legislation (laws, decrees, EU acts) adopted or under advanced discussion, and what became of it, by country and at EU level.",
     "status": {
       "promulguee": "Enacted",
       "en_discussion": "Under discussion",
+      "rejetee": "Rejected",
       "invalidee": "Struck down by the courts",
       "abrogee": "Repealed",
       "caduque": "Lapsed"

@@ -104,14 +104,15 @@ export const legislation: Legislation[] = [
     id: 'nl-asielnoodmaatregelenwet-2024',
     countryOrLevel: 'NL',
     title: 'Asielnoodmaatregelenwet (loi de mesures d\'urgence sur l\'asile)',
-    status: 'en_discussion',
-    date: '2024-10-25',
+    status: 'rejetee',
+    date: '2026-04-21',
     description:
-      "Projet de loi déposé le 25 octobre 2024 par le cabinet Schoof (avec le PVV) pour permettre l'invocation d'un régime de crise migratoire et durcir les conditions d'accueil. Jamais voté avant la chute du gouvernement en juin 2025 ; son sort sous le cabinet Jetten (formé en février 2026, sans le PVV) reste incertain.",
+      "Projet de loi déposé le 7 mars 2025 par le cabinet Schoof, auquel participait le PVV. Il limitait à trois ans les permis de séjour temporaires délivrés au titre de l'asile, supprimait les permis à durée indéterminée et excluait du regroupement familial les partenaires non mariés et les enfants majeurs ; un amendement adopté en séance y avait ajouté un délit de séjour irrégulier. La Tweede Kamer l'a adopté le 3 juillet 2025 (94 voix contre 56), le Sénat l'a rejeté le 21 avril 2026 (44 voix contre 31). Le même jour, le Sénat a adopté une autre loi du même cabinet, qui distingue deux statuts d'asile et durcit le regroupement familial (41 voix contre 34).",
     source: {
-      name: 'Rijksoverheid.nl',
-      url: 'https://www.rijksoverheid.nl/documenten/kamerstukken/2024/10/25/brief-over-nadere-afspraken-uitvoering-hoofdstuk-2-hoofdlijnenakkoord-grip-op-asiel-en-migratie',
-      accessedOn: '2026-09-07',
+      name: 'Eerste Kamer — Asielnoodmaatregelenwet (36.704)',
+      url: 'https://www.eerstekamer.nl/wetsvoorstel/36704_asielnoodmaatregelenwet',
+      accessedOn: '2026-12-25',
+      note: "Délit de séjour irrégulier et loi sur les deux statuts d'asile : Eerste Kamer, dossiers 36.855 et 36.703.",
     },
   },
   {

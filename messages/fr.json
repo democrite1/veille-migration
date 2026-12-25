@@ -243,10 +243,11 @@
   },
   "legislation": {
     "title": "Suivi législatif",
-    "intro": "Textes sur l'immigration (lois, décrets, actes européens) adoptés ou en discussion avancée, par pays et au niveau de l'Union européenne.",
+    "intro": "Textes sur l'immigration (lois, décrets, actes européens) adoptés ou en discussion avancée, et ce qu'ils sont devenus, par pays et au niveau de l'Union européenne.",
     "status": {
       "promulguee": "Promulguée",
       "en_discussion": "En discussion",
+      "rejetee": "Rejetée",
       "invalidee": "Invalidée par la justice",
       "abrogee": "Abrogée",
       "caduque": "Caduque"

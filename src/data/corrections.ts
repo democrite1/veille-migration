@@ -23,6 +23,21 @@ export interface Correction {
 
 export const corrections: Correction[] = [
   {
+    id: '2026-12-25-asielnoodmaatregelenwet',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/legislation',
+    summary: {
+      fr: "Loi d'urgence néerlandaise sur l'asile (Asielnoodmaatregelenwet) : la page la donnait « en discussion » et jamais votée. Déposée le 7 mars 2025, et non le 25 octobre 2024, elle a été adoptée par la Tweede Kamer le 3 juillet 2025, puis rejetée par le Sénat le 21 avril 2026.",
+      en: "Dutch emergency asylum law (Asielnoodmaatregelenwet): the page listed it as \"under discussion\" and never voted on. Tabled on 7 March 2025, not 25 October 2024, it was passed by the Tweede Kamer on 3 July 2025, then rejected by the Senate on 21 April 2026.",
+    },
+    source: {
+      name: "Eerste Kamer — Asielnoodmaatregelenwet (36.704)",
+      url: 'https://www.eerstekamer.nl/wetsvoorstel/36704_asielnoodmaatregelenwet',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
     id: '2026-12-25-parlement-europeen',
     date: '2026-12-25',
     kind: 'correction',

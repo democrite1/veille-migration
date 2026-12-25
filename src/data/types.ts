@@ -200,7 +200,7 @@ export interface Election {
 }
 
 export type LegislationLevel = 'national' | 'EU';
-export type LegislationStatus = 'promulguee' | 'en_discussion' | 'invalidee' | 'abrogee' | 'caduque';
+export type LegislationStatus = 'promulguee' | 'en_discussion' | 'rejetee' | 'invalidee' | 'abrogee' | 'caduque';
 
 export interface Legislation {
   id: string;
