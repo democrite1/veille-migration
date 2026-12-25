@@ -376,6 +376,11 @@ export const parties: Party[] = [
     },
     electoralStatusMoreSources: [
       {
+        name: "Wikipédia — Kabinett Siegmund",
+        url: "https://de.wikipedia.org/wiki/Kabinett_Siegmund",
+        accessedOn: '2026-12-25',
+      },
+      {
         name: "The Guardian — Far-right politician elected as German state premier for first time since 1945",
         url: "https://www.theguardian.com/world/2026/dec/08/far-right-afd-ulrich-siegmund-elected-germany-saxony-anhalt",
         accessedOn: '2026-12-23',

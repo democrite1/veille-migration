@@ -160,4 +160,5 @@ export const SOURCE_NAMES_EN: Pair[] = [
   ["Lovdata — utlendingsloven § 41 a (24-årskrav for familieetablering), texte consolidé", "Lovdata — utlendingsloven § 41 a (24-årskrav for familieetablering), consolidated text"],
   ["Országgyűlés — recherche dans les documents parlementaires (irományok)", "Országgyűlés — parliamentary papers search (irományok)"],
   ["Parlement australien — Bills and Legislation", "Australian Parliament — Bills and Legislation"],
+  ["Wikipédia — Kabinett Siegmund", "Wikipedia — Kabinett Siegmund"],
 ];
