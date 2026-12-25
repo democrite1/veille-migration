@@ -174,7 +174,7 @@
       },
       "kindLine": "{label}: {count} ({percent})",
       "dates": "Each source shows the date it was checked and a link to its archived copy in the Wayback Machine. Links are checked and archived every week. A source that could not be verified is marked as such on the page, with the reason: {count, plural, one {# source} other {# sources}} today.",
-      "seats": "At the top of a profile, the seats a party has in its national parliament are those it holds on the date shown, read on the assembly's own website or, when that site cannot be read automatically, on Wikipedia or in the press. The seats won at the last election are given underneath."
+      "seats": "At the top of a profile, the seats a party has in its national parliament are those it holds on the date shown, read on the assembly's own website or, when that site cannot be read automatically, on Wikipedia or in the press. The seats won at the last election are given underneath. Every week, a check tells the publisher which profiles have not had their status, seats or MEPs reviewed for three months."
     },
     "corrections": {
       "title": "Corrections policy",

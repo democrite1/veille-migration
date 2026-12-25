@@ -20,6 +20,7 @@ import { SCOPE, countryName } from '../src/lib/scope';
 import { englishPairs, hasEnglish, sourceNamePairs, translatable } from '../src/data/i18n';
 import { allSources } from '../src/lib/sourceStats';
 import { usedFlagCodes } from '../src/lib/flags';
+import { REVIEW_AFTER_DAYS, dueForReview } from '../src/lib/freshness';
 import { missingTiles } from '../src/lib/cartogram';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -439,6 +440,14 @@ const seenFr = new Set<string>();
 for (const [fr] of pairs) {
   if (seenFr.has(fr)) err('traduction', `texte traduit deux fois : « ${fr.slice(0, 90)} »`);
   seenFr.add(fr);
+}
+
+// -------------------------------------------- profiles to review (lot 10)
+// Seats and governments change between elections: the weekly digest lists the
+// same profiles, this line shows them before a release.
+const due = dueForReview(TODAY);
+if (due.length) {
+  warn('fiches à revérifier', `${due.length} fiche(s) dont le statut, les sièges ou les eurodéputés n'ont pas été relus depuis plus de ${REVIEW_AFTER_DAYS} jours : ${due.map((p) => p.slug).join(', ')}`);
 }
 
 // -------------------------------------------------------------------- report

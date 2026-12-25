@@ -174,7 +174,7 @@
       },
       "kindLine": "{label} : {count} ({percent})",
       "dates": "Chaque source porte sa date de consultation et un lien vers sa copie archivée dans la Wayback Machine. Les liens sont contrôlés et archivés chaque semaine. Une source qui n'a pas pu être vérifiée est signalée comme telle sur la page, avec la raison : {count, plural, one {# source} other {# sources}} aujourd'hui.",
-      "seats": "En tête de fiche, les sièges d'un parti dans son parlement national sont ceux qu'il détient à la date indiquée, relevés sur le site de l'assemblée ou, quand ce site ne peut pas être lu automatiquement, sur Wikipédia ou dans la presse. Les sièges gagnés au dernier scrutin sont rappelés en dessous."
+      "seats": "En tête de fiche, les sièges d'un parti dans son parlement national sont ceux qu'il détient à la date indiquée, relevés sur le site de l'assemblée ou, quand ce site ne peut pas être lu automatiquement, sur Wikipédia ou dans la presse. Les sièges gagnés au dernier scrutin sont rappelés en dessous. Chaque semaine, un contrôle signale à l'éditeur les fiches dont le statut, les sièges ou les eurodéputés n'ont pas été relus depuis trois mois."
     },
     "corrections": {
       "title": "Politique de correction",

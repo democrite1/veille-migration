@@ -3,12 +3,16 @@
  * expire after 14 days and nothing showed they were read; this turns the
  * latest candidates into one Markdown checklist that the weekly workflow
  * posts as a GitHub issue, so leads are reviewed and ticked off in one place.
+ * It ends with the profiles whose situation has not been checked for three
+ * months (lot 10).
  *
  * Usage: npx tsx scripts/fetch/digest.ts [output.md]
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { NewsCandidate } from './lib/googleNewsRss';
+import { REVIEW_AFTER_DAYS, dueForReview } from '../../src/lib/freshness';
+import { SITE_URL } from '../../src/lib/metadata';
 
 const FILES: [string, string][] = [
   ['parties-candidates.json', 'Partis — changements de statut possibles'],
@@ -52,6 +56,17 @@ for (const [file, title] of FILES) {
   if (!shown) lines.push('_Rien de nouveau._', '');
   total += shown;
 }
-lines.splice(4, 0, `${total} piste(s) au total.`, '');
+
+const due = dueForReview(new Date().toISOString().slice(0, 10));
+lines.push('## Fiches à revérifier', '');
+if (due.length) {
+  lines.push(`Statut, sièges ou eurodéputés non relus depuis plus de ${REVIEW_AFTER_DAYS} jours. Après relecture, mettre à jour la date de consultation dans \`src/data/parties.ts\`.`, '');
+  for (const p of due) {
+    lines.push(`- [ ] [${p.name}](${SITE_URL}/fr/partis/${p.slug}) — ${p.since ? `dernière vérification le ${p.since}` : 'source sans date de vérification'}`);
+  }
+} else lines.push(`_Toutes les fiches ont été relues depuis moins de ${REVIEW_AFTER_DAYS} jours._`);
+lines.push('');
+
+lines.splice(4, 0, `${total} piste(s) au total, ${due.length} fiche(s) à revérifier (liste en fin de message).`, '');
 writeFileSync(process.argv[2] ?? join(outDir, 'digest.md'), lines.join('\n'));
-console.log(`[fetch:digest] ${total} piste(s).`);
+console.log(`[fetch:digest] ${total} piste(s), ${due.length} fiche(s) à revérifier.`);
