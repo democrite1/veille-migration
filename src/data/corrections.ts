@@ -93,6 +93,31 @@ export const corrections: Correction[] = [
     },
   },
   {
+    id: '2026-12-25-chiffres-precises',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/partis',
+    summary: {
+      fr: "Trois chiffres précisés dans les fiches. BSW : aux élections fédérales de 2025, le parti a manqué le seuil de 5 % de 0,02 point (4,981 %), et non de 0,03. AUR et S.O.S. România : 134 sièges étaient pourvus au Sénat roumain en 2024, et non 136. AfD : ses 15 eurodéputés siègent tous au groupe Europe des nations souveraines ; la fiche en comptait 14.",
+      en: "Three figures made exact in the profiles. BSW: at the 2025 federal election, the party missed the 5% threshold by 0.02 points (4.981%), not 0.03. AUR and S.O.S. România: 134 seats were filled in the Romanian Senate in 2024, not 136. AfD: its 15 MEPs all sit in the Europe of Sovereign Nations group; the profile counted 14.",
+    },
+    source: {
+      name: "Die Bundeswahlleiterin — résultat définitif Bundestagswahl 2025",
+      url: 'https://www.bundeswahlleiterin.de/info/presse/mitteilungen/bundestagswahl-2025/29_25_endgueltiges-ergebnis.html',
+      accessedOn: '2026-12-23',
+    },
+  },
+  {
+    id: '2026-12-25-retrait-complement',
+    date: '2026-12-25',
+    kind: 'retrait',
+    page: '/partis',
+    summary: {
+      fr: "Autres affirmations retirées des fiches et de la page des élections, faute de source précise : Sarah Knafo « vice-présidente du groupe » Europe des nations souveraines ; aux élections locales anglaises de 2026, Labour « pour la première fois troisième » ; Hrvatski suverenisti « plus radical encore » que Domovinski pokret, et ce dernier « peu implanté dans les autres grandes villes croates » ; Fidesz, maillage local « le plus dense du pays en zone rurale » ; BSW « meilleur score jamais obtenu par un nouveau parti allemand sans siège », et son projet de groupe européen en 2024 ; JA21 porté par le ralliement d'une ancienne secrétaire d'État issue du PVV ; Nye Borgerlige sans siège à l'élection danoise de mars 2026, et l'appel de Pernille Vermund à dissoudre ce parti ; Grzegorz Braun refusé par les trois groupes de droite du Parlement européen ; Republika « en progression constante dans les sondages » ; l'UDC « en permanence au Conseil fédéral depuis 1929 ».",
+      en: "Other statements withdrawn from the profiles and the elections page for lack of a precise source: Sarah Knafo \"vice-chair of the group\" Europe of Sovereign Nations; Labour \"third for the first time\" at the 2026 English local elections; Hrvatski suverenisti \"even more radical\" than Domovinski pokret, and the latter \"with little presence in the other large Croatian cities\"; Fidesz's local network \"the densest in the country in rural areas\"; BSW \"best score ever by a new German party without a seat\", and its plan for a European group in 2024; JA21 carried by the arrival of a former state secretary from the PVV; Nye Borgerlige without a seat at the Danish election of March 2026, and Pernille Vermund's call to dissolve that party; Grzegorz Braun turned down by the three right-wing groups of the European Parliament; Republika \"rising steadily in the polls\"; the SVP \"permanently in the Federal Council since 1929\".",
+    },
+  },
+  {
     id: '2026-12-25-retrait-implantation',
     date: '2026-12-25',
     kind: 'retrait',
