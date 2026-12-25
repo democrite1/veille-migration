@@ -126,8 +126,8 @@ export interface CurrentSeats {
 export interface EuropeanRepresentation {
   meps: number;
   totalCountryMeps?: number; // that country's total MEP allocation, for context
-  europeanGroup?: string; // e.g. "Identité et Démocratie", "ECR", "Patriotes pour l'Europe"
-  source: Source;
+  europeanGroup?: string; // e.g. "Patriotes pour l'Europe (PfE)", or "Non-inscrits"
+  source: CheckedSource; // accessedOn is the date the figure is given for
 }
 
 /** Local/regional footprint: mayors, regional councillors, etc. — "le maillage national". */

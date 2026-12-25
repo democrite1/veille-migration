@@ -161,4 +161,6 @@ export const SOURCE_NAMES_EN: Pair[] = [
   ["Országgyűlés — recherche dans les documents parlementaires (irományok)", "Országgyűlés — parliamentary papers search (irományok)"],
   ["Parlement australien — Bills and Legislation", "Australian Parliament — Bills and Legislation"],
   ["Wikipédia — Kabinett Siegmund", "Wikipedia — Kabinett Siegmund"],
+  ["Parlement européen, données ouvertes — députés en exercice", "European Parliament, open data — sitting members"],
+  ["Wikipédia — Laurent Castillo", "Wikipedia — Laurent Castillo"],
 ];

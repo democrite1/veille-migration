@@ -149,14 +149,14 @@ export const parties: Party[] = [
       },
     ],
     europeanRepresentation: {
-      meps: 30,
+      meps: 29,
       totalCountryMeps: 81,
       europeanGroup: "Patriotes pour l'Europe (PfE)",
       source: {
-        name: "Parlement européen — résultats des élections européennes 2024, France",
-        url: "https://results.elections.europa.eu/en/national-results/france/2024-2029/",
-        accessedOn: '2026-10-21',
-
+        name: "Parlement européen, données ouvertes — députés en exercice",
+        url: "https://data.europarl.europa.eu/api/v2/meps/show-current",
+        accessedOn: '2026-12-25',
+        note: "Trente élus en 2024 ; Malika Sorel a quitté la délégation en avril 2025 et siège comme non-inscrite.",
       },
     },
     localImplantation: {
@@ -254,12 +254,12 @@ export const parties: Party[] = [
     europeanRepresentation: {
       meps: 1,
       totalCountryMeps: 81,
-      europeanGroup: 'Europe des nations souveraines (ENS) — Sarah Knafo, vice-présidente du groupe',
+      europeanGroup: "Europe des nations souveraines (ESN)",
       source: {
-        name: 'Wikipedia — Sarah Knafo',
-        url: 'https://en.wikipedia.org/wiki/Sarah_Knafo',
-        accessedOn: '2026-09-09',
-        note: "5 élus sur la liste Reconquête en juin 2024, mais 4 exclus du parti dès le 12 juin 2024 ; seule Sarah Knafo reste eurodéputée du parti.",
+        name: "Parlement européen, données ouvertes — députés en exercice",
+        url: "https://data.europarl.europa.eu/api/v2/meps/show-current",
+        accessedOn: '2026-12-25',
+        note: "Cinq élus en 2024, dont quatre exclus du parti dès le 12 juin 2024 ; seule Sarah Knafo siège encore pour lui.",
       },
     },
     founded: 2021,
@@ -331,13 +331,13 @@ export const parties: Party[] = [
       },
     },
     europeanRepresentation: {
-      meps: 1,
+      meps: 0,
       totalCountryMeps: 81,
-      europeanGroup: "Patriotes pour l'Europe (PfE)",
       source: {
-        name: 'Wikipédia — Union des droites pour la République',
-        url: 'https://fr.wikipedia.org/wiki/Union_des_droites_pour_la_R%C3%A9publique',
-        accessedOn: '2026-09-15',
+        name: "Wikipédia — Laurent Castillo",
+        url: "https://fr.wikipedia.org/wiki/Laurent_Castillo",
+        accessedOn: '2026-12-25',
+        note: "Laurent Castillo, seul eurodéputé du parti depuis janvier 2026, a quitté le Parlement européen après son élection au Sénat français, le 27 septembre 2026.",
       },
     },
     localImplantation: {
@@ -557,12 +557,12 @@ export const parties: Party[] = [
     europeanRepresentation: {
       meps: 15,
       totalCountryMeps: 96,
-      europeanGroup: "Europe des nations souveraines (ENS), groupe fondé par l'AfD en juillet 2024",
+      europeanGroup: "Europe des nations souveraines (ESN)",
       source: {
-        name: 'de.wikipedia.org — Europa der Souveränen Nationen',
-        url: 'https://de.wikipedia.org/wiki/Europa_der_Souver%C3%A4nen_Nationen',
-        accessedOn: '2026-09-09',
-        note: "15 élus sur la liste AfD ; 14 siègent effectivement au sein du groupe ENS, Maximilian Krah (tête de liste) ayant été exclu de la délégation du parti après l'élection en raison de propos controversés.",
+        name: "Parlement européen, données ouvertes — députés en exercice",
+        url: "https://data.europarl.europa.eu/api/v2/meps/show-current",
+        accessedOn: '2026-12-25',
+        note: "Tous ses élus siègent dans ce groupe, que le parti a fondé en juillet 2024.",
       },
     },
     localImplantation: {
@@ -750,14 +750,14 @@ export const parties: Party[] = [
       },
     ],
     europeanRepresentation: {
-      meps: 5,
+      meps: 4,
       totalCountryMeps: 96,
-      europeanGroup: 'Non-inscrits',
+      europeanGroup: "Non-inscrits",
       source: {
-        name: 'Wikipedia — Sahra Wagenknecht Alliance',
-        url: 'https://en.wikipedia.org/wiki/Sahra_Wagenknecht_Alliance',
-        accessedOn: '2026-09-10',
-        note: "Une tentative de constituer un groupe européen propre autour du BSW en 2024 n'a pas abouti faute d'un nombre suffisant de partis partenaires dans assez de pays.",
+        name: "Parlement européen, données ouvertes — députés en exercice",
+        url: "https://data.europarl.europa.eu/api/v2/meps/show-current",
+        accessedOn: '2026-12-25',
+        note: "Six élus en 2024 ; Friedrich Pürner et Thomas Geisel ont quitté le parti, en février 2025 et en juillet 2026.",
       },
     },
     founded: 2024,
@@ -1223,10 +1223,9 @@ export const parties: Party[] = [
       totalCountryMeps: 76,
       europeanGroup: "Conservateurs et réformistes européens (ECR)",
       source: {
-        name: "Parlement européen — résultats des élections européennes 2024, Italie",
-        url: "https://results.elections.europa.eu/en/national-results/italy/2024-2029/",
-        accessedOn: '2026-10-21',
-
+        name: "Parlement européen, données ouvertes — députés en exercice",
+        url: "https://data.europarl.europa.eu/api/v2/meps/show-current",
+        accessedOn: '2026-12-25',
       },
     },
     localImplantation: {
@@ -1469,11 +1468,10 @@ export const parties: Party[] = [
       totalCountryMeps: 76,
       europeanGroup: "Patriotes pour l'Europe (PfE)",
       source: {
-        name: "Parlement européen — résultats des élections européennes 2024, Italie",
-        url: "https://results.elections.europa.eu/en/national-results/italy/2024-2029/",
-        accessedOn: '2026-10-21',
-        note: "8 élus en 2024 sur la liste de la Lega. Roberto Vannacci, parti fonder Futuro Nazionale, siège depuis 2026 au groupe ENS (Parlement européen, données ouvertes : https://data.europarl.europa.eu/api/v2/meps/show-current, consultées le 2026-10-21).",
-
+        name: "Parlement européen, données ouvertes — députés en exercice",
+        url: "https://data.europarl.europa.eu/api/v2/meps/show-current",
+        accessedOn: '2026-12-25',
+        note: "Huit élus en 2024 ; Roberto Vannacci, qui a quitté le parti pour fonder Futuro Nazionale, siège au groupe Europe des nations souveraines (ESN).",
       },
     },
     localImplantation: {
@@ -1506,6 +1504,11 @@ export const parties: Party[] = [
       {
         name: "Wikipédia — Futuro Nazionale",
         url: "https://it.wikipedia.org/wiki/Futuro_Nazionale",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "ANSA — Vannacci lascia il Gruppo dei Patrioti per l'Europa al Parlamento europeo",
+        url: "https://www.ansa.it/europa/notizie/europarlamento/news/2026/02/03/vannacci-lascia-il-gruppo-dei-patrioti-per-leuropa-al-parlamento-europeo_d4b1c292-491d-4a9f-964a-52b810651abf.html",
         accessedOn: '2026-12-25',
       },
     ],
@@ -1553,12 +1556,12 @@ export const parties: Party[] = [
     europeanRepresentation: {
       meps: 1,
       totalCountryMeps: 76,
-      europeanGroup: 'Europe des nations souveraines (ESN)',
+      europeanGroup: "Europe des nations souveraines (ESN)",
       source: {
-        name: "ANSA — Vannacci lascia il Gruppo dei Patrioti per l'Europa al Parlamento europeo",
-        url: 'https://www.ansa.it/europa/notizie/europarlamento/news/2026/02/03/vannacci-lascia-il-gruppo-dei-patrioti-per-leuropa-al-parlamento-europeo_d4b1c292-491d-4a9f-964a-52b810651abf.html',
-        accessedOn: '2026-09-15',
-        note: "Vannacci avait été élu en 2024 sur les listes de la Lega avec plus de 500 000 voix de préférence. Expulsé des Patriotes pour l'Europe après sa rupture avec la Lega, il a rejoint le groupe ESN le 24 février 2026.",
+        name: "Parlement européen, données ouvertes — députés en exercice",
+        url: "https://data.europarl.europa.eu/api/v2/meps/show-current",
+        accessedOn: '2026-12-25',
+        note: "Roberto Vannacci, élu en 2024 sur la liste de la Lega, a quitté les Patriotes pour l'Europe le 3 février 2026 et siège dans ce groupe depuis le 24 février.",
       },
     },
     localImplantation: {
@@ -1702,12 +1705,11 @@ export const parties: Party[] = [
     europeanRepresentation: {
       meps: 6,
       totalCountryMeps: 31,
-      europeanGroup: 'Patriotes pour l\'Europe (PfE)',
+      europeanGroup: "Patriotes pour l'Europe (PfE)",
       source: {
-        name: "Parlement européen — résultats des élections européennes 2024, Pays-Bas",
-        url: "https://results.elections.europa.eu/en/national-results/netherlands/2024-2029/",
-        accessedOn: '2026-10-21',
-
+        name: "Parlement européen, données ouvertes — députés en exercice",
+        url: "https://data.europarl.europa.eu/api/v2/meps/show-current",
+        accessedOn: '2026-12-25',
       },
     },
     localImplantation: {
@@ -1846,10 +1848,9 @@ export const parties: Party[] = [
       meps: 0,
       totalCountryMeps: 31,
       source: {
-        name: 'Wikipedia — 2024 European Parliament election in the Netherlands',
-        url: 'https://en.wikipedia.org/wiki/2024_European_Parliament_election_in_the_Netherlands',
-        accessedOn: '2026-09-09',
-        note: "Aucun siège obtenu aux élections européennes de 2024.",
+        name: "Parlement européen, données ouvertes — députés en exercice",
+        url: "https://data.europarl.europa.eu/api/v2/meps/show-current",
+        accessedOn: '2026-12-25',
       },
     },
     founded: 2020,
@@ -1982,10 +1983,10 @@ export const parties: Party[] = [
       meps: 0,
       totalCountryMeps: 31,
       source: {
-        name: 'nl.wikipedia.org — Verkiezingen voor het Europees Parlement 2024',
-        url: 'https://nl.wikipedia.org/wiki/Verkiezingen_voor_het_Europees_Parlement_2024/Kandidatenlijst/Forum_voor_Democratie',
-        accessedOn: '2026-09-09',
-        note: "1,9% des voix, sous le seuil de représentation : le parti disparaît du Parlement européen en 2024 après y avoir compté 3 élus depuis 2019. Reste affilié à l'échelle européenne au parti Europe des nations souveraines (ESN).",
+        name: "Parlement européen, données ouvertes — députés en exercice",
+        url: "https://data.europarl.europa.eu/api/v2/meps/show-current",
+        accessedOn: '2026-12-25',
+        note: "Le parti avait eu trois élus en 2019. Il reste affilié au parti européen Europe des nations souveraines (ESN).",
       },
     },
     localImplantation: {
@@ -2264,11 +2265,11 @@ export const parties: Party[] = [
     europeanRepresentation: {
       meps: 3,
       totalCountryMeps: 21,
-      europeanGroup: 'Conservateurs et réformistes européens (ECR)',
+      europeanGroup: "Conservateurs et réformistes européens (ECR)",
       source: {
-        name: 'Parlement européen — résultats des élections européennes 2024, Suède',
-        url: 'https://results.elections.europa.eu/en/national-results/sweden/2024-2029/',
-        accessedOn: '2026-09-09',
+        name: "Parlement européen, données ouvertes — députés en exercice",
+        url: "https://data.europarl.europa.eu/api/v2/meps/show-current",
+        accessedOn: '2026-12-25',
       },
     },
     localImplantation: {
@@ -2564,12 +2565,11 @@ export const parties: Party[] = [
     europeanRepresentation: {
       meps: 6,
       totalCountryMeps: 20,
-      europeanGroup: 'Patriotes pour l\'Europe (PfE)',
+      europeanGroup: "Patriotes pour l'Europe (PfE)",
       source: {
-        name: "Parlement européen — résultats des élections européennes 2024, Autriche",
-        url: "https://results.elections.europa.eu/en/national-results/austria/2024-2029/",
-        accessedOn: '2026-10-21',
-
+        name: "Parlement européen, données ouvertes — députés en exercice",
+        url: "https://data.europarl.europa.eu/api/v2/meps/show-current",
+        accessedOn: '2026-12-25',
       },
     },
     localImplantation: {
@@ -2754,12 +2754,11 @@ export const parties: Party[] = [
     europeanRepresentation: {
       meps: 6,
       totalCountryMeps: 61,
-      europeanGroup: 'Patriotes pour l\'Europe (PfE)',
+      europeanGroup: "Patriotes pour l'Europe (PfE)",
       source: {
-        name: "Parlement européen — résultats des élections européennes 2024, Espagne",
-        url: "https://results.elections.europa.eu/en/national-results/spain/2024-2029/",
-        accessedOn: '2026-10-21',
-
+        name: "Parlement européen, données ouvertes — députés en exercice",
+        url: "https://data.europarl.europa.eu/api/v2/meps/show-current",
+        accessedOn: '2026-12-25',
       },
     },
     localImplantation: {
@@ -2858,11 +2857,12 @@ export const parties: Party[] = [
     europeanRepresentation: {
       meps: 1,
       totalCountryMeps: 61,
+      europeanGroup: "Non-inscrits",
       source: {
-        name: 'Wikipedia — Alvise Pérez',
-        url: 'https://en.wikipedia.org/wiki/Alvise_P%C3%A9rez',
-        accessedOn: '2026-09-09',
-        note: "Sur les 3 élus initiaux, 2 (Nora Junco et Diego Solier) ont quitté le parti en 2025 après un conflit avec Alvise Pérez pour rejoindre le groupe ECR ; Alvise Pérez lui-même siège comme non-inscrit, le groupe ECR ayant quitté celui auquel le parti était initialement rattaché.",
+        name: "Parlement européen, données ouvertes — députés en exercice",
+        url: "https://data.europarl.europa.eu/api/v2/meps/show-current",
+        accessedOn: '2026-12-25',
+        note: "Trois élus en 2024 ; Nora Junco et Diego Solier ont quitté le parti en 2025 et siègent au groupe des Conservateurs et réformistes européens (ECR).",
       },
     },
     founded: 2024,
@@ -2997,15 +2997,14 @@ export const parties: Party[] = [
       },
     ],
     europeanRepresentation: {
-      meps: 11,
+      meps: 10,
       totalCountryMeps: 21,
       europeanGroup: "Patriotes pour l'Europe (PfE)",
       source: {
-        name: "Parlement européen — résultats des élections européennes 2024, Hongrie",
-        url: "https://results.elections.europa.eu/en/national-results/hungary/2024-2029/",
-        accessedOn: '2026-10-21',
-        note: "Sièges de la liste commune Fidesz-KDNP.",
-
+        name: "Parlement européen, données ouvertes — députés en exercice",
+        url: "https://data.europarl.europa.eu/api/v2/meps/show-current",
+        accessedOn: '2026-12-25',
+        note: "Liste commune Fidesz-KDNP : onze élus en 2024, dont un siège aujourd'hui vacant.",
       },
     },
     localImplantation: {
@@ -3136,12 +3135,12 @@ export const parties: Party[] = [
     europeanRepresentation: {
       meps: 1,
       totalCountryMeps: 21,
-      europeanGroup: 'Europe des nations souveraines (ESN)',
+      europeanGroup: "Europe des nations souveraines (ESN)",
       source: {
-        name: 'Wikipedia — 2024 European Parliament election in Hungary',
-        url: 'https://en.wikipedia.org/wiki/2024_European_Parliament_election_in_Hungary',
-        accessedOn: '2026-09-10',
-        note: "Première entrée du parti au Parlement européen, László Toroczkai ayant lui-même été élu.",
+        name: "Parlement européen, données ouvertes — députés en exercice",
+        url: "https://data.europarl.europa.eu/api/v2/meps/show-current",
+        accessedOn: '2026-12-25',
+        note: "Zsuzsanna Borvendég, première élue du parti au Parlement européen.",
       },
     },
     founded: 2018,
@@ -3262,12 +3261,11 @@ export const parties: Party[] = [
     europeanRepresentation: {
       meps: 1,
       totalCountryMeps: 15,
-      europeanGroup: 'Conservateurs et réformistes européens (ECR)',
+      europeanGroup: "Conservateurs et réformistes européens (ECR)",
       source: {
-        name: "Parlement européen — résultats des élections européennes 2024, Finlande",
-        url: "https://results.elections.europa.eu/en/national-results/finland/2024-2029/",
-        accessedOn: '2026-10-21',
-
+        name: "Parlement européen, données ouvertes — députés en exercice",
+        url: "https://data.europarl.europa.eu/api/v2/meps/show-current",
+        accessedOn: '2026-12-25',
       },
     },
     localImplantation: {
@@ -3417,10 +3415,9 @@ export const parties: Party[] = [
       totalCountryMeps: 22,
       europeanGroup: "Patriotes pour l'Europe (PfE)",
       source: {
-        name: "Parlement européen — résultats des élections européennes 2024, Belgique",
-        url: "https://results.elections.europa.eu/en/national-results/belgium/2024-2029/",
-        accessedOn: '2026-10-21',
-
+        name: "Parlement européen, données ouvertes — députés en exercice",
+        url: "https://data.europarl.europa.eu/api/v2/meps/show-current",
+        accessedOn: '2026-12-25',
       },
     },
     localImplantation: {
@@ -3690,10 +3687,9 @@ export const parties: Party[] = [
       totalCountryMeps: 21,
       europeanGroup: "Patriotes pour l'Europe (PfE)",
       source: {
-        name: "Parlement européen — résultats des élections européennes 2024, Portugal",
-        url: "https://results.elections.europa.eu/en/national-results/portugal/2024-2029/",
-        accessedOn: '2026-10-21',
-
+        name: "Parlement européen, données ouvertes — députés en exercice",
+        url: "https://data.europarl.europa.eu/api/v2/meps/show-current",
+        accessedOn: '2026-12-25',
       },
     },
     localImplantation: {
@@ -3883,14 +3879,14 @@ export const parties: Party[] = [
       },
     ],
     europeanRepresentation: {
-      meps: 20,
+      meps: 18,
       totalCountryMeps: 53,
-      europeanGroup: 'Conservateurs et réformistes européens (ECR)',
+      europeanGroup: "Conservateurs et réformistes européens (ECR)",
       source: {
-        name: 'Wikipedia — Law and Justice',
-        url: 'https://en.wikipedia.org/wiki/Law_and_Justice',
-        accessedOn: '2026-09-13',
-        note: "Première délégation nationale du groupe ECR, qu'il co-dirige avec Fratelli d'Italia.",
+        name: "Parlement européen, données ouvertes — députés en exercice",
+        url: "https://data.europarl.europa.eu/api/v2/meps/show-current",
+        accessedOn: '2026-12-25',
+        note: "Vingt élus en 2024 ; Waldemar Buda et Piotr Müller siègent désormais pour Rozwój Plus, dans le même groupe.",
       },
     },
     localImplantation: {
@@ -4037,12 +4033,12 @@ export const parties: Party[] = [
     europeanRepresentation: {
       meps: 5,
       totalCountryMeps: 53,
-      europeanGroup: "Éclatés entre plusieurs groupes : Europe des nations souveraines (ESN), Patriotes pour l'Europe (PfE) et non-inscrits, reflet des divisions internes du mouvement",
+      europeanGroup: "Patriotes pour l'Europe (PfE, 3 élus) et Europe des nations souveraines (ESN, 2 élus)",
       source: {
-        name: 'Parlement européen — résultats des élections européennes 2024, Pologne',
-        url: 'https://results.elections.europa.eu/en/national-results/poland/2024-2029/',
-        accessedOn: '2026-09-09',
-        note: "6 élus lors du scrutin de 2024 ; Grzegorz Braun, exclu de la Konfederacja début 2025, siège désormais séparément (voir fiche Konfederacja Korony Polskiej).",
+        name: "Parlement européen, données ouvertes — députés en exercice",
+        url: "https://data.europarl.europa.eu/api/v2/meps/show-current",
+        accessedOn: '2026-12-25',
+        note: "Six élus en 2024 ; Grzegorz Braun, exclu de la Konfederacja début 2025, siège pour Konfederacja Korony Polskiej.",
       },
     },
     localImplantation: {
@@ -4121,12 +4117,12 @@ export const parties: Party[] = [
     europeanRepresentation: {
       meps: 1,
       totalCountryMeps: 53,
-      europeanGroup: 'Non-inscrit',
+      europeanGroup: "Non-inscrits",
       source: {
-        name: 'Wikipedia — Grzegorz Braun',
-        url: 'https://en.wikipedia.org/wiki/Grzegorz_Braun',
-        accessedOn: '2026-09-09',
-        note: "Grzegorz Braun a été élu député européen en 2024 sur la liste Konfederacja, avant sa rupture avec le parti début 2025. Aucun des trois groupes de droite du Parlement européen n'a accepté de l'accueillir : il y siège comme non-inscrit.",
+        name: "Parlement européen, données ouvertes — députés en exercice",
+        url: "https://data.europarl.europa.eu/api/v2/meps/show-current",
+        accessedOn: '2026-12-25',
+        note: "Grzegorz Braun, élu en 2024 sur la liste de la Konfederacja, dont il a été exclu début 2025.",
       },
     },
     founded: 2019,
@@ -4395,11 +4391,12 @@ export const parties: Party[] = [
     europeanRepresentation: {
       meps: 1,
       totalCountryMeps: 21,
-      europeanGroup: "Non-inscrits",
+      europeanGroup: "Europe des nations souveraines (ESN)",
       source: {
-        name: 'Parlement européen — résultats des élections européennes 2024, Tchéquie',
-        url: 'https://results.elections.europa.eu/en/national-results/czechia/2024-2029/',
-        accessedOn: '2026-09-09',
+        name: "Parlement européen, données ouvertes — députés en exercice",
+        url: "https://data.europarl.europa.eu/api/v2/meps/show-current",
+        accessedOn: '2026-12-25',
+        note: "Ivan David, élu en 2024.",
       },
     },
     founded: 2015,
@@ -4504,6 +4501,17 @@ export const parties: Party[] = [
         },
       },
     ],
+    europeanRepresentation: {
+      meps: 2,
+      totalCountryMeps: 21,
+      europeanGroup: "Conservateurs et réformistes européens (ECR)",
+      source: {
+        name: "Parlement européen, données ouvertes — députés en exercice",
+        url: "https://data.europarl.europa.eu/api/v2/meps/show-current",
+        accessedOn: '2026-12-25',
+        note: "Emmanouil Fragkos et Galato Alexandraki.",
+      },
+    },
     localImplantation: {
       summary:
         "Implantation locale restée modeste : quelques dizaines d'élus municipaux et régionaux, sans mairie ni présidence de région, le parti restant centré sur la personnalité de son fondateur et son activité parlementaire nationale.",
@@ -4616,12 +4624,12 @@ export const parties: Party[] = [
     europeanRepresentation: {
       meps: 1,
       totalCountryMeps: 21,
-      europeanGroup: 'Non-inscrits',
+      europeanGroup: "Non-inscrits",
       source: {
-        name: 'Parlement européen — résultats des élections européennes 2024, Grèce',
-        url: 'https://results.elections.europa.eu/en/national-results/greece/2024-2029/',
-        accessedOn: '2026-09-09',
-        note: "Première entrée du parti au Parlement européen, avec l'acteur et mannequin Nikos Anadiotis comme élu.",
+        name: "Parlement européen, données ouvertes — députés en exercice",
+        url: "https://data.europarl.europa.eu/api/v2/meps/show-current",
+        accessedOn: '2026-12-25',
+        note: "Nikos Anadiotis, premier élu du parti au Parlement européen.",
       },
     },
     founded: 2019,
@@ -4714,10 +4722,10 @@ export const parties: Party[] = [
       meps: 0,
       totalCountryMeps: 21,
       source: {
-        name: 'Wikipedia — 2024 European Parliament election in Greece',
-        url: 'https://en.wikipedia.org/wiki/2024_European_Parliament_election_in_Greece',
-        accessedOn: '2026-09-09',
-        note: "Le parti a été exclu des élections européennes de 2024 par décision de la Cour suprême grecque (Aréopage), en raison de ses liens avec Aube dorée, organisation jugée criminelle — décision soutenue par l'ensemble des grands partis grecs (Nouvelle Démocratie, PASOK, Syriza, Nouvelle Gauche).",
+        name: "Wikipedia — 2024 European Parliament election in Greece",
+        url: "https://en.wikipedia.org/wiki/2024_European_Parliament_election_in_Greece",
+        accessedOn: '2026-12-25',
+        note: "Le parti a été écarté des élections européennes de 2024 par la justice, en raison de ses liens avec Aube dorée.",
       },
     },
     founded: 2023,
@@ -4841,13 +4849,14 @@ export const parties: Party[] = [
       },
     ],
     europeanRepresentation: {
-      meps: 6,
+      meps: 3,
       totalCountryMeps: 33,
-      europeanGroup: 'Conservateurs et réformistes européens (ECR)',
+      europeanGroup: "Conservateurs et réformistes européens (ECR)",
       source: {
-        name: 'Parlement européen — résultats des élections européennes 2024, Roumanie',
-        url: 'https://results.elections.europa.eu/en/national-results/romania/2024-2029/',
-        accessedOn: '2026-09-09',
+        name: "Parlement européen, données ouvertes — députés en exercice",
+        url: "https://data.europarl.europa.eu/api/v2/meps/show-current",
+        accessedOn: '2026-12-25',
+        note: "Six élus en 2024 sur la liste de l'Alliance AUR ; Claudiu Târziu, Șerban Dimitrie Sturdza et Cristian Terheș siègent pour d'autres partis, dans le même groupe.",
       },
     },
     founded: 2019,
@@ -4861,7 +4870,7 @@ export const parties: Party[] = [
     positioning: 'National-souverainiste, ultra-conservateur, droite radicale',
     electoralStatus: 'opposition',
     electoralStatusDetail:
-      "Treize députés, contre 28 élus le 1er décembre 2024, et plus de groupe au Sénat, où le parti avait obtenu 12 sièges. Dans l'opposition, il a voté contre le gouvernement Niculescu le 20 octobre 2026. Sa présidente Diana Șoșoacă, ancienne sénatrice AUR exclue du parti en 2021, s'est vu refuser sa candidature à l'élection présidentielle de 2025 par la Cour constitutionnelle en raison de positions jugées anticonstitutionnelles.",
+      "Treize députés, contre 28 élus le 1er décembre 2024, et plus de groupe au Sénat, où le parti avait obtenu 12 sièges. Dans l'opposition, il a voté contre le gouvernement Niculescu le 20 octobre 2026. Sa présidente Diana Șoșoacă, ancienne sénatrice AUR exclue du parti en 2021, s'est vu refuser sa candidature à l'élection présidentielle de 2025 par la Cour constitutionnelle en raison de positions jugées anticonstitutionnelles. Le Parlement européen, où elle siège, a levé son immunité en avril 2026.",
     electoralStatusSource: {
       name: "Chambre des députés de Roumanie — groupe SOS România (législature 2024-2028)",
       url: "https://www.cdep.ro/ords/pls/parlam/structura2015.gp?cam=2&leg=2024&idl=1&idg=5",
@@ -4881,6 +4890,11 @@ export const parties: Party[] = [
       {
         name: "RFE/RL — The Far-Right Firebrand Too Dangerous To Run For Romania's Presidency",
         url: "https://www.rferl.org/a/sosoaca-romania-far-right-presidential-election/33209702.html",
+        accessedOn: '2026-09-09',
+      },
+      {
+        name: "Balkan Insight — European Parliament Lifts Romanian Far-Right MEP's Immunity",
+        url: "https://balkaninsight.com/2026/04/28/european-parliament-lifts-romanian-far-right-meps-immunity/bi/",
         accessedOn: '2026-09-09',
       },
     ],
@@ -4958,11 +4972,12 @@ export const parties: Party[] = [
     europeanRepresentation: {
       meps: 1,
       totalCountryMeps: 33,
+      europeanGroup: "Non-inscrits",
       source: {
-        name: 'Balkan Insight — European Parliament Lifts Romanian Far-Right MEP\'s Immunity',
-        url: 'https://balkaninsight.com/2026/04/28/european-parliament-lifts-romanian-far-right-meps-immunity/bi/',
-        accessedOn: '2026-09-09',
-        note: "Le parti avait remporté 2 sièges lors des élections européennes de juin 2024 (5,03% des voix) ; Diana Șoșoacă, non-inscrite, en restait la seule élue en avril 2026, date à laquelle le Parlement européen a levé son immunité.",
+        name: "Parlement européen, données ouvertes — députés en exercice",
+        url: "https://data.europarl.europa.eu/api/v2/meps/show-current",
+        accessedOn: '2026-12-25',
+        note: "Deux élus en 2024 ; Diana Șoșoacă siège encore pour le parti, que Luis-Vicențiu Lazarus a quitté en octobre 2025.",
       },
     },
     founded: 2021,
@@ -5050,10 +5065,10 @@ export const parties: Party[] = [
       meps: 0,
       totalCountryMeps: 15,
       source: {
-        name: 'The Slovak Spectator — 2024 Slovak European elections: Official results',
-        url: 'https://spectator.sme.sk/politics-and-society/c/2024-slovakia-european-elections-official-results',
-        accessedOn: '2026-09-09',
-        note: "Échec total aux élections européennes de juin 2024 : sous le seuil de représentation, le parti perd son siège au Parlement européen.",
+        name: "Parlement européen, données ouvertes — députés en exercice",
+        url: "https://data.europarl.europa.eu/api/v2/meps/show-current",
+        accessedOn: '2026-12-25',
+        note: "Aucun élu en 2024, comme en 2019 : le parti est resté sous le seuil de 5 %.",
       },
     },
     founded: 1990,
@@ -5140,14 +5155,14 @@ export const parties: Party[] = [
       },
     ],
     europeanRepresentation: {
-      meps: 1,
+      meps: 2,
       totalCountryMeps: 15,
       europeanGroup: "Europe des nations souveraines (ESN)",
       source: {
-        name: 'Parlement européen — résultats des élections européennes 2024, Slovaquie',
-        url: 'https://results.elections.europa.eu/en/national-results/slovakia/2024-2029/',
-        accessedOn: '2026-09-09',
-        note: "Milan Uhrík, président du parti, a été réélu député européen en 2024 malgré l'échec du parti au niveau national l'année précédente.",
+        name: "Parlement européen, données ouvertes — députés en exercice",
+        url: "https://data.europarl.europa.eu/api/v2/meps/show-current",
+        accessedOn: '2026-12-25',
+        note: "Milan Uhrík, président du parti, et Milan Mazurek, élus en 2024.",
       },
     },
     founded: 2021,
@@ -5285,12 +5300,12 @@ export const parties: Party[] = [
     europeanRepresentation: {
       meps: 1,
       totalCountryMeps: 15,
-      europeanGroup: 'Conservateurs et réformistes européens (ECR)',
+      europeanGroup: "Conservateurs et réformistes européens (ECR)",
       source: {
-        name: 'Parlement européen — résultats des élections européennes 2024, Danemark',
-        url: 'https://results.elections.europa.eu/en/national-results/denmark/2024-2029/',
-        accessedOn: '2026-09-09',
-        note: 'Première entrée du parti au Parlement européen, avec Kristoffer Hjort Storm comme élu.',
+        name: "Parlement européen, données ouvertes — députés en exercice",
+        url: "https://data.europarl.europa.eu/api/v2/meps/show-current",
+        accessedOn: '2026-12-25',
+        note: "Kristoffer Storm, premier élu du parti au Parlement européen.",
       },
     },
     founded: 2022,
@@ -5415,9 +5430,10 @@ export const parties: Party[] = [
       totalCountryMeps: 15,
       europeanGroup: "Patriotes pour l'Europe (PfE)",
       source: {
-        name: 'Wikipedia — Anders Vistisen',
-        url: 'https://en.wikipedia.org/wiki/Anders_Vistisen',
-        accessedOn: '2026-09-09',
+        name: "Parlement européen, données ouvertes — députés en exercice",
+        url: "https://data.europarl.europa.eu/api/v2/meps/show-current",
+        accessedOn: '2026-12-25',
+        note: "Majbritt Birkholm, depuis le 16 avril 2026 : elle remplace Anders Vistisen, élu au Folketing.",
       },
     },
     founded: 1995,
@@ -5837,13 +5853,13 @@ export const parties: Party[] = [
       },
     ],
     europeanRepresentation: {
-      meps: 1,
+      meps: 0,
       totalCountryMeps: 12,
-      europeanGroup: 'Conservateurs et réformistes européens (ECR)',
       source: {
-        name: 'Parlement européen — résultats des élections européennes 2024, Croatie',
-        url: 'https://www.europarl.europa.eu/cmsdata/291062/Factsheet%20HR%20sabor%2014112024.pdf',
-        accessedOn: '2026-09-09',
+        name: "Parlement européen, données ouvertes — députés en exercice",
+        url: "https://data.europarl.europa.eu/api/v2/meps/show-current",
+        accessedOn: '2026-12-25',
+        note: "Un élu en 2024, Stephen Nikola Bartulica, qui siège désormais pour DOMiNO au groupe des Conservateurs et réformistes européens (ECR).",
       },
     },
     localImplantation: {
@@ -5960,10 +5976,10 @@ export const parties: Party[] = [
       meps: 0,
       totalCountryMeps: 12,
       source: {
-        name: 'Wikipedia — Croatian Sovereignists',
-        url: 'https://en.wikipedia.org/wiki/Croatian_Sovereignists',
-        accessedOn: '2026-09-10',
-        note: "Un député européen élu en 2019 (avant même la fusion formelle du parti) ; aucun élu depuis les élections européennes de 2024.",
+        name: "Parlement européen, données ouvertes — députés en exercice",
+        url: "https://data.europarl.europa.eu/api/v2/meps/show-current",
+        accessedOn: '2026-12-25',
+        note: "Un élu en 2019, avant la fusion qui a créé le parti ; aucun en 2024.",
       },
     },
     localImplantation: {
@@ -6085,11 +6101,12 @@ export const parties: Party[] = [
     europeanRepresentation: {
       meps: 4,
       totalCountryMeps: 9,
-      europeanGroup: 'Parti populaire européen (PPE)',
+      europeanGroup: "Parti populaire européen (PPE, 3 élus) et Patriotes pour l'Europe (PfE, 1 élu)",
       source: {
-        name: 'Parlement européen — résultats des élections européennes 2024, Slovénie',
-        url: 'https://results.elections.europa.eu/en/national-results/slovenia/2024-2029/',
-        accessedOn: '2026-09-09',
+        name: "Parlement européen, données ouvertes — députés en exercice",
+        url: "https://data.europarl.europa.eu/api/v2/meps/show-current",
+        accessedOn: '2026-12-25',
+        note: "Branko Grims a quitté le groupe PPE en juillet 2026 et siège depuis le 17 novembre avec les Patriotes pour l'Europe.",
       },
     },
     founded: 1989,
@@ -6195,11 +6212,11 @@ export const parties: Party[] = [
     europeanRepresentation: {
       meps: 3,
       totalCountryMeps: 17,
-      europeanGroup: 'Europe des nations souveraines (ESN)',
+      europeanGroup: "Europe des nations souveraines (ESN)",
       source: {
-        name: 'Parlement européen — résultats des élections européennes 2024, Bulgarie',
-        url: 'https://results.elections.europa.eu/en/national-results/bulgaria/2024-2029/',
-        accessedOn: '2026-09-09',
+        name: "Parlement européen, données ouvertes — députés en exercice",
+        url: "https://data.europarl.europa.eu/api/v2/meps/show-current",
+        accessedOn: '2026-12-25',
       },
     },
     founded: 2014,
@@ -6418,10 +6435,10 @@ export const parties: Party[] = [
       meps: 0,
       totalCountryMeps: 7,
       source: {
-        name: 'European Parliament — 2024 European Parliament election in Estonia',
-        url: 'https://en.wikipedia.org/wiki/2024_European_Parliament_election_in_Estonia',
-        accessedOn: '2026-09-09',
-        note: "EKRE avait remporté 1 siège en juin 2024 (Jaak Madison), mais celui-ci a quitté le parti après l'élection avant de rejoindre le Parti du centre estonien en août 2024 : le parti n'a donc plus d'élu au Parlement européen depuis.",
+        name: "Parlement européen, données ouvertes — députés en exercice",
+        url: "https://data.europarl.europa.eu/api/v2/meps/show-current",
+        accessedOn: '2026-12-25',
+        note: "Un élu en 2024, Jaak Madison, qui a quitté le parti après l'élection et siège pour le Parti du centre.",
       },
     },
     founded: 2012,
@@ -6537,11 +6554,11 @@ export const parties: Party[] = [
     europeanRepresentation: {
       meps: 2,
       totalCountryMeps: 9,
-      europeanGroup: 'Conservateurs et réformistes européens (ECR)',
+      europeanGroup: "Conservateurs et réformistes européens (ECR)",
       source: {
-        name: 'Parlement européen — résultats des élections européennes 2024, Lettonie',
-        url: 'https://results.elections.europa.eu/en/national-results/latvia/2024-2029/',
-        accessedOn: '2026-09-09',
+        name: "Parlement européen, données ouvertes — députés en exercice",
+        url: "https://data.europarl.europa.eu/api/v2/meps/show-current",
+        accessedOn: '2026-12-25',
       },
     },
     founded: 2010,
@@ -6642,12 +6659,12 @@ export const parties: Party[] = [
     europeanRepresentation: {
       meps: 1,
       totalCountryMeps: 6,
-      europeanGroup: 'Conservateurs et réformistes européens (ECR)',
+      europeanGroup: "Non-inscrits",
       source: {
-        name: 'Wikipedia — 2024 European Parliament election in Luxembourg',
-        url: 'https://en.wikipedia.org/wiki/2024_European_Parliament_election_in_Luxembourg',
-        accessedOn: '2026-09-09',
-        note: "Fernand Kartheiser, élu — première entrée du parti au Parlement européen de son histoire.",
+        name: "Parlement européen, données ouvertes — députés en exercice",
+        url: "https://data.europarl.europa.eu/api/v2/meps/show-current",
+        accessedOn: '2026-12-25',
+        note: "Fernand Kartheiser, premier élu du parti au Parlement européen ; il siège hors du groupe ECR depuis le 4 juin 2025.",
       },
     },
     founded: 1987,
@@ -6755,12 +6772,12 @@ export const parties: Party[] = [
     europeanRepresentation: {
       meps: 1,
       totalCountryMeps: 6,
-      europeanGroup: 'Conservateurs et réformistes européens (ECR)',
+      europeanGroup: "Conservateurs et réformistes européens (ECR)",
       source: {
-        name: 'Cyprus Mail — Cyprus\' six MEPs: Elam and Fidias win seat, Akel loses one',
-        url: 'https://cyprus-mail.com/2024/06/10/cyprus-six-meps-elam-and-fidias-win-seat-akel-loses-one/',
-        accessedOn: '2026-09-09',
-        note: "Première entrée du parti au Parlement européen, avec Geadis Geadi comme élu.",
+        name: "Parlement européen, données ouvertes — députés en exercice",
+        url: "https://data.europarl.europa.eu/api/v2/meps/show-current",
+        accessedOn: '2026-12-25',
+        note: "Geadis Geadi, premier élu du parti au Parlement européen.",
       },
     },
     founded: 2008,

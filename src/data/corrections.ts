@@ -23,6 +23,21 @@ export interface Correction {
 
 export const corrections: Correction[] = [
   {
+    id: '2026-12-25-parlement-europeen',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/partis',
+    summary: {
+      fr: "Parlement européen : le nombre, le groupe ou le nom des eurodéputés étaient faux ou dépassés sur plusieurs fiches. Sont corrigés, d'après la liste officielle des députés en exercice : Rassemblement National (29 et non 30), AUR (3 et non 6), BSW (4 et non 5), Republika (2 et non 1) et Domovinski pokret (aucun et non 1) ; le groupe du SPD tchèque (Europe des nations souveraines) et la situation de l'ADR (non-inscrit) ; le nom de l'élue de Mi Hazánk (Zsuzsanna Borvendég et non László Toroczkai). Trois notes étaient fausses : le PiS n'est pas la première délégation du groupe ECR, Fratelli d'Italia y comptant plus d'élus ; le SNS n'a pas perdu de siège en 2024, n'en ayant obtenu aucun en 2019 ; le FVD a recueilli 2,49 % des voix en 2024, et non 1,9 %.",
+      en: "European Parliament: the number, group or name of MEPs was wrong or outdated in several entries. Corrected, from the official list of sitting members: Rassemblement National (29, not 30), AUR (3, not 6), BSW (4, not 5), Republika (2, not 1) and Domovinski pokret (none, not 1); the group of the Czech SPD (Europe of Sovereign Nations) and the position of the ADR (non-attached); the name of Mi Hazánk's MEP (Zsuzsanna Borvendég, not László Toroczkai). Three notes were wrong: PiS is not the largest delegation in the ECR group, where Fratelli d'Italia has more members; the SNS did not lose a seat in 2024, having won none in 2019; the FVD won 2.49% of the vote in 2024, not 1.9%.",
+    },
+    source: {
+      name: "Parlement européen, données ouvertes — députés en exercice",
+      url: 'https://data.europarl.europa.eu/api/v2/meps/show-current',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
     id: '2026-12-25-domovinski-pokret-opposition',
     date: '2026-12-25',
     kind: 'reclassement',
@@ -218,8 +233,8 @@ export const corrections: Correction[] = [
     kind: 'correction',
     page: '/partis/futuro-nazionale',
     summary: {
-      fr: "Futuro Nazionale : la fiche indiquait que tous ses parlementaires avaient été élus sous l'étiquette de la Lega. C'est le cas de la plupart de ses députés, mais pas de tous : Emanuele Pozzolo, le premier à l'avoir rejoint, venait de Fratelli d'Italia.",
-      en: "Futuro Nazionale: the entry said that all its parliamentarians had been elected under the Lega's label. That is true of most of its deputies, but not all: Emanuele Pozzolo, the first to join it, came from Fratelli d'Italia.",
+      fr: "Futuro Nazionale : la fiche indiquait que tous ses parlementaires avaient été élus sous l'étiquette de la Lega. C'est le cas de la plupart de ses députés, mais pas de tous : Emanuele Pozzolo, le premier à l'avoir rejoint, venait de Fratelli d'Italia. Elle écrivait aussi que Roberto Vannacci avait été expulsé du groupe Patriotes pour l'Europe : il l'a quitté le 3 février 2026, en même temps que la Lega.",
+      en: "Futuro Nazionale: the entry said that all its parliamentarians had been elected under the Lega's label. That is true of most of its deputies, but not all: Emanuele Pozzolo, the first to join it, came from Fratelli d'Italia. It also said that Roberto Vannacci had been expelled from the Patriots for Europe group: he left it on 3 February 2026, at the same time as the Lega.",
     },
     source: {
       name: "Wikipédia — Futuro Nazionale",

@@ -92,6 +92,9 @@ type NowItem = { key: string; title: string; pie?: { seats: number; total: numbe
  * local presence and its identity card (F4). National and European results are
  * kept apart from regional and local ones, which do not compare.
  */
+/** MEPs outside any group: a label of its own, not a group's name. */
+const NON_ATTACHED = /^Non-(inscrits|attached)$/;
+
 function PartyPageInner({ party }: { party: Party }) {
   const t = useTranslations('parties');
   const format = useFormatter();
@@ -136,6 +139,12 @@ function PartyPageInner({ party }: { party: Party }) {
     note: r.government?.summary,
     sources: resultSources(r),
   });
+  const wonLine = (r: ElectoralResult) => (
+    <span key="won" className="text-muted">
+      {t.rich('wonOn', { seats: r.seats, date: () => day(r.date) })}
+      {r.votePercent != null ? ` · ${t('votes', { pct: pct(r.votePercent) })}` : ''}
+    </span>
+  );
   // Seats held today, then the result they come from (lot 10): members leave,
   // join or lose their seat between two elections.
   const currentItem = (c: CurrentSeats, r?: ElectoralResult): NowItem => ({
@@ -147,14 +156,7 @@ function PartyPageInner({ party }: { party: Party }) {
         {t('seats', { seats: c.seats, total: c.totalSeats, share: share(c.seats, c.totalSeats) })}{' '}
         {t.rich('asOf', { date: () => day(c.source.accessedOn) })}
       </span>,
-      ...(r
-        ? [
-            <span key="won" className="text-muted">
-              {t.rich('wonOn', { seats: r.seats, date: () => day(r.date) })}
-              {r.votePercent != null ? ` · ${t('votes', { pct: pct(r.votePercent) })}` : ''}
-            </span>,
-          ]
-        : []),
+      ...(r ? [wonLine(r)] : []),
     ],
     note: [c.source.note && prose(c.source.note), r?.government?.summary].filter(Boolean).join(' ') || undefined,
     sources: [c.source, ...(r ? resultSources(r) : [])],
@@ -202,19 +204,15 @@ function PartyPageInner({ party }: { party: Party }) {
               title: t('europeanParliament'),
               pie: eu.totalCountryMeps ? { seats: eu.meps, total: eu.totalCountryMeps } : undefined,
               lines: [
-                eu.totalCountryMeps
-                  ? t('mepsOfTotalShare', { count: eu.meps, total: eu.totalCountryMeps, share: share(eu.meps, eu.totalCountryMeps) })
-                  : t('meps', { count: eu.meps }),
-                ...(eu.europeanGroup ? [t('europeanGroup', { group: eu.europeanGroup })] : []),
+                <span key="now">
+                  {eu.totalCountryMeps
+                    ? t('mepsOfTotalShare', { count: eu.meps, total: eu.totalCountryMeps, share: share(eu.meps, eu.totalCountryMeps) })
+                    : t('meps', { count: eu.meps })}{' '}
+                  {t.rich('asOf', { date: () => day(eu.source.accessedOn) })}
+                </span>,
+                ...(eu.europeanGroup ? [NON_ATTACHED.test(eu.europeanGroup) ? eu.europeanGroup : t('europeanGroup', { group: eu.europeanGroup })] : []),
                 // The party's own list at the last European election, when it ran (lot 5).
-                ...(euVote?.votePercent != null ? [t('votes', { pct: pct(euVote.votePercent) })] : []),
-                ...(euVote
-                  ? [
-                      <span key="when" className="text-muted">
-                        {t.rich('heldOn', { date: () => day(euVote.date) })}
-                      </span>,
-                    ]
-                  : []),
+                ...(euVote ? [wonLine(euVote)] : []),
               ],
               // One note when both figures come from the same results page.
               sources: !euVote ? [eu.source] : euVote.source.url === eu.source.url ? [euVote.source] : [eu.source, euVote.source],
