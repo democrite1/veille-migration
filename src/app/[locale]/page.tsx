@@ -150,9 +150,9 @@ function HomePageInner() {
               {SOURCE_KINDS.map((k) => {
                 const share = sources.counts[k] / sources.total;
                 return (
-                  <li key={k} className="grid grid-cols-[minmax(0,10rem)_minmax(0,1fr)_5.5rem] items-center gap-2.5">
+                  <li key={k} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2.5 gap-y-1.5 sm:grid-cols-[minmax(0,10rem)_minmax(0,1fr)_5.5rem]">
                     <span>{tm(`sources.kind.${k}`)}</span>
-                    <span className="relative h-2 border-l border-ink">
+                    <span className="relative order-last col-span-2 h-2 border-l border-ink sm:order-none sm:col-span-1">
                       <span className="absolute left-0 top-0 h-2 bg-accent" style={{ width: `${(share * 10_000) / axisMax}%` }} />
                     </span>
                     <span className="text-right">
@@ -161,14 +161,20 @@ function HomePageInner() {
                   </li>
                 );
               })}
-              <li aria-hidden="true" className="grid grid-cols-[minmax(0,10rem)_minmax(0,1fr)_5.5rem] gap-2.5 text-xs text-muted">
-                <span />
-                <span className="flex justify-between border-t border-muted pt-0.5">
+              <li aria-hidden="true" className="grid gap-2.5 text-xs text-muted sm:grid-cols-[minmax(0,10rem)_minmax(0,1fr)_5.5rem]">
+                <span className="hidden sm:block" />
+                <span className="relative block h-5 border-t border-muted">
                   {ticks.map((n) => (
-                    <span key={n}>{n === axisMax ? format.number(n / 100, { style: 'percent' }) : n}</span>
+                    <span
+                      key={n}
+                      className={`absolute top-0.5 whitespace-nowrap ${n === 0 ? '' : n === axisMax ? '-translate-x-full sm:-translate-x-1/2' : '-translate-x-1/2'}`}
+                      style={{ left: `${(n / axisMax) * 100}%` }}
+                    >
+                      {n === axisMax ? format.number(n / 100, { style: 'percent' }) : n}
+                    </span>
                   ))}
                 </span>
-                <span />
+                <span className="hidden sm:block" />
               </li>
             </ul>
             <figcaption className="fig-caption">{t('sourcesCaption', { count: sources.unverified })}</figcaption>
