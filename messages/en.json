@@ -170,7 +170,7 @@
         "official": "Official sources",
         "dataset": "Datasets and academic work",
         "wikipedia": "Wikipedia",
-        "press": "Press",
+        "press": "Press and other websites",
         "party": "Party documents and accounts"
       },
       "kindLine": "{label}: {count} ({percent})",

@@ -60,7 +60,11 @@ function HomePageInner() {
     [legislation.length, t('statLaws', { count: legislation.length })],
     [sources.total, t('statSources', { count: sources.total })],
   ];
-  const maxShare = 0.4;
+  // Axis of figure 3: up to the first round tick above the longest bar, whatever the shares become.
+  const topShare = Math.max(...SOURCE_KINDS.map((k) => sources.counts[k] / sources.total));
+  const tickStep = topShare > 0.6 ? 20 : 10;
+  const axisMax = Math.ceil((topShare * 100) / tickStep) * tickStep;
+  const ticks = Array.from({ length: axisMax / tickStep + 1 }, (_, i) => i * tickStep);
 
   return (
     <div>
@@ -149,7 +153,7 @@ function HomePageInner() {
                   <li key={k} className="grid grid-cols-[minmax(0,10rem)_minmax(0,1fr)_5.5rem] items-center gap-2.5">
                     <span>{tm(`sources.kind.${k}`)}</span>
                     <span className="relative h-2 border-l border-ink">
-                      <span className="absolute left-0 top-0 h-2 bg-accent" style={{ width: `${Math.min(100, (share / maxShare) * 100)}%` }} />
+                      <span className="absolute left-0 top-0 h-2 bg-accent" style={{ width: `${(share * 10_000) / axisMax}%` }} />
                     </span>
                     <span className="text-right">
                       {sources.counts[k]} · {format.number(share, { style: 'percent' })}
@@ -160,11 +164,9 @@ function HomePageInner() {
               <li aria-hidden="true" className="grid grid-cols-[minmax(0,10rem)_minmax(0,1fr)_5.5rem] gap-2.5 text-xs text-muted">
                 <span />
                 <span className="flex justify-between border-t border-muted pt-0.5">
-                  <span>0</span>
-                  <span>10</span>
-                  <span>20</span>
-                  <span>30</span>
-                  <span>40 %</span>
+                  {ticks.map((n) => (
+                    <span key={n}>{n === axisMax ? format.number(n / 100, { style: 'percent' }) : n}</span>
+                  ))}
                 </span>
                 <span />
               </li>
