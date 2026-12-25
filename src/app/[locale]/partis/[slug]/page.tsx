@@ -112,6 +112,7 @@ function PartyPageInner({ party }: { party: Party }) {
   const steps = party.actionStatusHistory ?? [];
   const statusSources = [party.electoralStatusSource, ...(party.electoralStatusMoreSources ?? [])];
   const localSources = local ? [local.source, ...(local.moreSources ?? [])] : [];
+  const descriptionSources = party.descriptionSources ?? [];
 
   // Current situation: the latest result in each assembly (history is sorted
   // most recent first), grouped by tier. Only tiers with sourced figures show.
@@ -257,6 +258,7 @@ function PartyPageInner({ party }: { party: Party }) {
     ...regionalResults.map((r) => r.source),
     eu?.source,
     ...localSources,
+    ...descriptionSources,
     party.classificationSource,
   ]);
 
@@ -293,7 +295,10 @@ function PartyPageInner({ party }: { party: Party }) {
         <CountryBanner countryCode={party.countryCode} countryLabel={countryName(party.countryCode, locale)} />
         <h1 className="h-page mt-1">{party.name}</h1>
         <p className="mt-2 italic text-muted">{party.positioning}</p>
-        <p className="mx-auto mt-5 max-w-measure text-[1.05rem] leading-relaxed">{prose(party.description)}</p>
+        <p className="mx-auto mt-5 max-w-measure text-[1.05rem] leading-relaxed">
+          {prose(party.description)}
+          {descriptionSources.length ? <Ref n={descriptionSources.map(refOf)} /> : null}
+        </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2.5">
           <ElectoralStatusBadge status={party.electoralStatus} />
           <IntentionBadge classification={party.intention} />
@@ -431,7 +436,14 @@ function PartyPageInner({ party }: { party: Party }) {
       <Section
         id="s-profile"
         title={t('sectionProfile')}
-        notes={<SourceCite source={party.classificationSource} refNo={refOf(party.classificationSource)} label={t('classificationSource')} />}
+        notes={
+          <>
+            {descriptionSources.map((s) => (
+              <SourceCite key={refOf(s)} source={s} refNo={refOf(s)} label={t('descriptionSource')} />
+            ))}
+            <SourceCite source={party.classificationSource} refNo={refOf(party.classificationSource)} label={t('classificationSource')} />
+          </>
+        }
       >
         <dl className="grid grid-cols-[minmax(0,10rem)_minmax(0,1fr)] gap-x-5 gap-y-2">
           {party.founded ? (

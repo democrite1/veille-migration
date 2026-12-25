@@ -646,12 +646,12 @@ export const elections: Election[] = [
     date: '2026-02-08',
     status: 'resultat_connu',
     result:
-      "Scrutin anticipé convoqué par la Première ministre Sanae Takaichi, qui obtient pour le PLD 316 sièges sur 465 — la plus large majorité jamais réunie par un parti seul depuis 1945. Sanseitō, parti nationaliste anti-immigration, passe de 3 à 15 sièges (7,44% à la proportionnelle) et devient l'une des principales forces d'opposition, sept mois après ses gains aux sénatoriales. Le Parti conservateur du Japon perd en revanche ses 3 sièges.",
+      "Scrutin anticipé convoqué par la Première ministre Sanae Takaichi, qui obtient pour le PLD 316 sièges sur 465 — la plus large majorité jamais réunie par un parti seul depuis 1945. Sanseitō, parti nationaliste anti-immigration, passe de 3 à 15 sièges (7,44% à la proportionnelle) et devient le troisième parti d'opposition en nombre de sièges, sept mois après ses gains aux sénatoriales. Le Parti conservateur du Japon perd en revanche ses 3 sièges.",
     totalSeats: 465,
     source: {
       name: 'Wikipedia — 2026 Japanese general election',
       url: 'https://en.wikipedia.org/wiki/2026_Japanese_general_election',
-      accessedOn: '2026-09-13',
+      accessedOn: '2026-12-25',
     },
   },
   {

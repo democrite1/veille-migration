@@ -190,6 +190,18 @@ export const parties: Party[] = [
     founded: 1972,
     description:
       "Fondé en 1972 sous le nom de Front National, renommé Rassemblement National en 2018. Présidé par Jordan Bardella ; Marine Le Pen est sa candidate à l'élection présidentielle de 2027.",
+    descriptionSources: [
+      {
+        name: "Wikipédia — Rassemblement national",
+        url: "https://fr.wikipedia.org/wiki/Rassemblement_national",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "Wikipédia — Élection présidentielle française de 2027",
+        url: "https://fr.wikipedia.org/wiki/%C3%89lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'reconquete',
@@ -276,6 +288,13 @@ export const parties: Party[] = [
     founded: 2021,
     description:
       "Fondé par Éric Zemmour en décembre 2021. Après les élections européennes de 2024, le bureau exécutif s'est resserré autour d'Éric Zemmour, Sarah Knafo et Stanislas Rigault.",
+    descriptionSources: [
+      {
+        name: "Wikipédia — Reconquête (parti politique)",
+        url: "https://fr.wikipedia.org/wiki/Reconqu%C3%AAte_(parti_politique)",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'udr',
@@ -284,12 +303,24 @@ export const parties: Party[] = [
     positioning: "Droite nationale et identitaire, classée union de l'extrême droite (UXD) par le ministère de l'Intérieur",
     electoralStatus: 'opposition',
     electoralStatusDetail:
-      "Dix-sept députés, de quoi former son propre groupe à l'Assemblée nationale, et deux sénateurs, inscrits avec ceux du RN dans le groupe « Union nationale pour les territoires ». Aux municipales de mars 2026, le parti a remporté Nice, cinquième ville de France, où Éric Ciotti a été élu maire, ainsi que Montauban, soit une dizaine de mairies au total. Fondé sept semaines après les législatives de juillet 2024, dont ses députés sont issus, il n'a jamais disputé d'élections législatives sous son propre nom.",
+      "Dix-sept députés, de quoi former son propre groupe à l'Assemblée nationale, et deux sénateurs, inscrits avec ceux du RN dans le groupe « Union nationale pour les territoires ». Aux municipales de mars 2026, le parti a remporté Nice, cinquième ville de France, où Éric Ciotti a été élu maire, ainsi que Montauban, soit une dizaine de mairies au total. Fondé le 31 août 2024, après les législatives, il n'a pas encore disputé d'élections législatives générales sous son propre nom, mais il a gagné deux partielles : Pierre-Henri Carbonnel en Tarn-et-Garonne (12 octobre 2025) et Antoine Valentin en Haute-Savoie (1er février 2026).",
     electoralStatusSource: {
       name: "Wikipédia — Union des droites pour la République",
       url: "https://fr.wikipedia.org/wiki/Union_des_droites_pour_la_R%C3%A9publique",
       accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "Wikipédia — Pierre-Henri Carbonnel",
+        url: "https://fr.wikipedia.org/wiki/Pierre-Henri_Carbonnel",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "Wikipédia — Antoine Valentin",
+        url: "https://fr.wikipedia.org/wiki/Antoine_Valentin",
+        accessedOn: '2026-12-25',
+      },
+    ],
     currentSeats: [
       {
         chamber: "Assemblée nationale",
@@ -377,7 +408,14 @@ export const parties: Party[] = [
     },
     founded: 2024,
     description:
-      "Né le 31 août 2024 de la rupture d'Éric Ciotti avec Les Républicains, dont il présidait le parti, après son ralliement au Rassemblement national pour les législatives anticipées de juillet 2024 — décision qui avait provoqué sa tentative d'exclusion puis la scission du parti. Prolonge une structure créée en 2012 sous le nom d'Association des Amis d'Éric Ciotti. C'est aujourd'hui la charnière entre la droite parlementaire classique et le RN.",
+      "Né le 31 août 2024 de la rupture d'Éric Ciotti avec Les Républicains, qu'il présidait, après son ralliement au Rassemblement national pour les législatives anticipées de juillet 2024. Cette décision avait provoqué une tentative d'exclusion, puis la scission du parti. Prolonge une structure créée en 2012 sous le nom d'Association des Amis d'Éric Ciotti.",
+    descriptionSources: [
+      {
+        name: "Wikipédia — Union des droites pour la République",
+        url: "https://fr.wikipedia.org/wiki/Union_des_droites_pour_la_R%C3%A9publique",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'afd',
@@ -596,6 +634,13 @@ export const parties: Party[] = [
     founded: 2013,
     description:
       "Fondé en 2013, d'abord sur une ligne anti-euro avant de se recentrer sur l'immigration et l'identité nationale à partir de 2015. Depuis les élections fédérales de 2025, deuxième force politique du Bundestag.",
+    descriptionSources: [
+      {
+        name: "Wikipedia — Alternative for Germany",
+        url: "https://en.wikipedia.org/wiki/Alternative_for_Germany",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'bsw',
@@ -781,6 +826,18 @@ export const parties: Party[] = [
     founded: 2024,
     description:
       "Fondé en janvier 2024 par Sahra Wagenknecht, ancienne figure de proue de Die Linke, après sa rupture avec ce parti. Appelé Bündnis Sahra Wagenknecht jusqu'au 30 septembre 2026, il a changé de nom en gardant son sigle. Combine positions économiques de gauche (hausse du salaire minimum, des retraites, plafonnement des loyers) et ligne restrictive sur l'immigration et l'octroi de l'asile.",
+    descriptionSources: [
+      {
+        name: "Wikipedia — BSW (political party)",
+        url: "https://en.wikipedia.org/wiki/BSW_(political_party)",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "Stuttgarter Zeitung — Warum hat das BSW jetzt einen neuen Namen?",
+        url: "https://www.stuttgarter-zeitung.de/politik/buendnis-sahra-wagenknecht-warum-hat-das-bsw-einen-neuen-namen-79520728.html",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'reform-uk',
@@ -906,6 +963,13 @@ export const parties: Party[] = [
     founded: 2018,
     description:
       "Fondé en 2018 sous le nom Brexit Party, renommé Reform UK en 2021. Dirigé par Nigel Farage depuis le 3 juin 2024.",
+    descriptionSources: [
+      {
+        name: "Wikipedia — Reform UK",
+        url: "https://en.wikipedia.org/wiki/Reform_UK",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'restore-britain',
@@ -914,7 +978,7 @@ export const parties: Party[] = [
     positioning: 'Ethno-nationaliste, extrême droite',
     electoralStatus: 'opposition',
     electoralStatusDetail:
-      "Un député sur 650 à la Chambre des communes : son fondateur Rupert Lowe, élu de Great Yarmouth en 2024 sous l'étiquette Reform UK avant d'en être suspendu en mars 2025. Le parti revendique 130 000 adhérents cotisants en juin 2026 — davantage que la plupart des partis établis britanniques — et 37 conseillers locaux au 10 août 2026, dont sept élus du Kent ralliés en bloc. Les intentions de vote nationales oscillaient entre 7 et 9% au printemps 2026. Advance UK, parti rival fondé le même jour par un autre ancien de Reform UK, Ben Habib, a été dissous le 10 juillet 2026 pour ne pas diviser cet espace politique.",
+      "Un député sur 650 à la Chambre des communes : son fondateur Rupert Lowe, élu de Great Yarmouth en 2024 sous l'étiquette Reform UK avant d'en être suspendu en mars 2025. Le parti revendique 130 000 adhérents cotisants (juin 2026) et compte 39 conseillers locaux (20 novembre 2026) ; sept élus du comté de Kent l'avaient rejoint en bloc en février. Les intentions de vote nationales oscillaient entre 7 et 9 % au printemps 2026. Advance UK, parti rival fondé le même jour par un autre ancien de Reform UK, Ben Habib, a été dissous le 10 juillet 2026 pour ne pas diviser cet espace politique.",
     electoralStatusSource: {
       name: "Wikipedia — Restore Britain",
       url: "https://en.wikipedia.org/wiki/Restore_Britain",
@@ -1002,17 +1066,24 @@ export const parties: Party[] = [
     ],
     localImplantation: {
       summary:
-        "37 conseillers locaux au 10 août 2026, répartis sur dix-sept collectivités anglaises, galloises et écossaises — un maillage constitué pour l'essentiel par ralliements d'élus en cours de mandat plutôt que par conquête électorale. Seule exception : aux élections locales anglaises du 7 mai 2026, sa structure affiliée Great Yarmouth First a remporté la totalité des dix sièges qu'elle briguait (neuf au conseil du comté de Norfolk, un au conseil d'arrondissement de Great Yarmouth), dans le fief parlementaire de Rupert Lowe.",
-      localCouncillors: 37,
+        "39 conseillers locaux au 20 novembre 2026, venus pour l'essentiel d'autres partis en cours de mandat. Aux élections locales anglaises du 7 mai 2026, sa structure affiliée Great Yarmouth First a remporté les dix sièges qu'elle briguait (neuf au conseil du comté de Norfolk, un au conseil d'arrondissement de Great Yarmouth), dans la circonscription de Rupert Lowe.",
+      localCouncillors: 39,
       source: {
-        name: 'Wikipedia — Restore Britain',
-        url: 'https://en.wikipedia.org/wiki/Restore_Britain',
-        accessedOn: '2026-09-13',
+        name: "Wikipedia — Restore Britain",
+        url: "https://en.wikipedia.org/wiki/Restore_Britain",
+        accessedOn: '2026-12-25',
       },
     },
     founded: 2026,
     description:
-      "Lancé le 30 juin 2025 comme simple groupe de pression par Rupert Lowe, député de Great Yarmouth exclu de Reform UK trois mois plus tôt, puis converti en parti politique le 13 février 2026 et enregistré auprès de l'Electoral Commission le 20 mars. Le parti le plus jeune de ce répertoire. Il a disputé trois scrutins durant son premier semestre d'existence.",
+      "Lancé le 30 juin 2025 comme simple groupe de pression par Rupert Lowe, député de Great Yarmouth suspendu de Reform UK en mars 2025, puis converti en parti politique le 13 février 2026 et enregistré auprès de l'Electoral Commission le 20 mars. Le parti le plus jeune de ce répertoire. Il a disputé trois scrutins durant son premier semestre d'existence.",
+    descriptionSources: [
+      {
+        name: "Wikipedia — Restore Britain",
+        url: "https://en.wikipedia.org/wiki/Restore_Britain",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'fratelli-italia',
@@ -1260,6 +1331,13 @@ export const parties: Party[] = [
     founded: 2012,
     description:
       "Fondé en 2012 par Giorgia Meloni et d'autres dissidents du Peuple de la Liberté, dans la continuité de l'Alleanza Nazionale et, plus loin, du MSI néofasciste. Premier parti italien depuis les élections de septembre 2022.",
+    descriptionSources: [
+      {
+        name: "Wikipedia — Brothers of Italy",
+        url: "https://en.wikipedia.org/wiki/Brothers_of_Italy",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'lega',
@@ -1505,9 +1583,21 @@ export const parties: Party[] = [
         accessedOn: '2026-12-25',
       },
     },
-    founded: 1989,
+    founded: 2017,
     description:
-      "Fondé en 1989 sous le nom de Lega Nord, mouvement régionaliste et autonomiste du nord de l'Italie. Recentré sur l'immigration et le nationalisme italien à l'échelle du pays par Matteo Salvini, secrétaire fédéral du parti depuis 2013, qui l'a renommé Lega en 2018.",
+      "Créé le 14 décembre 2017 sous le nom de Lega per Salvini Premier, ce parti a pris la suite de la Lega Nord, mouvement régionaliste et autonomiste du nord de l'Italie fondé en 1989. Matteo Salvini, secrétaire de la Lega Nord depuis décembre 2013, l'a étendu à toute l'Italie, sur une ligne anti-immigration et eurosceptique.",
+    descriptionSources: [
+      {
+        name: "Wikipedia — Lega (political party)",
+        url: "https://en.wikipedia.org/wiki/Lega_(political_party)",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "Wikipedia — Lega Nord",
+        url: "https://en.wikipedia.org/wiki/Lega_Nord",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'futuro-nazionale',
@@ -1600,6 +1690,18 @@ export const parties: Party[] = [
     founded: 2026,
     description:
       "Fondé le 6 février 2026 par Roberto Vannacci, général de division à la retraite devenu eurodéputé, trois jours après sa rupture avec la Lega dont il était vice-secrétaire — l'aboutissement de mois de tensions internes sur ses positions. Révélé au grand public par son livre « Il mondo al contrario » (2023), qui lui avait valu une sanction disciplinaire de l'armée italienne. Le parti revendique plus de 160 000 adhérents.",
+    descriptionSources: [
+      {
+        name: "Wikipedia — National Future",
+        url: "https://en.wikipedia.org/wiki/National_Future",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "Wikipedia — Roberto Vannacci",
+        url: "https://en.wikipedia.org/wiki/Roberto_Vannacci",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'pvv',
@@ -1760,6 +1862,13 @@ export const parties: Party[] = [
     founded: 2006,
     description:
       'Fondé par Geert Wilders en 2006. Parti à adhérent unique (Wilders en est le seul membre officiel), structure atypique parmi les partis néerlandais.',
+    descriptionSources: [
+      {
+        name: "Wikipedia — Party for Freedom",
+        url: "https://en.wikipedia.org/wiki/Party_for_Freedom",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'ja21',
@@ -1892,6 +2001,13 @@ export const parties: Party[] = [
     founded: 2020,
     description:
       "Fondé en 2020 par Joost Eerdmans et Annabel Nanninga, dissidents de Forum voor Democratie (FvD). Dirigé par Joost Eerdmans.",
+    descriptionSources: [
+      {
+        name: "Wikipedia — JA21",
+        url: "https://en.wikipedia.org/wiki/JA21",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'fvd',
@@ -2039,6 +2155,13 @@ export const parties: Party[] = [
     founded: 2016,
     description:
       "Fondé en 2016 par Thierry Baudet et Henk Otten sur une ligne eurosceptique et conservatrice, réorientée vers un populisme plus radical à partir de 2020. Baudet en reste le président malgré plusieurs scissions internes.",
+    descriptionSources: [
+      {
+        name: "Wikipedia — Forum for Democracy",
+        url: "https://en.wikipedia.org/wiki/Forum_for_Democracy",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'gop-trump',
@@ -2174,6 +2297,13 @@ export const parties: Party[] = [
     founded: 1854,
     description:
       "Contrairement aux autres fiches de cet annuaire, le Parti républicain est une coalition large et non un parti anti-immigration mono-thématique. Son inclusion reflète les priorités explicitement affichées dans son programme officiel 2024 et les mesures prises depuis par l'administration Trump, pas une classification de l'ensemble du parti sur toute son histoire.",
+    descriptionSources: [
+      {
+        name: "Wikipedia — Republican Party (United States)",
+        url: "https://en.wikipedia.org/wiki/Republican_Party_(United_States)",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'sverigedemokraterna',
@@ -2324,7 +2454,14 @@ export const parties: Party[] = [
     },
     founded: 1988,
     description:
-      "Fondé en 1988, avec des origines documentées dans des mouvements d'extrême droite et néonazis suédois dont le parti a formellement rompu au tournant des années 2010. Dirigé par Jimmie Åkesson depuis 2005.",
+      "Fondé en 1988, avec des origines documentées dans des mouvements d'extrême droite et néonazis suédois. Le parti a commencé à s'en éloigner à la fin des années 1990 et a présenté des excuses officielles en 2025. Dirigé par Jimmie Åkesson depuis 2005.",
+    descriptionSources: [
+      {
+        name: "Wikipedia — Sweden Democrats",
+        url: "https://en.wikipedia.org/wiki/Sweden_Democrats",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'fpo',
@@ -2632,6 +2769,13 @@ export const parties: Party[] = [
     founded: 1956,
     description:
       'Fondé en 1956, en partie par d\'anciens membres du parti nazi et du VdU. Dirigé par Herbert Kickl depuis 2021.',
+    descriptionSources: [
+      {
+        name: "Wikipedia — Freedom Party of Austria",
+        url: "https://en.wikipedia.org/wiki/Freedom_Party_of_Austria",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'vox',
@@ -2853,7 +2997,14 @@ export const parties: Party[] = [
     },
     founded: 2013,
     description:
-      "Fondé en 2013 par des dissidents du Parti populaire (PP), dont Santiago Abascal, qui préside le parti depuis sa création.",
+      "Fondé le 17 décembre 2013 par des dissidents du Parti populaire (PP). L'un d'eux, Santiago Abascal, préside le parti depuis le 20 septembre 2014 ; le premier président, en mars 2014, était Alejo Vidal-Quadras.",
+    descriptionSources: [
+      {
+        name: "Wikipedia — Vox (political party)",
+        url: "https://en.wikipedia.org/wiki/Vox_(political_party)",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'se-acabo-la-fiesta',
@@ -2948,6 +3099,13 @@ export const parties: Party[] = [
     founded: 2024,
     description:
       "Fondé en 2024 par Luis « Alvise » Pérez, personnalité des réseaux sociaux, d'abord comme simple liste électorale pour les européennes avant de se structurer en parti politique national en 2025.",
+    descriptionSources: [
+      {
+        name: "Wikipedia — Se Acabó La Fiesta",
+        url: "https://en.wikipedia.org/wiki/Se_Acab%C3%B3_La_Fiesta",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'fidesz',
@@ -3098,7 +3256,19 @@ export const parties: Party[] = [
     },
     founded: 1988,
     description:
-      "Fondé en 1988 comme mouvement libéral anti-communiste, réorienté vers le national-conservatisme sous la direction de Viktor Orbán à partir des années 1990. Premier ministre de 2010 à 2026.",
+      "Fondé en 1988 comme mouvement libéral anticommuniste, réorienté vers le national-conservatisme sous la direction de Viktor Orbán à partir des années 1990. Viktor Orbán a été Premier ministre de 1998 à 2002, puis de 2010 à 2026.",
+    descriptionSources: [
+      {
+        name: "Wikipedia — Fidesz",
+        url: "https://en.wikipedia.org/wiki/Fidesz",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "Wikipedia — Viktor Orbán",
+        url: "https://en.wikipedia.org/wiki/Viktor_Orb%C3%A1n",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'mi-hazank',
@@ -3107,7 +3277,7 @@ export const parties: Party[] = [
     positioning: 'Extrême droite, ultranationaliste',
     electoralStatus: 'opposition',
     electoralStatusDetail:
-      "Six sièges à l'Országgyűlés, un score stable entre les élections de 2022 et celles d'avril 2026 (5,6 à 5,9 % des voix selon le mode de scrutin). Décrit par les observateurs comme le parti le plus radical à entrer au Parlement hongrois depuis la Seconde Guerre mondiale. Troisième force parlementaire depuis 2026, loin derrière Tisza (141 sièges) et le Fidesz (52 sièges), sans participation gouvernementale.",
+      "Six sièges à l'Országgyűlés, un score stable entre les élections de 2022 et celles d'avril 2026 (5,6 à 5,9 % des voix selon le mode de scrutin). Troisième force parlementaire depuis 2026, loin derrière Tisza (141 sièges) et le Fidesz (52 sièges), sans participation gouvernementale.",
     electoralStatusSource: {
       name: 'Wikipedia — 2026 Hungarian parliamentary election',
       url: 'https://en.wikipedia.org/wiki/2026_Hungarian_parliamentary_election',
@@ -3225,7 +3395,14 @@ export const parties: Party[] = [
     },
     founded: 2018,
     description:
-      "Fondé en 2018 par László Toroczkai, maire d'Ásotthalom et ancien vice-président du Jobbik, après sa rupture avec ce dernier qu'il jugeait en voie de normalisation. Réunit d'anciens cadres du Jobbik et de la Garde hongroise (Magyar Gárda), milice paramilitaire dissoute par la justice en 2009.",
+      "Fondé en 2018 par László Toroczkai, alors maire d'Ásotthalom et ancien vice-président du Jobbik, avec d'autres dissidents de ce parti, qu'ils jugeaient devenu trop modéré. En mai 2019, il a annoncé la création de la Légion nationale, un groupe en uniforme comparable à la Garde hongroise (Magyar Gárda), branche paramilitaire du Jobbik interdite en 2009.",
+    descriptionSources: [
+      {
+        name: "Wikipedia — Our Homeland Movement",
+        url: "https://en.wikipedia.org/wiki/Our_Homeland_Movement",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'perussuomalaiset',
@@ -3361,6 +3538,13 @@ export const parties: Party[] = [
     founded: 1995,
     description:
       "Fondé en 1995 dans la continuité du Parti rural finlandais. Dirigé par Riikka Purra depuis 2021.",
+    descriptionSources: [
+      {
+        name: "Wikipedia — Finns Party",
+        url: "https://en.wikipedia.org/wiki/Finns_Party",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'vlaams-belang',
@@ -3519,7 +3703,19 @@ export const parties: Party[] = [
     },
     founded: 2004,
     description:
-      "Fondé en 2004 en remplacement du Vlaams Blok, dissous par la justice belge pour infraction aux lois anti-racisme. Dirigé par Tom Van Grieken depuis 2014.",
+      "Fondé le 14 novembre 2004 pour succéder au Vlaams Blok. Ce parti s'est dissous le même jour, après que la Cour de cassation a confirmé la condamnation de trois associations qui lui étaient liées, pour infraction à la loi contre le racisme. Dirigé par Tom Van Grieken depuis 2014.",
+    descriptionSources: [
+      {
+        name: "Wikipedia — Vlaams Blok",
+        url: "https://en.wikipedia.org/wiki/Vlaams_Blok",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "Wikipedia — Vlaams Belang",
+        url: "https://en.wikipedia.org/wiki/Vlaams_Belang",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'udc-svp',
@@ -3636,7 +3832,14 @@ export const parties: Party[] = [
     },
     founded: 1971,
     description:
-      "Fondé en 1971 par fusion de partis agrariens et bourgeois cantonaux, réorienté vers le national-conservatisme à partir des années 1990 sous l'impulsion de Christoph Blocher.",
+      "Né le 22 septembre 1971 de la fusion du Parti des paysans, artisans et indépendants et du Parti démocratique suisse, réorienté vers le national-conservatisme à partir des années 1990 sous l'impulsion de Christoph Blocher.",
+    descriptionSources: [
+      {
+        name: "Wikipédia — Union démocratique du centre",
+        url: "https://fr.wikipedia.org/wiki/Union_d%C3%A9mocratique_du_centre",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'chega',
@@ -3801,7 +4004,19 @@ export const parties: Party[] = [
     },
     founded: 2019,
     description:
-      "Fondé en 2019 par André Ventura, ancien commentateur sportif et membre du PSD. Quatrième, puis deuxième force politique du pays en l'espace de six ans.",
+      "Fondé en 2019 par André Ventura, ancien commentateur sportif et membre du PSD. Un seul député élu en 2019, troisième force du Parlement en 2022 (12 sièges) et en 2024 (50), deuxième depuis 2025 (60).",
+    descriptionSources: [
+      {
+        name: "Wikipedia — Chega",
+        url: "https://en.wikipedia.org/wiki/Chega",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "Wikipedia — André Ventura",
+        url: "https://en.wikipedia.org/wiki/Andr%C3%A9_Ventura",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'pis',
@@ -4000,7 +4215,24 @@ export const parties: Party[] = [
     },
     founded: 2001,
     description:
-      "Fondé le 13 juin 2001 par les frères Jarosław et Lech Kaczyński, et dirigé par Jarosław Kaczyński depuis 2003. Au pouvoir de 2015 à 2023, il a fait du refus des quotas européens de relocalisation puis de la fermeture de la frontière biélorusse l'un des axes centraux de son action, tout en ouvrant parallèlement le pays à une immigration de travail ukrainienne et asiatique de grande ampleur — une tension que ses concurrents de la Konfederacja lui reprochent régulièrement.",
+      "Fondé le 13 juin 2001 par les frères Jarosław et Lech Kaczyński, et dirigé par Jarosław Kaczyński depuis 2003. Au pouvoir de 2015 à 2023, il s'est opposé aux quotas européens de relocalisation des migrants et a fait construire une barrière à la frontière biélorusse. L'immigration de travail est restée importante sous son gouvernement : en 2022, la Pologne a délivré un visa de travail sur trois dans l'Union européenne.",
+    descriptionSources: [
+      {
+        name: "Wikipedia — Law and Justice",
+        url: "https://en.wikipedia.org/wiki/Law_and_Justice",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "Wikipedia — Belarus–Poland border barrier",
+        url: "https://en.wikipedia.org/wiki/Belarus%E2%80%93Poland_border_barrier",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "Wikipedia — Polish cash-for-visa scandal",
+        url: "https://en.wikipedia.org/wiki/Polish_cash-for-visa_scandal",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'konfederacja',
@@ -4150,7 +4382,14 @@ export const parties: Party[] = [
     },
     founded: 2018,
     description:
-      "Coalition électorale fondée en 2018, transformée en parti en 2023, réunissant des courants nationalistes (Ruch Narodowy) et libertariens (Nowa Nadzieja). Coprésidée par Krzysztof Bosak et Sławomir Mentzen.",
+      "Coalition fondée le 6 décembre 2018 et enregistrée le 25 juillet 2019 sous le nom de Konfederacja Wolność i Niepodległość. Elle réunit des courants nationalistes (Ruch Narodowy) et libertariens (Nowa Nadzieja). Coprésidée par Krzysztof Bosak et Sławomir Mentzen.",
+    descriptionSources: [
+      {
+        name: "Wikipedia — Confederation Liberty and Independence",
+        url: "https://en.wikipedia.org/wiki/Confederation_Liberty_and_Independence",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'konfederacja-korony-polskiej',
@@ -4159,7 +4398,7 @@ export const parties: Party[] = [
     positioning: 'National-catholique, ultranationaliste, extrême droite',
     electoralStatus: 'opposition',
     electoralStatusDetail:
-      "Trois députés à la Diète depuis juin 2025 (dont un ancien député du PiS ayant fait défection en juin 2025), suffisant pour former un groupe parlementaire (koło) autonome — sans avoir remporté de siège lors d'une élection dédiée. Grzegorz Braun, président du parti, a terminé quatrième à l'élection présidentielle de mai 2025 avec 6,3% des voix, avant d'être exclu de la Konfederacja pour avoir maintenu sa candidature contre la ligne officielle du mouvement.",
+      "Trois députés à la Diète depuis juin 2025 (dont un ancien député du PiS ayant fait défection en juin 2025), suffisant pour former un groupe parlementaire (koło) autonome — sans avoir remporté de siège lors d'une élection dédiée. Grzegorz Braun, président du parti, a terminé quatrième à l'élection présidentielle de mai 2025 avec 6,3 % des voix. Il avait été exclu de la Konfederacja le 17 janvier 2025, pour avoir maintenu sa candidature contre l'avis des instances de la coalition.",
     electoralStatusSource: {
       name: "Sejm RP — clubs et cercles parlementaires (10e législature), données ouvertes",
       url: "https://api.sejm.gov.pl/sejm/term10/clubs",
@@ -4170,6 +4409,11 @@ export const parties: Party[] = [
         name: "Notes from Poland — Polish far-right leader Braun again stripped of legal immunity",
         url: "https://notesfrompoland.com/2025/11/13/polish-far-right-leader-braun-again-stripped-of-legal-immunity-by-european-parliament/",
         accessedOn: '2026-09-09',
+      },
+      {
+        name: "Wikipedia — Confederation of the Polish Crown",
+        url: "https://en.wikipedia.org/wiki/Confederation_of_the_Polish_Crown",
+        accessedOn: '2026-12-25',
       },
     ],
     currentSeats: [
@@ -4225,7 +4469,14 @@ export const parties: Party[] = [
     },
     founded: 2019,
     description:
-      "Fondé en 2019 par Grzegorz Braun, réalisateur et homme politique, sur une ligne national-catholique et ultranationaliste. D'abord allié électoral de la Konfederacja, dont il a rompu début 2025.",
+      "Fondé en 2019 par Grzegorz Braun, réalisateur et homme politique, sur une ligne national-catholique et ultranationaliste. Membre de la Konfederacja jusqu'au 17 janvier 2025 : la coalition a alors exclu le parti et son fondateur, candidat à l'élection présidentielle contre l'avis de ses instances.",
+    descriptionSources: [
+      {
+        name: "Wikipedia — Confederation of the Polish Crown",
+        url: "https://en.wikipedia.org/wiki/Confederation_of_the_Polish_Crown",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'fremskrittspartiet',
@@ -4346,6 +4597,13 @@ export const parties: Party[] = [
     founded: 1973,
     description:
       "Fondé en 1973 comme parti anti-impôts (Anders Langes Parti), réorienté vers un profil national-populiste centré sur l'immigration à partir des années 1980-1990. A participé au gouvernement Solberg de 2013 à 2020.",
+    descriptionSources: [
+      {
+        name: "Wikipedia — Progress Party (Norway)",
+        url: "https://en.wikipedia.org/wiki/Progress_Party_(Norway)",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'spd-cz',
@@ -4502,6 +4760,13 @@ export const parties: Party[] = [
     founded: 2015,
     description:
       "Fondé en 2015 par Tomio Okamura après sa rupture avec le parti Aube de la démocratie directe. Okamura en est le président depuis la fondation.",
+    descriptionSources: [
+      {
+        name: "Wikipedia — Freedom and Direct Democracy",
+        url: "https://en.wikipedia.org/wiki/Freedom_and_Direct_Democracy",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'elliniki-lisi',
@@ -4614,7 +4879,19 @@ export const parties: Party[] = [
     },
     founded: 2016,
     description:
-      'Fondé le 28 juin 2016 par Kyriakos Velopoulos, ancien député de Nouvelle Démocratie et animateur de télévision, qui en est resté le président et fondateur.',
+      "Fondé le 28 juin 2016 par Kyriakos Velopoulos, qui le préside depuis. Journaliste et présentateur de télévision, il avait été député du parti LAOS de 2007 à 2012, puis membre de Nouvelle Démocratie jusqu'en 2015.",
+    descriptionSources: [
+      {
+        name: "Wikipedia — Greek Solution",
+        url: "https://en.wikipedia.org/wiki/Greek_Solution",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "Wikipedia — Kyriakos Velopoulos",
+        url: "https://en.wikipedia.org/wiki/Kyriakos_Velopoulos",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'niki-grece',
@@ -4726,6 +5003,13 @@ export const parties: Party[] = [
     founded: 2019,
     description:
       "Fondé en 2019 par Dimitris Natsios, théologien orthodoxe. Parti resté marginal jusqu'à son entrée au Parlement aux élections législatives de 2023.",
+    descriptionSources: [
+      {
+        name: "Wikipedia — Niki (Greek political party)",
+        url: "https://en.wikipedia.org/wiki/Niki_(Greek_political_party)",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'spartiates',
@@ -4734,7 +5018,7 @@ export const parties: Party[] = [
     positioning: 'Extrême droite, ultranationaliste',
     electoralStatus: 'extra-parlementaire',
     electoralStatusDetail:
-      "Plus aucun siège au Parlement. Douze députés avaient été élus en juin 2023, un résultat largement attribué au soutien affiché d'Ilias Kasidiaris, ancien député d'Aube dorée condamné pour appartenance à une organisation criminelle, dont le propre parti (Ethniko Komma – Ellines) avait été écarté du scrutin par la justice. Le 10 juin 2025, la Cour suprême spéciale a annulé l'élection de trois d'entre eux, dont le président du parti, Vassilis Stigkas, au motif que les électeurs avaient été trompés sur la direction réelle du parti. Le groupe a été dissous le 12 juin 2025 ; ses deux derniers membres siègent comme indépendants.",
+      "Plus aucun siège au Parlement. Douze députés avaient été élus en juin 2023, un résultat largement attribué au soutien affiché d'Ilias Kasidiaris, ancien député d'Aube dorée condamné pour avoir dirigé une organisation criminelle, dont le propre parti (Ethniko Komma – Ellines) avait été écarté du scrutin par la justice. Le 10 juin 2025, la Cour suprême spéciale a annulé l'élection de trois d'entre eux, dont le président du parti, Vassilis Stigkas, au motif que les électeurs avaient été trompés sur la direction réelle du parti. Le groupe a été dissous le 12 juin 2025 ; ses deux derniers membres siègent comme indépendants.",
     electoralStatusSource: {
       name: "Proto Thema — The Electoral Court decides for the Spartans: three MPs lose their seats, including Stigas",
       url: "https://en.protothema.gr/2025/06/10/the-electoral-court-decides-for-the-spartans-three-mps-lose-their-seats-including-stigas/",
@@ -4750,6 +5034,11 @@ export const parties: Party[] = [
         name: "NBC News — Greece election far right Spartans",
         url: "https://www.nbcnews.com/news/world/election-greece-right-wing-spartans-trend-europe-italy-lepen-vox-rcna91094",
         accessedOn: '2026-09-09',
+      },
+      {
+        name: "Wikipedia — Ilias Kasidiaris",
+        url: "https://en.wikipedia.org/wiki/Ilias_Kasidiaris",
+        accessedOn: '2026-12-25',
       },
     ],
     currentSeats: [
@@ -4819,9 +5108,16 @@ export const parties: Party[] = [
         note: "Le parti a été écarté des élections européennes de 2024 par la justice, en raison de ses liens avec Aube dorée.",
       },
     },
-    founded: 2023,
+    founded: 2017,
     description:
-      "Fondé en 2023 en vue des élections législatives par d'anciens cadres et sympathisants d'Aube dorée, dans le contexte de l'interdiction judiciaire d'un parti concurrent porté par Ilias Kasidiaris.",
+      "Fondé le 5 décembre 2017 par Vassilis Stigkas. Beaucoup de ses députés élus en juin 2023 venaient d'Aube dorée ou du parti d'Ilias Kasidiaris, exclu du scrutin par la justice ; le parti a été décrit comme une continuation d'Aube dorée.",
+    descriptionSources: [
+      {
+        name: "Wikipedia — Spartans (Greek political party)",
+        url: "https://en.wikipedia.org/wiki/Spartans_(Greek_political_party)",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'aur',
@@ -4953,6 +5249,13 @@ export const parties: Party[] = [
     founded: 2019,
     description:
       'Fondé en 2019 par George Simion et Claudiu Târziu sur une ligne unioniste (rattachement de la Moldavie), souverainiste et traditionaliste.',
+    descriptionSources: [
+      {
+        name: "Wikipedia — Alliance for the Union of Romanians",
+        url: "https://en.wikipedia.org/wiki/Alliance_for_the_Union_of_Romanians",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'sos-romania',
@@ -4961,7 +5264,7 @@ export const parties: Party[] = [
     positioning: 'National-souverainiste, ultra-conservateur, droite radicale',
     electoralStatus: 'opposition',
     electoralStatusDetail:
-      "Treize députés, contre 28 élus le 1er décembre 2024, et plus de groupe au Sénat, où le parti avait obtenu 12 sièges. Dans l'opposition, il a voté contre le gouvernement Niculescu le 20 octobre 2026. Sa présidente Diana Șoșoacă, ancienne sénatrice AUR exclue du parti en 2021, s'est vu refuser sa candidature à l'élection présidentielle de 2025 par la Cour constitutionnelle en raison de positions jugées anticonstitutionnelles. Le Parlement européen, où elle siège, a levé son immunité en avril 2026.",
+      "Treize députés, contre 28 élus le 1er décembre 2024, et plus de groupe au Sénat, où le parti avait obtenu 12 sièges. Dans l'opposition, il a voté contre le gouvernement Niculescu le 20 octobre 2026. Sa présidente Diana Șoșoacă, ancienne sénatrice AUR exclue du parti en 2021, n'a pu se présenter à aucune des deux dernières élections présidentielles : la Cour constitutionnelle l'a écartée de celle de 2024 en raison de positions jugées anticonstitutionnelles, et le Bureau électoral central a rejeté sa candidature à celle de 2025. Le Parlement européen, où elle siège, a levé son immunité en avril 2026.",
     electoralStatusSource: {
       name: "Chambre des députés de Roumanie — groupe SOS România (législature 2024-2028)",
       url: "https://www.cdep.ro/ords/pls/parlam/structura2015.gp?cam=2&leg=2024&idl=1&idg=5",
@@ -4987,6 +5290,11 @@ export const parties: Party[] = [
         name: "Balkan Insight — European Parliament Lifts Romanian Far-Right MEP's Immunity",
         url: "https://balkaninsight.com/2026/04/28/european-parliament-lifts-romanian-far-right-meps-immunity/bi/",
         accessedOn: '2026-09-09',
+      },
+      {
+        name: "Wikipedia — Diana Șoșoacă",
+        url: "https://en.wikipedia.org/wiki/Diana_%C8%98o%C8%99oac%C4%83",
+        accessedOn: '2026-12-25',
       },
     ],
     currentSeats: [
@@ -5073,7 +5381,19 @@ export const parties: Party[] = [
     },
     founded: 2021,
     description:
-      "Fondé en 2021 par Diana Șoșoacă après son exclusion du parti AUR, sur une ligne souverainiste et anti-européenne radicale, marquée par des controverses régulières liées à des propos jugés antisémites et à un comportement perturbateur au Parlement européen.",
+      "Fondé le 23 novembre 2021 par Maricel Viziteu, Gabriel Gib et Adeluța Gib. Diana Șoșoacă, exclue du groupe parlementaire de l'AUR en février 2021, l'a rejoint en mai 2022 et le préside aujourd'hui. Ligne souverainiste et anti-européenne radicale. En 2024, la Cour constitutionnelle roumaine a relevé chez elle « la promotion d'un discours constant, antidémocratique et antisémite ».",
+    descriptionSources: [
+      {
+        name: "Wikipedia — S.O.S. Romania",
+        url: "https://en.wikipedia.org/wiki/S.O.S._Romania",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "Wikipedia — Diana Șoșoacă",
+        url: "https://en.wikipedia.org/wiki/Diana_%C8%98o%C8%99oac%C4%83",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'sns',
@@ -5164,7 +5484,14 @@ export const parties: Party[] = [
     },
     founded: 1990,
     description:
-      "Fondé en 1990, plus ancien parti nationaliste slovaque encore actif. A participé à plusieurs gouvernements de coalition depuis les années 1990, dont deux précédents gouvernements Fico. Dirigé par Andrej Danko depuis 2012.",
+      "Fondé en 1990, il se réclame de l'ancien Parti national slovaque. Il a eu des élus dans tous les parlements slovaques depuis 1990, sauf en 2002, 2012 et 2020, et a participé à plusieurs gouvernements de coalition, dont deux précédents gouvernements Fico. Dirigé par Andrej Danko depuis 2012.",
+    descriptionSources: [
+      {
+        name: "Wikipedia — Slovak National Party",
+        url: "https://en.wikipedia.org/wiki/Slovak_National_Party",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'republika-sk',
@@ -5258,7 +5585,14 @@ export const parties: Party[] = [
     },
     founded: 2021,
     description:
-      "Fondé en 2021 par une scission du parti Kotlebovci – Ľudová strana Naše Slovensko (ĽSNS, dissous par la justice slovaque en 2024), sous la direction de Milan Uhrík.",
+      "Créé le 9 mars 2021 par d'anciens membres du parti Kotlebovci – Ľudová strana Naše Slovensko (ĽSNS), qui ont repris et renommé un parti existant, Hlas ľudu. Dirigé par Milan Uhrík.",
+    descriptionSources: [
+      {
+        name: "Wikipedia — Republic Movement",
+        url: "https://en.wikipedia.org/wiki/Republic_Movement",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'danmarksdemokraterne',
@@ -5401,7 +5735,19 @@ export const parties: Party[] = [
     },
     founded: 2022,
     description:
-      "Fondé en 2022 par Inger Støjberg, ancienne ministre de l'Immigration et de l'Intégration, après son exclusion du parti libéral Venstre.",
+      "Fondé en 2022 par Inger Støjberg, ancienne ministre de l'Immigration et de l'Intégration. Elle avait quitté le parti libéral Venstre le 4 février 2021, après que la majorité des députés de ce parti eut voté sa mise en accusation.",
+    descriptionSources: [
+      {
+        name: "Wikipedia — Denmark Democrats",
+        url: "https://en.wikipedia.org/wiki/Denmark_Democrats",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "Wikipedia — Inger Støjberg",
+        url: "https://en.wikipedia.org/wiki/Inger_St%C3%B8jberg",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'dansk-folkeparti',
@@ -5529,7 +5875,14 @@ export const parties: Party[] = [
     },
     founded: 1995,
     description:
-      "Fondé en 1995 par Pia Kjærsgaard, dissidente du Parti du progrès. A soutenu ou participé à plusieurs gouvernements danois entre 2001 et 2019, période durant laquelle le pays a adopté l'une des politiques migratoires les plus restrictives d'Europe du Nord. Dirigé par Morten Messerschmidt depuis janvier 2022.",
+      "Fondé en 1995 par Pia Kjærsgaard, dissidente du Parti du progrès. Il n'a jamais participé à un gouvernement, mais a apporté son soutien parlementaire à ceux de Venstre et des conservateurs de 2001 à 2011, puis à ceux de Lars Løkke Rasmussen jusqu'en 2019, en échange notamment de règles d'immigration plus strictes. Dirigé par Morten Messerschmidt depuis janvier 2022.",
+    descriptionSources: [
+      {
+        name: "Wikipedia — Danish People's Party",
+        url: "https://en.wikipedia.org/wiki/Danish_People's_Party",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'borgernes-parti',
@@ -5610,7 +5963,19 @@ export const parties: Party[] = [
     ],
     founded: 2024,
     description:
-      "Fondé en août 2024 par Lars Boje Mathiesen, ancien président du Nye Borgerlige dont il a été exclu en 2023. Ce dernier parti, en net recul, n'a obtenu aucun siège à l'élection de mars 2026 et son ancienne présidente Pernille Vermund en a recommandé la dissolution début 2024.",
+      "Fondé le 28 août 2024 par Lars Boje Mathiesen. Élu à la tête de Nye Borgerlige en février 2023, il en avait été exclu trente jours plus tard.",
+    descriptionSources: [
+      {
+        name: "Wikipedia — Citizens' Party (Denmark)",
+        url: "https://en.wikipedia.org/wiki/Citizens'_Party_(Denmark)",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "Wikipedia — New Right (Denmark)",
+        url: "https://en.wikipedia.org/wiki/New_Right_(Denmark)",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'one-nation',
@@ -5790,7 +6155,19 @@ export const parties: Party[] = [
     },
     founded: 1997,
     description:
-      'Fondé en 1997 par Pauline Hanson, ancienne députée libérale devenue indépendante. Hanson dirige le parti depuis sa fondation.',
+      "Fondé en avril 1997 par Pauline Hanson, élue députée indépendante en 1996 après avoir perdu l'investiture du Parti libéral pendant la campagne. Absente du parti entre 2002 et 2013, elle le dirige de nouveau depuis novembre 2014.",
+    descriptionSources: [
+      {
+        name: "Wikipedia — One Nation",
+        url: "https://en.wikipedia.org/wiki/One_Nation",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "Wikipedia — Pauline Hanson",
+        url: "https://en.wikipedia.org/wiki/Pauline_Hanson",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'ppc',
@@ -5868,6 +6245,13 @@ export const parties: Party[] = [
     founded: 2018,
     description:
       "Fondé en 2018 par Maxime Bernier, ancien député conservateur, après sa défaite à la direction du Parti conservateur du Canada. Bernier en est le chef depuis la fondation.",
+    descriptionSources: [
+      {
+        name: "Wikipedia — People's Party of Canada",
+        url: "https://en.wikipedia.org/wiki/People's_Party_of_Canada",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'domovinski-pokret',
@@ -5992,6 +6376,23 @@ export const parties: Party[] = [
     founded: 2020,
     description:
       "Fondé en 2020 par Miroslav Škoro, aujourd'hui dirigé par Ivan Penava. Partenaire de coalition du HDZ de mai 2024 à décembre 2026. A perdu en 2025 la mairie de Vukovar, que dirigeait Ivan Penava.",
+    descriptionSources: [
+      {
+        name: "Wikipedia — Homeland Movement (Croatia)",
+        url: "https://en.wikipedia.org/wiki/Homeland_Movement_(Croatia)",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "Index.hr — Penava: Izlazimo iz vlade",
+        url: "https://www.index.hr/clanak.aspx?id=2869525",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "HRT — Vukovar: Pobijedio Marijan Pavliček, DP izgubio glavnu utvrdu",
+        url: "https://vijesti.hrt.hr/hrvatska/domovinski-pokret-izgubio-vukovar-pobijedio-suverenist-m-pavlicek-12184051",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'hrvatski-suverenisti',
@@ -6112,6 +6513,18 @@ export const parties: Party[] = [
     founded: 2019,
     description:
       "Fondé le 10 novembre 2019 par fusion du Parti conservateur croate, de Hrast et de la Génération du renouveau. Dirigé par Marijan Pavliček, maire de Vukovar depuis 2025.",
+    descriptionSources: [
+      {
+        name: "Wikipedia — Croatian Sovereignists",
+        url: "https://en.wikipedia.org/wiki/Croatian_Sovereignists",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "HRT — Vukovar: Pobijedio Marijan Pavliček, DP izgubio glavnu utvrdu",
+        url: "https://vijesti.hrt.hr/hrvatska/domovinski-pokret-izgubio-vukovar-pobijedio-suverenist-m-pavlicek-12184051",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'sds-slovenija',
@@ -6229,7 +6642,14 @@ export const parties: Party[] = [
     },
     founded: 1989,
     description:
-      "Fondé en 1989 sous le nom de Parti social-démocrate slovène, réorienté vers le national-conservatisme dans les années 1990. Dirigé par Janez Janša depuis 1993, Premier ministre à quatre reprises (2004-2008, 2012-2013, 2020-2022, depuis 2026).",
+      "Fondé en février 1989 sous le nom d'Union sociale-démocrate de Slovénie, devenu la même année Parti social-démocrate de Slovénie. Son évolution vers la droite a abouti en 2003 au nom actuel, Parti démocrate slovène. Dirigé par Janez Janša depuis 1993, Premier ministre à quatre reprises (2004-2008, 2012-2013, 2020-2022, depuis 2026).",
+    descriptionSources: [
+      {
+        name: "Wikipedia — Slovenian Democratic Party",
+        url: "https://en.wikipedia.org/wiki/Slovenian_Democratic_Party",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'vazrazhdane',
@@ -6340,7 +6760,19 @@ export const parties: Party[] = [
     },
     founded: 2014,
     description:
-      "Fondé en 2014 par Kostadin Kostadinov, journaliste, qui en est resté le président. Ligne nationaliste, pro-russe et anti-UE.",
+      "Fondé en 2014 par Kostadin Kostadinov, historien et auteur, qui en est resté le président. Ligne nationaliste, pro-russe et anti-UE.",
+    descriptionSources: [
+      {
+        name: "Wikipedia — Revival (Bulgaria)",
+        url: "https://en.wikipedia.org/wiki/Revival_(Bulgaria)",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "Wikipedia — Kostadin Kostadinov",
+        url: "https://en.wikipedia.org/wiki/Kostadin_Kostadinov",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'nz-first',
@@ -6425,6 +6857,13 @@ export const parties: Party[] = [
     founded: 1993,
     description:
       "Fondé en 1993 par Winston Peters, ancien député du National Party. A participé à plusieurs gouvernements de coalition, travaillistes et nationaux, depuis sa fondation.",
+    descriptionSources: [
+      {
+        name: "Wikipedia — New Zealand First",
+        url: "https://en.wikipedia.org/wiki/New_Zealand_First",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'ekre',
@@ -6553,7 +6992,14 @@ export const parties: Party[] = [
     },
     founded: 2012,
     description:
-      'Fondé en 2012 par fusion de deux petits partis nationaux-conservateurs. Dirigé par Martin Helme, fils du fondateur Mart Helme.',
+      "Fondé en mars 2012 par la fusion de l'Union populaire estonienne (Eestimaa Rahvaliit) et du Mouvement patriotique estonien. Dirigé depuis juillet 2020 par Martin Helme, qui a succédé à son père, Mart Helme, président du parti depuis 2013.",
+    descriptionSources: [
+      {
+        name: "Wikipedia — Conservative People's Party of Estonia",
+        url: "https://en.wikipedia.org/wiki/Conservative_People's_Party_of_Estonia",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'nacionala-apvieniba',
@@ -6673,7 +7119,14 @@ export const parties: Party[] = [
     },
     founded: 2010,
     description:
-      "Fondé en 2010 par la fusion de Tēvzemei un Brīvībai/LNNK et Visu Latvijai!. Membre de coalitions gouvernementales à plusieurs reprises depuis 2011.",
+      "Né en juillet 2010 de l'alliance électorale de Tēvzemei un Brīvībai/LNNK et de Visu Latvijai!, devenue un parti unique en juillet 2011. Membre de coalitions gouvernementales à plusieurs reprises depuis 2011.",
+    descriptionSources: [
+      {
+        name: "Wikipedia — National Alliance (Latvia)",
+        url: "https://en.wikipedia.org/wiki/National_Alliance_(Latvia)",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'adr-luxembourg',
@@ -6780,6 +7233,13 @@ export const parties: Party[] = [
     founded: 1987,
     description:
       "Fondé en 1987 comme parti de défense des droits à pension, réorienté progressivement vers un profil national-conservateur centré sur l'immigration et l'identité nationale.",
+    descriptionSources: [
+      {
+        name: "Wikipedia — Alternative Democratic Reform Party",
+        url: "https://en.wikipedia.org/wiki/Alternative_Democratic_Reform_Party",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'elam',
@@ -6893,6 +7353,18 @@ export const parties: Party[] = [
     founded: 2008,
     description:
       "Fondé en 2008. Troisième force politique de Chypre depuis les élections législatives de mai 2026, en forte progression électorale depuis sa création.",
+    descriptionSources: [
+      {
+        name: "Wikipedia — ELAM (Cyprus)",
+        url: "https://en.wikipedia.org/wiki/ELAM_(Cyprus)",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "Wikipedia — 2026 Cypriot legislative election",
+        url: "https://en.wikipedia.org/wiki/2026_Cypriot_legislative_election",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'midflokkurinn',
@@ -7006,7 +7478,19 @@ export const parties: Party[] = [
     ],
     founded: 2017,
     description:
-      "Fondé en 2017 par Sigmundur Davíð Gunnlaugsson, ancien Premier ministre islandais contraint à la démission lors du scandale des Panama Papers en 2016. Seul parti islandais de cette envergure classé national-conservateur et restrictif sur l'immigration.",
+      "Fondé en 2017 par Sigmundur Davíð Gunnlaugsson, ancien Premier ministre islandais contraint à la démission lors du scandale des Panama Papers en 2016.",
+    descriptionSources: [
+      {
+        name: "Wikipedia — Centre Party (Iceland)",
+        url: "https://en.wikipedia.org/wiki/Centre_Party_(Iceland)",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "Wikipedia — Sigmundur Davíð Gunnlaugsson",
+        url: "https://en.wikipedia.org/wiki/Sigmundur_Dav%C3%AD%C3%B0_Gunnlaugsson",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
   {
     slug: 'sanseito',
@@ -7015,7 +7499,7 @@ export const parties: Party[] = [
     positioning: 'Nationaliste japonais, populiste de droite radicale à extrême droite',
     electoralStatus: 'opposition',
     electoralStatusDetail:
-      "Dans l'opposition aux deux chambres de la Diète, avec 15 sièges sur 465 à la Chambre des représentants et 15 sur 248 à la Chambre des conseillers. Le parti est passé de 4 à 30 parlementaires en sept mois, à la faveur de deux scrutins nationaux successifs : les sénatoriales du 20 juillet 2025 (de 1 à 15 conseillers) puis les élections générales anticipées du 8 février 2026 (de 3 à 15 députés). Malgré la supermajorité obtenue par le PLD de Sanae Takaichi lors de ce dernier scrutin, Sanseitō est devenu l'une des principales forces d'opposition.",
+      "Dans l'opposition aux deux chambres de la Diète, avec 15 sièges sur 465 à la Chambre des représentants et 15 sur 248 à la Chambre des conseillers. Le parti est passé de 4 à 30 parlementaires en sept mois, à la faveur de deux scrutins nationaux successifs : les sénatoriales du 20 juillet 2025 (de 1 à 15 conseillers) puis les élections générales anticipées du 8 février 2026 (de 3 à 15 députés). Lors de ce dernier scrutin, le PLD de Sanae Takaichi a obtenu à lui seul plus des deux tiers des sièges ; Sanseitō est devenu le troisième parti d'opposition de la Chambre des représentants.",
     electoralStatusSource: {
       name: "Shūgiin — composition par groupe",
       url: "https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/shiryo/kaiha_m.htm",
@@ -7142,7 +7626,14 @@ export const parties: Party[] = [
     },
     founded: 2020,
     description:
-      "Fondé le 17 mars 2020 par Sohei Kamiya, ancien conseiller municipal de Suita (préfecture d'Osaka), d'abord comme une chaîne YouTube contestataire pendant la pandémie de Covid-19. Il a fait campagne en 2025 et 2026 sous le slogan « les Japonais d'abord ».",
+      "Fondé en 2020 par Sohei Kamiya, ancien conseiller municipal de Suita (préfecture d'Osaka), et les deux autres créateurs d'une chaîne YouTube conservatrice lancée en avril 2019. Il a fait campagne en 2025 et 2026 sous le slogan « les Japonais d'abord ».",
+    descriptionSources: [
+      {
+        name: "Wikipedia — Sanseitō",
+        url: "https://en.wikipedia.org/wiki/Sanseit%C5%8D",
+        accessedOn: '2026-12-25',
+      },
+    ],
   },
 ];
 

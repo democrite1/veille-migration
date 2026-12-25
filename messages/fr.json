@@ -59,6 +59,7 @@
     "filterAll": "Tous",
     "source": "Source",
     "classificationSource": "Source de classification",
+    "descriptionSource": "Source de la présentation",
     "officialSite": "Site officiel",
     "socialAccounts": "Comptes officiels",
     "verifiedOn": "vérifié le {date}",

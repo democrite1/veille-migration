@@ -113,6 +113,7 @@ for (const p of parties) {
   checkSource(`${w} / europeanRepresentation`, p.europeanRepresentation?.source);
   checkSource(`${w} / localImplantation`, p.localImplantation?.source);
   for (const s of p.localImplantation?.moreSources ?? []) checkSource(`${w} / localImplantation.moreSources`, s);
+  for (const s of p.descriptionSources ?? []) checkSource(`${w} / descriptionSources`, s);
 
   const eu = p.europeanRepresentation;
   if (eu) {

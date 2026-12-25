@@ -177,6 +177,8 @@ export interface Party {
   localImplantation?: LocalImplantation;
   founded?: number;
   description: string;
+  /** Pages behind `description` and `founded` (lot 10). */
+  descriptionSources?: Source[];
 }
 
 export type ElectionLevel = 'national' | 'regional' | 'local' | 'partial';

@@ -23,6 +23,46 @@ export interface Correction {
 
 export const corrections: Correction[] = [
   {
+    id: '2026-12-25-presentations-partis',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/partis',
+    summary: {
+      fr: "Présentations des partis, relues une par une. Le Vlaams Blok n'a pas été dissous par la justice : il s'est dissous lui-même en novembre 2004, après la condamnation de trois associations qui lui étaient liées. Santiago Abascal préside Vox depuis septembre 2014, et non depuis sa création. Pauline Hanson n'a pas été députée libérale et n'a pas dirigé One Nation sans interruption. Inger Støjberg a quitté Venstre et n'en a pas été exclue. Le Dansk Folkeparti a soutenu des gouvernements sans jamais y participer. Diana Șoșoacă n'a pas fondé S.O.S. România : elle l'a rejoint en 2022. Les Spartiates ont été fondés en 2017, et non en 2023. Kyriakos Velopoulos a été député du LAOS, et non de Nouvelle Démocratie. Chega a été troisième force avant d'être deuxième, jamais quatrième. La Konfederacja est enregistrée depuis 2019, et non 2023. L'actuelle Lega date de 2017 ; la fiche donnait 1989, année de la Lega Nord. La chaîne à l'origine de Sanseitō a été lancée avant la pandémie. Rupert Lowe a été suspendu de Reform UK, et non exclu. Kostadin Kostadinov est historien, et non journaliste.",
+      en: "Party introductions, re-read one by one. Vlaams Blok was not dissolved by the courts: it dissolved itself in November 2004, after three associations linked to it were convicted. Santiago Abascal has led Vox since September 2014, not since its creation. Pauline Hanson was not a Liberal MP and has not led One Nation without interruption. Inger Støjberg left Venstre and was not expelled from it. Dansk Folkeparti supported governments without ever taking part in them. Diana Șoșoacă did not found S.O.S. România: she joined it in 2022. The Spartans were founded in 2017, not 2023. Kyriakos Velopoulos was an MP for LAOS, not New Democracy. Chega was third force before becoming second, never fourth. Konfederacja has been registered since 2019, not 2023. Today's Lega dates from 2017; the entry gave 1989, the year of the Lega Nord. The channel behind Sanseitō was launched before the pandemic. Rupert Lowe was suspended from Reform UK, not expelled. Kostadin Kostadinov is a historian, not a journalist.",
+    },
+    source: {
+      name: "Wikipedia — Vlaams Blok",
+      url: 'https://en.wikipedia.org/wiki/Vlaams_Blok',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-statuts-partis',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/partis',
+    summary: {
+      fr: "Situation actuelle de quatre partis. Grzegorz Braun a été exclu de la Konfederacja le 17 janvier 2025, avant l'élection présidentielle polonaise et non après. Diana Șoșoacă a été écartée de la présidentielle roumaine de 2024 par la Cour constitutionnelle ; en 2025, c'est le Bureau électoral central qui a rejeté sa candidature. Ilias Kasidiaris a été condamné pour avoir dirigé une organisation criminelle, et non pour y avoir appartenu. L'UDR a gagné deux législatives partielles sous son nom, en octobre 2025 et février 2026 ; la fiche disait qu'elle n'avait jamais disputé de législatives.",
+      en: "Current situation of four parties. Grzegorz Braun was expelled from Konfederacja on 17 January 2025, before the Polish presidential election and not after it. Diana Șoșoacă was barred from the 2024 Romanian presidential election by the Constitutional Court; in 2025 it was the Central Electoral Bureau that rejected her candidacy. Ilias Kasidiaris was convicted of directing a criminal organisation, not of belonging to one. The UDR has won two legislative by-elections under its own name, in October 2025 and February 2026; the entry said it had never contested a legislative election.",
+    },
+    source: {
+      name: "Wikipedia — Confederation of the Polish Crown",
+      url: 'https://en.wikipedia.org/wiki/Confederation_of_the_Polish_Crown',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-retrait-presentations',
+    date: '2026-12-25',
+    kind: 'retrait',
+    page: '/partis',
+    summary: {
+      fr: "Affirmations retirées des fiches, faute de source précise : SNS « plus ancien parti nationaliste slovaque encore actif » ; ĽSNS « dissous par la justice slovaque en 2024 » ; UDR « charnière entre la droite parlementaire classique et le RN » ; Miðflokkurinn « seul parti islandais de cette envergure » restrictif sur l'immigration ; Mi Hazánk « parti le plus radical » entré au Parlement hongrois depuis 1945 et fondé avec des cadres de la Garde hongroise ; Restore Britain plus nombreux en adhérents « que la plupart des partis établis britanniques » ; reproches de la Konfederacja au PiS sur l'immigration de travail ; politique migratoire danoise parmi « les plus restrictives d'Europe du Nord ».",
+      en: "Statements withdrawn from the entries for lack of a precise source: SNS \"the oldest Slovak nationalist party still active\"; ĽSNS \"dissolved by the Slovak courts in 2024\"; UDR \"the hinge between the traditional parliamentary right and the RN\"; Miðflokkurinn \"the only Icelandic party of this size\" restrictive on immigration; Mi Hazánk \"the most radical party\" to enter the Hungarian parliament since 1945, founded with Hungarian Guard officials; Restore Britain with more members \"than most established British parties\"; Konfederacja's criticism of PiS over labour immigration; Danish migration policy among \"the most restrictive in northern Europe\".",
+    },
+  },
+  {
     id: '2026-12-25-implantation-locale',
     date: '2026-12-25',
     kind: 'correction',
