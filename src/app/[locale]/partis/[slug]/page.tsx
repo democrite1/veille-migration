@@ -107,6 +107,7 @@ function PartyPageInner({ party }: { party: Party }) {
   const nationalResults = history.filter((r) => r.level === 'national' || r.level === 'european');
   const regionalResults = history.filter((r) => r.level === 'regional' || r.level === 'local');
   const steps = party.actionStatusHistory ?? [];
+  const statusSources = [party.electoralStatusSource, ...(party.electoralStatusMoreSources ?? [])];
 
   // Current situation: the latest result in each assembly (history is sorted
   // most recent first), grouped by tier. Only tiers with sourced figures show.
@@ -246,7 +247,7 @@ function PartyPageInner({ party }: { party: Party }) {
   ].filter((g) => g.items.length > 0);
 
   const refOf = numberSources([
-    party.electoralStatusSource,
+    ...statusSources,
     ...nowGroups.flatMap((g) => g.items.flatMap((i) => i.sources)),
     party.intention.source,
     party.actionStatus.source,
@@ -312,8 +313,8 @@ function PartyPageInner({ party }: { party: Party }) {
       <Section
         id="s-now"
         title={t('sectionNow')}
-        notes={onePerPage([party.electoralStatusSource, ...nowGroups.flatMap((g) => g.items.flatMap((i) => i.sources))]).map((src) => (
-          <SourceCite key={refOf(src)} source={src} refNo={refOf(src)} hideNote={src !== party.electoralStatusSource} />
+        notes={onePerPage([...statusSources, ...nowGroups.flatMap((g) => g.items.flatMap((i) => i.sources))]).map((src) => (
+          <SourceCite key={refOf(src)} source={src} refNo={refOf(src)} hideNote={!statusSources.includes(src)} />
         ))}
       >
         <p className="mb-6 font-serif text-[1.6rem] leading-tight">{t(`now.${party.electoralStatus}`)}</p>
@@ -348,7 +349,7 @@ function PartyPageInner({ party }: { party: Party }) {
         ) : null}
         <p className="mt-6">
           {prose(party.electoralStatusDetail)}
-          <Ref n={refOf(party.electoralStatusSource)} />
+          <Ref n={statusSources.map(refOf)} />
         </p>
       </Section>
 

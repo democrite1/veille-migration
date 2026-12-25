@@ -15,12 +15,29 @@ export const parties: Party[] = [
     positioning: 'National-populiste, droite radicale',
     electoralStatus: 'opposition',
     electoralStatusDetail:
-      "Premier groupe d'opposition à l'Assemblée nationale (17e législature) : 126 députés sur 577 (le plus grand nombre de députés de son histoire), en hausse de 37 sièges par rapport à 2022.",
+      "Premier groupe de l'Assemblée nationale : 120 députés, dont 3 apparentés, contre 126 après les législatives de juillet 2024. Depuis les élections sénatoriales du 27 septembre 2026, le parti a pour la première fois un groupe au Sénat, « Union nationale pour les territoires », formé avec l'UDR et présidé par Edwige Diaz (15 sénateurs). Marine Le Pen a été condamnée en appel le 7 juillet 2026 pour détournement de fonds publics, dans l'affaire des assistants parlementaires européens du Front National. La part ferme de son inéligibilité (15 mois) est déjà purgée : elle peut se présenter en 2027. La Cour de cassation devrait examiner son pourvoi le 4 mars 2027.",
     electoralStatusSource: {
-      name: 'Touteleurope.eu — résultats définitifs 2024',
-      url: 'https://www.touteleurope.eu/vie-politique-des-etats-membres/resultats-des-elections-legislatives-2024-le-rassemblement-national-en-echec-l-assemblee-nationale-partagee-en-trois-blocs/',
-      accessedOn: '2026-09-09',
+      name: "Assemblée nationale — effectif des groupes politiques",
+      url: "https://www2.assemblee-nationale.fr/instances/liste/groupes_politiques/effectif",
+      accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "Wikipédia — Groupe Union nationale pour les territoires",
+        url: "https://fr.wikipedia.org/wiki/Groupe_Union_nationale_pour_les_territoires",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "LCP — Marine Le Pen condamnée par la justice, mais éligible : comment la cour d'appel de Paris a motivé sa décision",
+        url: "https://lcp.fr/actualites/marine-le-pen-condamnee-par-la-justice-mais-eligible-comment-la-cour-d-appel-de-paris-a",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "Euronews — Le pourvoi en cassation de Marine Le Pen « devrait se tenir » le 4 mars",
+        url: "https://fr.euronews.com/2026/12/10/le-pourvoi-en-cassation-de-marine-le-pen-devrait-se-tenir-le-4-mars-prochain",
+        accessedOn: '2026-12-25',
+      },
+    ],
     currentSeats: [
       {
         chamber: "Assemblée nationale",
@@ -161,7 +178,7 @@ export const parties: Party[] = [
     },
     founded: 1972,
     description:
-      "Fondé en 1972 sous le nom de Front National, renommé Rassemblement National en 2018. Dirigé par Jordan Bardella (président) ; Marine Le Pen reste la figure présidentielle du parti, sous le coup d'une procédure judiciaire affectant son éligibilité, en appel.",
+      "Fondé en 1972 sous le nom de Front National, renommé Rassemblement National en 2018. Présidé par Jordan Bardella ; Marine Le Pen est sa candidate à l'élection présidentielle de 2027.",
   },
   {
     slug: 'reconquete',
@@ -172,9 +189,9 @@ export const parties: Party[] = [
     electoralStatusDetail:
       "Aucun député à l'Assemblée nationale (0,75% des voix au 1er tour, législatives du 30 juin 2024). Une eurodéputée (Sarah Knafo) au Parlement européen.",
     electoralStatusSource: {
-      name: 'France info',
-      url: 'https://www.franceinfo.fr/politique/parti-reconquete/',
-      accessedOn: '2026-08-18',
+      name: "Wikipedia — Reconquête",
+      url: "https://en.wikipedia.org/wiki/Reconqu%C3%AAte",
+      accessedOn: '2026-12-25',
     },
     officialWebsite: 'https://parti-reconquete.fr',
     socialAccounts: [
@@ -256,11 +273,11 @@ export const parties: Party[] = [
     positioning: "Droite nationale et identitaire, classée union de l'extrême droite (UXD) par le ministère de l'Intérieur",
     electoralStatus: 'opposition',
     electoralStatusDetail:
-      "Dix-sept députés sur 577 — de quoi constituer son propre groupe à l'Assemblée nationale —, un sénateur sur 348 et un eurodéputé. Le parti a franchi un seuil aux municipales de mars 2026 en enlevant Nice, cinquième ville de France, où Éric Ciotti a été élu maire, ainsi que Montauban et une dizaine de mairies au total. Particularité notable : le parti n'a jamais disputé d'élection nationale sous son propre nom, ayant été fondé sept semaines après les législatives de juillet 2024 dont ses députés sont issus.",
+      "Dix-sept députés, de quoi former son propre groupe à l'Assemblée nationale, et deux sénateurs, inscrits avec ceux du RN dans le groupe « Union nationale pour les territoires ». Aux municipales de mars 2026, le parti a remporté Nice, cinquième ville de France, où Éric Ciotti a été élu maire, ainsi que Montauban, soit une dizaine de mairies au total. Fondé sept semaines après les législatives de juillet 2024, dont ses députés sont issus, il n'a jamais disputé d'élections législatives sous son propre nom.",
     electoralStatusSource: {
-      name: 'Wikipédia — Union des droites pour la République',
-      url: 'https://fr.wikipedia.org/wiki/Union_des_droites_pour_la_R%C3%A9publique',
-      accessedOn: '2026-09-15',
+      name: "Wikipédia — Union des droites pour la République",
+      url: "https://fr.wikipedia.org/wiki/Union_des_droites_pour_la_R%C3%A9publique",
+      accessedOn: '2026-12-25',
     },
     currentSeats: [
       {
@@ -351,13 +368,19 @@ export const parties: Party[] = [
     positioning: 'Droite radicale, national-conservateur',
     electoralStatus: 'opposition',
     electoralStatusDetail:
-      "Deuxième force politique du Bundestag depuis les élections fédérales du 23 février 2025 (20,8% des voix, 152 sièges). Coprésidence de groupe : Alice Weidel et Tino Chrupalla. Aucun parti n'accepte de coalition avec l'AfD au niveau fédéral (« Brandmauer »). En 2026, le parti est arrivé en tête de deux élections régionales, en Saxe-Anhalt (43,8 %) et en Mecklembourg-Poméranie-Occidentale (38,2 %) ; il gouverne la Saxe-Anhalt depuis le 8 décembre 2026, son premier Land.",
+      "Deuxième force politique du Bundestag depuis les élections fédérales du 23 février 2025 (20,8% des voix, 152 sièges). Coprésidence de groupe : Alice Weidel et Tino Chrupalla. Aucun parti n'accepte de coalition avec l'AfD au niveau fédéral (« Brandmauer »). En 2026, le parti est arrivé en tête de deux élections régionales, en Saxe-Anhalt (43,8 %) et en Mecklembourg-Poméranie-Occidentale (38,2 %) ; il gouverne la Saxe-Anhalt, son premier Land, depuis le 8 décembre 2026, sans majorité (39 sièges sur 83).",
     electoralStatusSource: {
-      name: 'Die Bundeswahlleiterin — résultat définitif Bundestagswahl 2025',
-      url: 'https://www.bundeswahlleiterin.de/info/presse/mitteilungen/bundestagswahl-2025/29_25_endgueltiges-ergebnis.html',
+      name: "Die Bundeswahlleiterin — résultat définitif Bundestagswahl 2025",
+      url: "https://www.bundeswahlleiterin.de/info/presse/mitteilungen/bundestagswahl-2025/29_25_endgueltiges-ergebnis.html",
       accessedOn: '2026-12-23',
-      note: "Chiffres fédéraux revérifiés le 2026-12-23. Gouvernement de Saxe-Anhalt : The Guardian, « Far-right politician elected as German state premier for first time since 1945 », 8 décembre 2026 (https://www.theguardian.com/world/2026/dec/08/far-right-afd-ulrich-siegmund-elected-germany-saxony-anhalt), consulté le 2026-12-23.",
     },
+    electoralStatusMoreSources: [
+      {
+        name: "The Guardian — Far-right politician elected as German state premier for first time since 1945",
+        url: "https://www.theguardian.com/world/2026/dec/08/far-right-afd-ulrich-siegmund-elected-germany-saxony-anhalt",
+        accessedOn: '2026-12-23',
+      },
+    ],
     currentSeats: [
       {
         chamber: "Bundestag",
@@ -553,17 +576,29 @@ export const parties: Party[] = [
   },
   {
     slug: 'bsw',
-    name: 'Bündnis Sahra Wagenknecht (BSW)',
+    name: 'Bündnis Soziale Gerechtigkeit und Wirtschaftliche Vernunft (BSW)',
     countryCode: 'DE',
     positioning: 'Populiste de gauche, national-conservateur sur l\'immigration',
-    electoralStatus: 'opposition',
+    electoralStatus: 'extra-parlementaire',
     electoralStatusDetail:
-      "Absent du Bundestag, le parti ayant manqué le seuil des 5% de seulement 0,03 point lors des élections fédérales de février 2025 (4,981%). A depuis contesté plusieurs élections régionales en 2026 avec des résultats contrastés : échec à franchir le seuil au Bade-Wurtemberg en mars 2026, puis entrée réussie au Landtag de Saxe-Anhalt en septembre 2026 (5 sièges). Aucune participation gouvernementale.",
+      "Aucun élu au Bundestag : aux élections fédérales de février 2025, le parti a manqué de 0,02 point le seuil de 5 % (4,981 %). Au niveau régional, il a cogouverné le Brandebourg avec le SPD jusqu'en janvier 2026 et la Thuringe avec la CDU et le SPD jusqu'en septembre 2026. En 2026, il est entré au Landtag de Saxe-Anhalt (5 sièges), où il accepte de voter avec l'AfD au cas par cas, sans coalition ; il est resté sous le seuil de 5 % au Bade-Wurtemberg, en Mecklembourg-Poméranie-Occidentale et à Berlin.",
     electoralStatusSource: {
-      name: 'Springer Nature — The Sahra Wagenknecht Alliance (BSW) and the 2025 Federal Election: So Near, Yet So Far',
-      url: 'https://link.springer.com/chapter/10.1007/978-3-032-20555-1_20',
-      accessedOn: '2026-09-10',
+      name: "Wikipedia — BSW (political party)",
+      url: "https://en.wikipedia.org/wiki/BSW_(political_party)",
+      accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "Springer Nature — The Sahra Wagenknecht Alliance (BSW) and the 2025 Federal Election: So Near, Yet So Far",
+        url: "https://link.springer.com/chapter/10.1007/978-3-032-20555-1_20",
+        accessedOn: '2026-09-10',
+      },
+      {
+        name: "Stuttgarter Zeitung — Warum hat das BSW jetzt einen neuen Namen?",
+        url: "https://www.stuttgarter-zeitung.de/politik/buendnis-sahra-wagenknecht-warum-hat-das-bsw-einen-neuen-namen-79520728.html",
+        accessedOn: '2026-12-25',
+      },
+    ],
     officialWebsite: 'https://bsw-vg.de',
     socialAccounts: [
       { platform: 'X', url: 'https://x.com/BSWbund' },
@@ -649,7 +684,7 @@ export const parties: Party[] = [
           name: 'Springer Nature',
           url: 'https://link.springer.com/chapter/10.1007/978-3-032-20555-1_20',
           accessedOn: '2026-09-10',
-          note: "Meilleur score jamais obtenu par un nouveau parti allemand sans siège — à 0,03 point du seuil de représentation.",
+          note: "À 0,02 point du seuil de 5 % nécessaire pour entrer au Bundestag.",
         },
       },
       {
@@ -722,7 +757,7 @@ export const parties: Party[] = [
     },
     founded: 2024,
     description:
-      "Fondé en janvier 2024 par Sahra Wagenknecht, ancienne figure de proue de Die Linke, après sa rupture avec ce parti. Combine positions économiques de gauche (hausse du salaire minimum, des retraites, plafonnement des loyers) et ligne restrictive sur l'immigration et l'octroi de l'asile.",
+      "Fondé en janvier 2024 par Sahra Wagenknecht, ancienne figure de proue de Die Linke, après sa rupture avec ce parti. Appelé Bündnis Sahra Wagenknecht jusqu'au 30 septembre 2026, il a changé de nom en gardant son sigle. Combine positions économiques de gauche (hausse du salaire minimum, des retraites, plafonnement des loyers) et ligne restrictive sur l'immigration et l'octroi de l'asile.",
   },
   {
     slug: 'reform-uk',
@@ -731,12 +766,24 @@ export const parties: Party[] = [
     positioning: 'National-populiste, droite radicale',
     electoralStatus: 'opposition',
     electoralStatusDetail:
-      "8 députés à la Chambre des Communes : Nigel Farage (Clacton), Lee Anderson (Ashfield), Richard Tice (Boston and Skegness), Sarah Pochin (Runcorn and Helsby), Danny Kruger (East Wiltshire), Robert Jenrick (Newark), Andrew Rosindell (Romford) et Suella Braverman (Fareham and Waterlooville) — plusieurs issus de défections conservatrices. Le 7 mai 2026, entrée simultanée au Senedd gallois (34 sièges, deuxième force) et au Parlement écossais (17 sièges, deuxième force ex æquo avec le Labour), en plus du contrôle de nombreux conseils locaux anglais.",
+      "Huit députés à la Chambre des communes : Nigel Farage (Clacton), Lee Anderson (Ashfield), Suella Braverman (Fareham and Waterlooville), Robert Jenrick (Newark), Danny Kruger (East Wiltshire), Sarah Pochin (Runcorn and Helsby), Andrew Rosindell (Romford) et Richard Tice (Boston and Skegness), dont plusieurs venus du Parti conservateur. Visé par une enquête du commissaire aux normes du Parlement sur des dons non déclarés, Nigel Farage a démissionné de son siège en juillet 2026, puis l'a retrouvé à l'élection partielle du 13 août 2026 (63,3 % des voix). Le 7 mai 2026, le parti est entré au Senedd gallois (34 sièges, deuxième force) et au Parlement écossais (17 sièges, deuxième force à égalité avec le Labour) ; il contrôle de nombreux conseils locaux anglais.",
     electoralStatusSource: {
-      name: 'UK Parliament — members.parliament.uk',
-      url: 'https://members.parliament.uk/member/5091/career',
-      accessedOn: '2026-08-18',
+      name: "UK Parliament, données ouvertes — députés Reform UK en exercice",
+      url: "https://members-api.parliament.uk/api/Members/Search?PartyId=1036&House=1&IsCurrentMember=true",
+      accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "Wikipedia — 2026 Clacton by-election",
+        url: "https://en.wikipedia.org/wiki/2026_Clacton_by-election",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "Wikipedia — Nigel Farage",
+        url: "https://en.wikipedia.org/wiki/Nigel_Farage",
+        accessedOn: '2026-12-25',
+      },
+    ],
     currentSeats: [
       {
         chamber: "Chambre des communes",
@@ -835,7 +882,7 @@ export const parties: Party[] = [
     },
     founded: 2018,
     description:
-      "Fondé en 2018 sous le nom Brexit Party, renommé Reform UK en 2021. Dirigé par Nigel Farage depuis septembre 2024.",
+      "Fondé en 2018 sous le nom Brexit Party, renommé Reform UK en 2021. Dirigé par Nigel Farage depuis le 3 juin 2024.",
   },
   {
     slug: 'restore-britain',
@@ -846,11 +893,17 @@ export const parties: Party[] = [
     electoralStatusDetail:
       "Un député sur 650 à la Chambre des communes : son fondateur Rupert Lowe, élu de Great Yarmouth en 2024 sous l'étiquette Reform UK avant d'en être suspendu en mars 2025. Le parti revendique 130 000 adhérents cotisants en juin 2026 — davantage que la plupart des partis établis britanniques — et 37 conseillers locaux au 10 août 2026, dont sept élus du Kent ralliés en bloc. Les intentions de vote nationales oscillaient entre 7 et 9% au printemps 2026. Advance UK, parti rival fondé le même jour par un autre ancien de Reform UK, Ben Habib, a été dissous le 10 juillet 2026 pour ne pas diviser cet espace politique.",
     electoralStatusSource: {
-      name: 'Wikipedia — Restore Britain',
-      url: 'https://en.wikipedia.org/wiki/Restore_Britain',
-      accessedOn: '2026-09-13',
-      note: "Dissolution d'Advance UK documentée par Left Foot Forward (https://leftfootforward.org/2026/06/ben-habib-winds-up-advance-uk-to-clear-the-way-for-restore-britain/).",
+      name: "Wikipedia — Restore Britain",
+      url: "https://en.wikipedia.org/wiki/Restore_Britain",
+      accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "Left Foot Forward — Ben Habib winds up Advance UK to clear the way for Restore Britain",
+        url: "https://leftfootforward.org/2026/06/ben-habib-winds-up-advance-uk-to-clear-the-way-for-restore-britain/",
+        accessedOn: '2026-09-13',
+      },
+    ],
     currentSeats: [
       {
         chamber: "Chambre des communes",
@@ -945,11 +998,11 @@ export const parties: Party[] = [
     positioning: 'National-conservateur, post-néofasciste, droite radicale',
     electoralStatus: 'pouvoir',
     electoralStatusDetail:
-      "Au pouvoir depuis octobre 2022. Giorgia Meloni est présidente du Conseil, à la tête d'une coalition avec la Lega et Forza Italia.",
+      "Au pouvoir depuis octobre 2022 : Giorgia Meloni est présidente du Conseil, à la tête d'une coalition avec la Lega, Forza Italia et Noi Moderati.",
     electoralStatusSource: {
-      name: 'Governo Italiano',
-      url: 'https://www.governo.it',
-      accessedOn: '2026-08-18',
+      name: "Wikipedia — Meloni government",
+      url: "https://en.wikipedia.org/wiki/Meloni_government",
+      accessedOn: '2026-12-25',
     },
     currentSeats: [
       {
@@ -1191,11 +1244,11 @@ export const parties: Party[] = [
     positioning: 'National-populiste, régionaliste puis nationaliste, droite radicale',
     electoralStatus: 'pouvoir',
     electoralStatusDetail:
-      "Partenaire de la coalition gouvernementale de Giorgia Meloni depuis octobre 2022, aux côtés de Fratelli d'Italia et Forza Italia. Matteo Salvini, président du parti, est vice-président du Conseil et ministre des Infrastructures et des Transports ; il avait auparavant été ministre de l'Intérieur de juin 2018 à septembre 2019, période de la politique dite des « ports fermés » aux navires humanitaires en Méditerranée.",
+      "Partenaire de la coalition gouvernementale de Giorgia Meloni depuis octobre 2022, avec Fratelli d'Italia, Forza Italia et Noi Moderati. Matteo Salvini, secrétaire fédéral du parti, est vice-président du Conseil et ministre des Infrastructures et des Transports ; il avait auparavant été ministre de l'Intérieur de juin 2018 à septembre 2019, période de la politique dite des « ports fermés » aux navires humanitaires en Méditerranée.",
     electoralStatusSource: {
-      name: 'Governo Italiano',
-      url: 'https://www.governo.it',
-      accessedOn: '2026-09-09',
+      name: "Wikipedia — Meloni government",
+      url: "https://en.wikipedia.org/wiki/Meloni_government",
+      accessedOn: '2026-12-25',
     },
     currentSeats: [
       {
@@ -1429,7 +1482,7 @@ export const parties: Party[] = [
     },
     founded: 1989,
     description:
-      "Fondé en 1989 sous le nom de Lega Nord, mouvement régionaliste et autonomiste du nord de l'Italie. Recentré sur l'immigration et le nationalisme italien à l'échelle du pays sous la direction de Matteo Salvini, qui préside le parti depuis 2013 et l'a renommé Lega en 2018.",
+      "Fondé en 1989 sous le nom de Lega Nord, mouvement régionaliste et autonomiste du nord de l'Italie. Recentré sur l'immigration et le nationalisme italien à l'échelle du pays par Matteo Salvini, secrétaire fédéral du parti depuis 2013, qui l'a renommé Lega en 2018.",
   },
   {
     slug: 'futuro-nazionale',
@@ -1438,12 +1491,19 @@ export const parties: Party[] = [
     positioning: 'Extrême droite, national-conservatrice et souverainiste',
     electoralStatus: 'opposition',
     electoralStatusDetail:
-      "Huit députés sur 400 à la Chambre, aucun sénateur, un eurodéputé — son fondateur Roberto Vannacci — et sept conseillers régionaux, sept mois après sa création. Le parti revendique environ 140 000 adhérents. Expulsé du groupe Patriotes pour l'Europe au Parlement européen à la suite du départ de Vannacci de la Lega, il a rejoint le 24 février 2026 le groupe Europe des nations souveraines (ESN), fondé par l'AfD. Le 31 mars 2026, ses députés ont voté contre la confiance au gouvernement Meloni, se plaçant dans l'opposition à la coalition de centre-droit dont le parti se présentait pourtant comme « l'allié naturel ». Comme l'UDR française, il n'a jamais disputé d'élection nationale sous son propre nom : tous ses parlementaires ont été élus sous l'étiquette de la Lega.",
+      "Neuf députés sur 400 à la Chambre, aucun sénateur, un eurodéputé, son fondateur Roberto Vannacci, et huit conseillers régionaux. Le 31 mars 2026, ses députés ont voté contre la confiance au gouvernement Meloni, se plaçant dans l'opposition à la coalition de centre-droit, dont le parti se présentait pourtant comme « l'allié naturel ». Il n'a pas encore disputé d'élections générales : ses députés ont été élus en 2022 sous d'autres étiquettes, la plupart sous celle de la Lega. À la législative partielle de Reggio de Calabre, les 27 et 28 septembre 2026, son candidat a obtenu 10,94 % des voix et n'a pas été élu.",
     electoralStatusSource: {
-      name: 'Wikipedia — National Future (Futuro Nazionale)',
-      url: 'https://en.wikipedia.org/wiki/National_Future',
-      accessedOn: '2026-09-15',
+      name: "Wikipedia — National Future (Futuro Nazionale)",
+      url: "https://en.wikipedia.org/wiki/National_Future",
+      accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "Wikipédia — Futuro Nazionale",
+        url: "https://it.wikipedia.org/wiki/Futuro_Nazionale",
+        accessedOn: '2026-12-25',
+      },
+    ],
     currentSeats: [
       {
         chamber: "Camera dei Deputati",
@@ -1482,7 +1542,7 @@ export const parties: Party[] = [
         name: "Camera dei Deputati — données ouvertes (dati.camera.it), actes de la XIXe législature",
         url: "https://dati.camera.it/sparql",
         accessedOn: '2026-10-20',
-        note: "Composante du groupe mixte de la Chambre depuis le 27 mai 2026, avec quatre députés. Aucune des propositions de loi qu'ils ont déposées en premier signataire depuis février 2026 ne porte sur l'immigration.",
+        note: "Composante du groupe mixte de la Chambre, créée le 27 mai 2026 avec quatre députés. Aucune des propositions de loi qu'ils ont déposées en premier signataire depuis février 2026 ne porte sur l'immigration.",
       },
     },
     europeanRepresentation: {
@@ -1508,7 +1568,7 @@ export const parties: Party[] = [
     },
     founded: 2026,
     description:
-      "Fondé le 6 février 2026 par Roberto Vannacci, général de division à la retraite devenu eurodéputé, trois jours après sa rupture avec la Lega dont il était vice-secrétaire — l'aboutissement de mois de tensions internes sur ses positions. Révélé au grand public par son livre « Il mondo al contrario » (2023), qui lui avait valu une sanction disciplinaire de l'armée italienne. Avec environ 140 000 adhérents revendiqués, c'est l'un des partis les plus jeunes et les mieux dotés en militants de cet annuaire.",
+      "Fondé le 6 février 2026 par Roberto Vannacci, général de division à la retraite devenu eurodéputé, trois jours après sa rupture avec la Lega dont il était vice-secrétaire — l'aboutissement de mois de tensions internes sur ses positions. Révélé au grand public par son livre « Il mondo al contrario » (2023), qui lui avait valu une sanction disciplinaire de l'armée italienne. Le parti revendique plus de 160 000 adhérents.",
   },
   {
     slug: 'pvv',
@@ -1517,12 +1577,24 @@ export const parties: Party[] = [
     positioning: 'National-populiste, droite radicale',
     electoralStatus: 'opposition',
     electoralStatusDetail:
-      "Trajectoire récente : membre de la coalition gouvernementale (cabinet Schoof) de juillet 2024 à juin 2025, avant que Geert Wilders ne retire le PVV du gouvernement faute d'accord sur un durcissement supplémentaire de la politique d'asile. Arrivé à égalité de sièges avec D66 (26 sièges chacun) aux élections anticipées du 29 octobre 2025, le PVV a ensuite été exclu des négociations de coalition : le cabinet Jetten (D66-VVD-CDA, gouvernement minoritaire) a prêté serment le 23 février 2026. Le PVV est redevenu le principal parti d'opposition.",
+      "Dix-neuf sièges à la Tweede Kamer : sept des 26 députés élus le 29 octobre 2025 ont quitté le groupe le 20 janvier 2026 pour former le leur, autour de Gidi Markuszower. Le PVV est depuis le deuxième groupe d'opposition, derrière PRO (Progressief Nederland, 20 sièges). Membre de la coalition gouvernementale (cabinet Schoof) de juillet 2024 à juin 2025, il en était sorti faute d'accord sur un durcissement supplémentaire de la politique d'asile. Arrivé à égalité de sièges avec D66 en octobre 2025, il a été exclu des négociations de coalition ; le cabinet Jetten (D66-VVD-CDA, minoritaire) a prêté serment le 23 février 2026.",
     electoralStatusSource: {
-      name: 'NOS / Kiesraad',
-      url: 'https://nos.nl/collectie/14006/liveblog/2588474-nog-altijd-onzeker-wie-de-grootste-partij-is-d66-of-pvv-aanwijzen-verkenner-uitgesteld-tot-dinsdag',
-      accessedOn: '2026-08-18',
+      name: "Tweede Kamer, données ouvertes — groupes parlementaires (fracties)",
+      url: "https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Fractie",
+      accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "NOS — Opstand tegen Wilders: zeven PVV'ers beginnen eigen fractie",
+        url: "https://nos.nl/artikel/2598974-opstand-tegen-wilders-zeven-pvv-ers-beginnen-eigen-fractie",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "Wikipedia — Jetten cabinet",
+        url: "https://en.wikipedia.org/wiki/Jetten_cabinet",
+        accessedOn: '2026-12-25',
+      },
+    ],
     currentSeats: [
       {
         chamber: "Tweede Kamer",
@@ -1653,12 +1725,19 @@ export const parties: Party[] = [
     positioning: 'National-conservateur, droite radicale',
     electoralStatus: 'opposition',
     electoralStatusDetail:
-      "Neuf sièges à la Tweede Kamer après les élections anticipées du 29 octobre 2025 (+8 par rapport à 2023), portés notamment par le ralliement d'une ancienne secrétaire d'État issue du PVV. Parti d'opposition, non associé au gouvernement minoritaire Jetten (D66-VVD-CDA) formé en février 2026.",
+      "Neuf sièges à la Tweede Kamer depuis les élections anticipées du 29 octobre 2025, contre un seul en 2023. Parti d'opposition, non associé au gouvernement minoritaire Jetten (D66-VVD-CDA) formé en février 2026.",
     electoralStatusSource: {
-      name: 'NL Times — Former PVV State Sec.\'s switch to JA21 wins party seats in polls',
-      url: 'https://nltimes.nl/2025/06/24/former-pvv-state-secs-switch-ja21-wins-party-7-seats-polls',
-      accessedOn: '2026-09-09',
+      name: "Tweede Kamer, données ouvertes — groupes parlementaires (fracties)",
+      url: "https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Fractie",
+      accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "Wikipedia — Jetten cabinet",
+        url: "https://en.wikipedia.org/wiki/Jetten_cabinet",
+        accessedOn: '2026-12-25',
+      },
+    ],
     currentSeats: [
       {
         chamber: "Tweede Kamer",
@@ -1779,12 +1858,24 @@ export const parties: Party[] = [
     positioning: 'National-populiste, droite radicale',
     electoralStatus: 'opposition',
     electoralStatusDetail:
-      "Sept sièges à la Tweede Kamer après les élections anticipées du 29 octobre 2025, plus que doublant sa représentation (3 sièges auparavant). Aux élections municipales de mars 2026 : 299 sièges de conseillers municipaux, contre 55 avant le scrutin — la plus forte progression de tous les partis. Parti d'opposition, non associé au gouvernement Jetten.",
+      "Sept sièges à la Tweede Kamer depuis les élections anticipées du 29 octobre 2025, contre trois auparavant. Aux élections municipales de mars 2026 : 299 sièges de conseillers municipaux, contre 55 avant le scrutin, la plus forte progression de tous les partis. Parti d'opposition, non associé au gouvernement minoritaire Jetten (D66-VVD-CDA).",
     electoralStatusSource: {
-      name: 'AlleCijfers.nl — Verkiezingsuitslagen voor FvD',
-      url: 'https://allecijfers.nl/politieke-partij/fvd/',
-      accessedOn: '2026-09-09',
+      name: "Tweede Kamer, données ouvertes — groupes parlementaires (fracties)",
+      url: "https://gegevensmagazijn.tweedekamer.nl/OData/v4/2.0/Fractie",
+      accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "AlleCijfers.nl — Verkiezingsuitslagen voor FvD",
+        url: "https://allecijfers.nl/politieke-partij/fvd/",
+        accessedOn: '2026-09-09',
+      },
+      {
+        name: "Wikipedia — Jetten cabinet",
+        url: "https://en.wikipedia.org/wiki/Jetten_cabinet",
+        accessedOn: '2026-12-25',
+      },
+    ],
     currentSeats: [
       {
         chamber: "Tweede Kamer",
@@ -1912,12 +2003,24 @@ export const parties: Party[] = [
     positioning: 'Coalition de droite ; aile national-populiste dominante depuis 2024',
     electoralStatus: 'pouvoir',
     electoralStatusDetail:
-      "Contrôle la présidence (Donald Trump depuis le 20 janvier 2025) ainsi que la Chambre des représentants et le Sénat du 119e Congrès (2025-2027). Aux élections de mi-mandat du 3 novembre 2026, il perd la majorité dans les deux chambres pour le 120e Congrès, qui siège à partir du 3 janvier 2027.",
+      "Contrôle la présidence (Donald Trump depuis le 20 janvier 2025) et, jusqu'au 3 janvier 2027, les deux chambres du 119e Congrès : 218 sièges sur 435 à la Chambre des représentants, où trois sièges sont vacants, et 52 sur 100 au Sénat. Aux élections de mi-mandat du 3 novembre 2026, le parti a perdu la majorité dans les deux chambres pour le 120e Congrès, qui siège à partir du 3 janvier 2027.",
     electoralStatusSource: {
-      name: 'Wikipedia — 2026 United States House of Representatives elections',
-      url: 'https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections',
-      accessedOn: '2026-12-01',
+      name: "Office of the Clerk, U.S. House of Representatives — Members",
+      url: "https://clerk.house.gov/Members",
+      accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "U.S. Senate — Senators Contact Information",
+        url: "https://www.senate.gov/general/contact_information/senators_cfm.xml",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "Wikipedia — 2026 United States House of Representatives elections",
+        url: "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections",
+        accessedOn: '2026-12-01',
+      },
+    ],
     officialWebsite: 'https://www.gop.com',
     socialAccounts: [
       { platform: 'X', url: 'https://x.com/GOP' },
@@ -2035,12 +2138,24 @@ export const parties: Party[] = [
     positioning: 'National-conservateur, droite radicale',
     electoralStatus: 'opposition',
     electoralStatusDetail:
-      "Premier revers électoral du parti depuis son entrée au Riksdag en 2010 : aux élections du 13 septembre 2026, SD recule à 17,48 % et 62 sièges sur 349 (contre 20,5% et 73 sièges en 2022) et perd sa deuxième place au profit des Modérés. Le bloc Tidö est battu de trois sièges (173 contre 176), ce qui fait tomber la perspective — annoncée le 1er avril 2026 par les quatre partis du bloc — d'une première entrée de SD au gouvernement avec des ministres. Le parti soutenait sans y participer la coalition Kristersson via l'accord de Tidö (octobre 2022), avec une influence directe sur la politique migratoire.",
+      "Troisième parti du Riksdag : 17,48 % des voix et 62 sièges sur 349 aux élections du 13 septembre 2026, contre 20,5 % et 73 sièges en 2022, son premier recul depuis son entrée au Riksdag en 2010. Le parti, qui soutenait sans y participer la coalition de droite depuis l'accord de Tidö (octobre 2022), avec une influence directe sur la politique migratoire, devait entrer au gouvernement en cas de victoire ; le bloc a été battu de trois sièges (173 contre 176). Après deux mois et demi de négociations, Ulf Kristersson (Modérés) a été réélu Premier ministre le 30 novembre, SD s'abstenant sans poser de conditions politiques. Son gouvernement minoritaire (Modérés, Centre, Chrétiens-démocrates et Libéraux), en fonction depuis le 4 décembre 2026, laisse SD dans l'opposition.",
     electoralStatusSource: {
-      name: 'Wikipedia — 2026 Swedish general election',
-      url: 'https://en.wikipedia.org/wiki/2026_Swedish_general_election',
-      accessedOn: '2026-10-05',
+      name: "Wikipédia — Regeringen Kristersson II",
+      url: "https://sv.wikipedia.org/wiki/Regeringen_Kristersson_II",
+      accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "Euronews — Swedish MPs elect Ulf Kristersson to second term as prime minister",
+        url: "https://www.euronews.com/2026/11/30/swedish-lawmakers-elect-ulf-kristersson-to-second-term-as-prime-minister",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "Wikipedia — 2026 Swedish general election",
+        url: "https://en.wikipedia.org/wiki/2026_Swedish_general_election",
+        accessedOn: '2026-10-05',
+      },
+    ],
     currentSeats: [
       {
         chamber: "Riksdag",
@@ -2171,12 +2286,19 @@ export const parties: Party[] = [
     positioning: 'National-populiste, droite radicale',
     electoralStatus: 'opposition',
     electoralStatusDetail:
-      "Premier parti aux élections législatives de septembre 2024 — une première — mais resté dans l'opposition : les négociations de coalition avec l'ÖVP menées par Herbert Kickl ont échoué début 2025. Le gouvernement Stocker (ÖVP-SPÖ-NEOS, première coalition tripartite du pays) a prêté serment le 3 mars 2025. Herbert Kickl dirige l'opposition au Conseil national (Nationalrat).",
+      "Premier parti aux élections législatives de septembre 2024, pour la première fois de son histoire, mais resté dans l'opposition : les négociations de coalition menées par Herbert Kickl avec l'ÖVP ont échoué début 2025. Le gouvernement Stocker (ÖVP, SPÖ et NEOS), qui a prêté serment le 3 mars 2025, est toujours en fonction.",
     electoralStatusSource: {
-      name: 'Euronews / t-online',
-      url: 'https://www.euronews.com/2025/03/03/centre-right-ovps-christian-stocker-sworn-in-as-new-austrian-chancellor',
-      accessedOn: '2026-08-18',
+      name: "Wikipedia — Stocker government",
+      url: "https://en.wikipedia.org/wiki/Stocker_government",
+      accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "Euronews — Centre-right ÖVP's Christian Stocker sworn in as Austrian chancellor",
+        url: "https://www.euronews.com/2025/03/03/centre-right-ovps-christian-stocker-sworn-in-as-new-austrian-chancellor",
+        accessedOn: '2026-08-18',
+      },
+    ],
     currentSeats: [
       {
         chamber: "Nationalrat",
@@ -2465,12 +2587,19 @@ export const parties: Party[] = [
     positioning: 'National-conservateur, droite radicale',
     electoralStatus: 'opposition',
     electoralStatusDetail:
-      "52 députés sur 350 au Congreso de los Diputados depuis les élections générales anticipées du 29 novembre 2026 (16,1 %, +19 sièges), troisième force du pays derrière le PP et le PSOE. Le PP (134 sièges avec l'UPN) et Vox détiennent ensemble la majorité absolue ; les deux partis négocient un gouvernement de coalition, Vox conditionnant sa participation à un accord programmatique. Le parti reste dans l'opposition tant que le nouveau gouvernement n'est pas formé.",
+      "52 députés sur 350 au Congreso de los Diputados depuis les élections générales anticipées du 29 novembre 2026 (16,1 %, +19 sièges), troisième force du pays derrière le PP et le PSOE. Le PP (134 sièges avec l'UPN) et Vox détiennent ensemble la majorité absolue. Les nouvelles Cortes siègent depuis le 23 décembre 2026. La veille, Santiago Abascal a garanti les voix de Vox pour l'investiture d'Alberto Núñez Feijóo (PP), même si les deux partis n'ont pas conclu d'accord programmatique avant les consultations du roi, prévues les 28 et 29 décembre ; l'entrée de Vox au gouvernement n'est pas tranchée. Le parti reste dans l'opposition tant que le nouveau gouvernement n'est pas formé.",
     electoralStatusSource: {
-      name: "Wikipedia — 2026 Spanish general election",
-      url: "https://en.wikipedia.org/wiki/2026_Spanish_general_election",
-      accessedOn: '2026-12-15',
+      name: "Diari Més — Abascal garantiza la investidura de Feijóo aunque no haya acuerdo antes de la ronda de Felipe VI",
+      url: "https://www.diarimes.com/es/actualidad/espana/261222/abascal-garantiza-investidura-feijoo-haya-acuerdo-ronda-felipe-vi_248092.html",
+      accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "Wikipedia — 2026 Spanish general election",
+        url: "https://en.wikipedia.org/wiki/2026_Spanish_general_election",
+        accessedOn: '2026-12-25',
+      },
+    ],
     officialWebsite: 'https://www.voxespana.es',
     socialAccounts: [
       { platform: 'X', url: 'https://x.com/vox_es' },
@@ -2651,11 +2780,17 @@ export const parties: Party[] = [
     electoralStatusDetail:
       "Créé en 2024 par la personnalité des réseaux sociaux Luis « Alvise » Pérez comme simple groupement électoral pour les européennes de juin 2024, où il obtient 3 sièges. Formellement enregistré comme parti politique le 31 janvier 2025 puis officiellement lancé comme force nationale le 12 octobre 2025. À sa première participation à des élections générales, le 29 novembre 2026, il obtient 1,64 % des voix et aucun siège : il ne siège donc pas au Congreso de los Diputados.",
     electoralStatusSource: {
-      name: 'Wikipedia — 2026 Spanish general election',
-      url: 'https://en.wikipedia.org/wiki/2026_Spanish_general_election',
+      name: "Wikipedia — 2026 Spanish general election",
+      url: "https://en.wikipedia.org/wiki/2026_Spanish_general_election",
       accessedOn: '2026-12-15',
-      note: "Création, enregistrement et lancement du parti : France 24, « Spanish social media star launches new far-right party » (https://www.france24.com/en/live-news/20251012-spanish-social-media-star-launches-new-far-right-party), consulté le 2026-09-09.",
     },
+    electoralStatusMoreSources: [
+      {
+        name: "France 24 — Spanish social media star launches new far-right party",
+        url: "https://www.france24.com/en/live-news/20251012-spanish-social-media-star-launches-new-far-right-party",
+        accessedOn: '2026-09-09',
+      },
+    ],
     officialWebsite: 'https://www.seacabolafiesta.com',
     socialAccounts: [
     ],
@@ -2736,13 +2871,24 @@ export const parties: Party[] = [
     positioning: 'National-conservateur, droite radicale',
     electoralStatus: 'opposition',
     electoralStatusDetail:
-      "Défaite aux élections législatives du 12 avril 2026 : après 16 ans au pouvoir et quatre victoires consécutives à la majorité des deux tiers, l'alliance Fidesz-KDNP de Viktor Orbán tombe à 52 sièges sur 199 (38,61% des voix de liste) face au parti Tisza de Péter Magyar, qui en obtient 141 (53,18%) — soit à son tour une majorité des deux tiers, suffisante pour réviser la Constitution. Orbán a concédé sa défaite le soir même. Participation de 78,99%, la plus forte depuis la transition démocratique de 1990. Fidesz est désormais dans l'opposition.",
+      "Dans l'opposition depuis sa défaite aux élections législatives du 12 avril 2026 : après 16 ans au pouvoir et quatre victoires consécutives à la majorité des deux tiers, l'alliance Fidesz-KDNP de Viktor Orbán est tombée à 52 sièges sur 199 (38,61 % des voix de liste), face au parti Tisza de Péter Magyar, qui en a obtenu 141 (53,18 %), soit à son tour une majorité des deux tiers, suffisante pour réviser la Constitution. Participation : 78,99 %, la plus forte depuis la transition démocratique de 1990. Le gouvernement Magyar est en fonction depuis le 13 mai 2026. Viktor Orbán préside toujours le parti mais ne siège pas au Parlement, où le groupe est dirigé par János Bóka.",
     electoralStatusSource: {
-      name: 'Wikipedia — 2026 Hungarian parliamentary election',
-      url: 'https://en.wikipedia.org/wiki/2026_Hungarian_parliamentary_election',
-      accessedOn: '2026-09-15',
-      note: "Chiffres définitifs. Une version antérieure de cette fiche indiquait 55 sièges et 37%, estimations de soir de scrutin reprises d'un direct de presse et corrigées depuis.",
+      name: "Wikipedia — Magyar government",
+      url: "https://en.wikipedia.org/wiki/Magyar_government",
+      accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "Wikipedia — Fidesz",
+        url: "https://en.wikipedia.org/wiki/Fidesz",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "Wikipedia — 2026 Hungarian parliamentary election",
+        url: "https://en.wikipedia.org/wiki/2026_Hungarian_parliamentary_election",
+        accessedOn: '2026-10-21',
+      },
+    ],
     currentSeats: [
       {
         chamber: "Országgyűlés (Assemblée nationale)",
@@ -3004,11 +3150,11 @@ export const parties: Party[] = [
     positioning: 'National-conservateur, droite radicale',
     electoralStatus: 'pouvoir',
     electoralStatusDetail:
-      "Membre de la coalition gouvernementale du Premier ministre Petteri Orpo depuis 2023. La présidente du parti, Riikka Purra, est vice-Première ministre et ministre des Finances. 46 sièges sur 200 à l'Eduskunta.",
+      "Membre de la coalition gouvernementale du Premier ministre Petteri Orpo depuis 2023. La présidente du parti, Riikka Purra, est vice-Première ministre et ministre des Finances. 45 sièges sur 200 à l'Eduskunta, contre 46 élus en avril 2023.",
     electoralStatusSource: {
-      name: 'Eduskunta',
-      url: 'https://fi.wikipedia.org/wiki/Perussuomalaiset',
-      accessedOn: '2026-09-07',
+      name: "Wikipedia — Orpo Cabinet",
+      url: "https://en.wikipedia.org/wiki/Orpo_Cabinet",
+      accessedOn: '2026-12-25',
     },
     currentSeats: [
       {
@@ -3139,12 +3285,29 @@ export const parties: Party[] = [
     positioning: 'National-populiste, droite radicale, indépendantiste flamand',
     electoralStatus: 'opposition',
     electoralStatusDetail:
-      "Deuxième parti de Belgique en sièges mais maintenu dans l'opposition au niveau fédéral par le « cordon sanitaire » (refus de coalition de tous les autres partis). Influence indirecte forte sur l'orientation des politiques migratoires des gouvernements successifs.",
+      "Deuxième parti de Belgique en sièges à la Chambre, dans l'opposition au niveau fédéral, où tous les autres partis refusent de former une coalition avec lui (« cordon sanitaire »). Le gouvernement de Bart De Wever (N-VA, MR, Les Engagés, Vooruit et CD&V), en fonction depuis le 3 février 2025, a démissionné le 12 décembre 2026 après l'échec de ses négociations budgétaires et expédie les affaires courantes ; le Premier ministre démissionnaire a évoqué, parmi d'autres pistes, des élections anticipées. La revue belge Samenleving & Politiek attribue au Vlaams Belang une influence indirecte sur les politiques migratoires des gouvernements successifs.",
     electoralStatusSource: {
-      name: 'Sampol.be',
-      url: 'https://www.sampol.be/2024/06/naar-een-nieuw-normaal-over-migratie-onder-invloed-van-vlaams-belang',
-      accessedOn: '2026-09-07',
+      name: "Wikipedia — De Wever government",
+      url: "https://en.wikipedia.org/wiki/De_Wever_government",
+      accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "RTBF — Démission du gouvernement, affaires courantes, déclarations : le récit d'une longue journée",
+        url: "https://www.rtbf.be/article/bart-de-wever-se-rend-au-palais-a-13h-la-chute-du-gouvernement-federal-11829166",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "Bruxelles Today — Chute de l'Arizona : Bart De Wever ouvre la voie à des élections anticipées",
+        url: "https://www.bruxellestoday.be/politique/de-wever-piste-election-sortie-crise.html",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "Samenleving & Politiek — Naar een nieuw normaal over migratie, onder invloed van Vlaams Belang",
+        url: "https://www.sampol.be/2024/06/naar-een-nieuw-normaal-over-migratie-onder-invloed-van-vlaams-belang",
+        accessedOn: '2026-09-07',
+      },
+    ],
     currentSeats: [
       {
         chamber: "Chambre des représentants",
@@ -3275,12 +3438,24 @@ export const parties: Party[] = [
     positioning: 'National-conservateur, droite radicale',
     electoralStatus: 'pouvoir',
     electoralStatusDetail:
-      "Premier parti de Suisse en sièges à l'Assemblée fédérale. Détient 2 des 7 sièges du Conseil fédéral (gouvernement collégial permanent réparti entre partis selon la « formule magique ») : Guy Parmelin (président de la Confédération en 2026) et Albert Rösti. Contrairement aux autres pays de ce site, la Suisse ne connaît pas d'alternance gouvernement/opposition classique : les grands partis siègent en permanence à l'exécutif.",
+      "Premier parti de Suisse en sièges à l'Assemblée fédérale. Détient 2 des 7 sièges du Conseil fédéral (gouvernement collégial permanent réparti entre partis selon la « formule magique ») : Albert Rösti et Guy Parmelin, président de la Confédération en 2026, qui se retire à la fin de l'année. Le 9 décembre 2026, l'Assemblée fédérale a élu Marco Chiesa (UDC) pour lui succéder, au troisième tour, par 132 voix. Contrairement aux autres pays de ce site, la Suisse ne connaît pas d'alternance gouvernement/opposition classique : les grands partis siègent en permanence à l'exécutif.",
     electoralStatusSource: {
-      name: 'Conseil fédéral — admin.ch',
-      url: 'https://www.admin.ch/de/bundesrat-mitglieder',
-      accessedOn: '2026-09-07',
+      name: "Parlement suisse — Marco Chiesa wird neuer Bundesrat",
+      url: "https://www.parlament.ch/de/ratsbetrieb/wahlen/ersatzwahl-br-parmelin",
+      accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "Wikipedia — Guy Parmelin",
+        url: "https://en.wikipedia.org/wiki/Guy_Parmelin",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "Conseil fédéral — admin.ch",
+        url: "https://www.admin.ch/de/bundesrat-mitglieder",
+        accessedOn: '2026-09-07',
+      },
+    ],
     currentSeats: [
       {
         chamber: "Conseil national",
@@ -3375,11 +3550,22 @@ export const parties: Party[] = [
     electoralStatusDetail:
       "Deuxième force politique du pays, devançant le Parti socialiste (PS) après les élections législatives anticipées de mai 2025 consécutives à la chute du gouvernement. André Ventura est chef de l'opposition depuis le 3 juin 2025. Le gouvernement est dirigé par l'Alliance Démocratique (AD, centre-droit) de Luís Montenegro. En 2026, Ventura a porté Chega au second tour de l'élection présidentielle — une première pour l'extrême droite portugaise depuis la Révolution des Œillets : 23,5% le 18 janvier, puis 33,16% le 8 février face au socialiste António José Seguro (66,84%), qui devient le candidat le plus voté de l'histoire électorale portugaise.",
     electoralStatusSource: {
-      name: 'Al Jazeera — Portugal votes in first presidential run-off in 40 years',
-      url: 'https://www.aljazeera.com/news/2026/2/8/polls-open-in-second-round-of-portugal-presidential-election',
-      accessedOn: '2026-09-13',
-      note: "Statut de chef de l'opposition documenté par le Diário de Notícias (https://www.dn.pt). Deuxième second tour présidentiel seulement de l'histoire portugaise, après celui de 1986.",
+      name: "Wikipedia — Assembly of the Republic (Portugal)",
+      url: "https://en.wikipedia.org/wiki/Assembly_of_the_Republic_(Portugal)",
+      accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "Wikipedia — André Ventura",
+        url: "https://en.wikipedia.org/wiki/Andr%C3%A9_Ventura",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "Al Jazeera — Portugal votes in first presidential run-off in 40 years",
+        url: "https://www.aljazeera.com/news/2026/2/8/polls-open-in-second-round-of-portugal-presidential-election",
+        accessedOn: '2026-09-13',
+      },
+    ],
     currentSeats: [
       {
         chamber: "Assembleia da República",
@@ -3525,12 +3711,24 @@ export const parties: Party[] = [
     positioning: 'National-conservateur, populiste de droite radicale',
     electoralStatus: 'opposition',
     electoralStatusDetail:
-      "Premier parti d'opposition avec 194 sièges sur 460 à la Diète (Sejm), après huit années de pouvoir ininterrompu (2015-2023) closes par la victoire de la coalition de Donald Tusk. Le parti conserve un levier institutionnel majeur : Karol Nawrocki, élu président de la République en juin 2025 avec son soutien, oppose son veto aux textes du gouvernement.",
+      "Premier groupe d'opposition à la Diète (Sejm) avec 147 sièges sur 460, contre 194 élus en octobre 2023 : en juillet 2026, une scission menée par l'ancien Premier ministre Mateusz Morawiecki a donné naissance à un groupe distinct, Rozwój Plus (41 députés). Le parti avait gouverné de 2015 à 2023, jusqu'à la victoire de la coalition de Donald Tusk. Karol Nawrocki, élu président de la République en juin 2025 avec son soutien, a opposé son veto à 41 textes entre août 2025 et juillet 2026.",
     electoralStatusSource: {
-      name: 'Wikipedia — 2023 Polish parliamentary election',
-      url: 'https://en.wikipedia.org/wiki/2023_Polish_parliamentary_election',
-      accessedOn: '2026-09-13',
+      name: "Sejm RP — clubs et cercles parlementaires (10e législature), données ouvertes",
+      url: "https://api.sejm.gov.pl/sejm/term10/clubs",
+      accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "Euronews — Poland's opposition PiS splits ahead of crucial 2027 elections",
+        url: "https://www.euronews.com/2026/07/24/polands-opposition-pis-splits-ahead-of-crucial-2027-elections",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "Wikipedia — Karol Nawrocki",
+        url: "https://en.wikipedia.org/wiki/Karol_Nawrocki",
+        accessedOn: '2026-12-25',
+      },
+    ],
     currentSeats: [
       {
         chamber: "Sejm",
@@ -3712,13 +3910,24 @@ export const parties: Party[] = [
     positioning: 'National-libertarien, droite radicale',
     electoralStatus: 'opposition',
     electoralStatusDetail:
-      "Groupe parlementaire à la Diète (Sejm) depuis 2019 (16 députés dans la législature ouverte en novembre 2023), dans l'opposition à la coalition gouvernementale menée par Donald Tusk (Koalicja Obywatelska) depuis octobre 2023. Krzysztof Bosak, coprésident du parti, est vice-maréchal (vice-président) de la Diète.",
+      "Groupe de seize députés à la Diète (Sejm), où le parti siège depuis 2019, dans l'opposition à la coalition gouvernementale menée par Donald Tusk (Koalicja Obywatelska) depuis décembre 2023. Krzysztof Bosak, coprésident du parti, est vice-maréchal (vice-président) de la Diète.",
     electoralStatusSource: {
-      name: 'Sejm RP — Klub Poselski Konfederacja (10e législature), données ouvertes',
-      url: 'https://api.sejm.gov.pl/sejm/term10/clubs/Konfederacja',
-      accessedOn: '2026-10-21',
-      note: 'Seize membres, dont Krzysztof Bosak. Fonction de vice-maréchal de la Diète : Wikipédia, https://en.wikipedia.org/wiki/Krzysztof_Bosak (consulté le 2026-10-21).',
+      name: "Sejm RP — clubs et cercles parlementaires (10e législature), données ouvertes",
+      url: "https://api.sejm.gov.pl/sejm/term10/clubs",
+      accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "Wikipedia — Krzysztof Bosak",
+        url: "https://en.wikipedia.org/wiki/Krzysztof_Bosak",
+        accessedOn: '2026-10-21',
+      },
+      {
+        name: "Wikipédia — Trzeci rząd Donalda Tuska",
+        url: "https://pl.wikipedia.org/wiki/Trzeci_rz%C4%85d_Donalda_Tuska",
+        accessedOn: '2026-12-25',
+      },
+    ],
     currentSeats: [
       {
         chamber: "Sejm",
@@ -3853,10 +4062,17 @@ export const parties: Party[] = [
     electoralStatusDetail:
       "Trois députés à la Diète depuis juin 2025 (dont un ancien député du PiS ayant fait défection en juin 2025), suffisant pour former un groupe parlementaire (koło) autonome — sans avoir remporté de siège lors d'une élection dédiée. Grzegorz Braun, président du parti, a terminé quatrième à l'élection présidentielle de mai 2025 avec 6,3% des voix, avant d'être exclu de la Konfederacja pour avoir maintenu sa candidature contre la ligne officielle du mouvement.",
     electoralStatusSource: {
-      name: 'Notes from Poland — Polish far-right leader Braun again stripped of legal immunity',
-      url: 'https://notesfrompoland.com/2025/11/13/polish-far-right-leader-braun-again-stripped-of-legal-immunity-by-european-parliament/',
-      accessedOn: '2026-09-09',
+      name: "Sejm RP — clubs et cercles parlementaires (10e législature), données ouvertes",
+      url: "https://api.sejm.gov.pl/sejm/term10/clubs",
+      accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "Notes from Poland — Polish far-right leader Braun again stripped of legal immunity",
+        url: "https://notesfrompoland.com/2025/11/13/polish-far-right-leader-braun-again-stripped-of-legal-immunity-by-european-parliament/",
+        accessedOn: '2026-09-09',
+      },
+    ],
     currentSeats: [
       {
         chamber: "Sejm",
@@ -3921,10 +4137,17 @@ export const parties: Party[] = [
     electoralStatusDetail:
       "Meilleur résultat électoral de son histoire aux élections législatives de septembre 2025 (23,8% des voix, 47 sièges sur 169). Le bloc rouge-vert emmené par le Parti travailliste conserve toutefois sa majorité, avec une marge plus étroite qu'en 2021. Le FrP reste dans l'opposition au Storting.",
     electoralStatusSource: {
-      name: 'NRK',
-      url: 'https://www.nrk.no/norge/ny-valgstudie_-ideologisk-skifte-mot-hoyre-1.17991477',
-      accessedOn: '2026-09-07',
+      name: "Wikipedia — Støre Cabinet",
+      url: "https://en.wikipedia.org/wiki/St%C3%B8re_Cabinet",
+      accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "NRK — Ny valgstudie: Ideologisk skifte mot høyre",
+        url: "https://www.nrk.no/norge/ny-valgstudie_-ideologisk-skifte-mot-hoyre-1.17991477",
+        accessedOn: '2026-09-07',
+      },
+    ],
     currentSeats: [
       {
         chamber: "Storting",
@@ -4031,12 +4254,24 @@ export const parties: Party[] = [
     positioning: 'National-populiste, droite radicale',
     electoralStatus: 'pouvoir',
     electoralStatusDetail:
-      "Entré au gouvernement après les élections législatives d'octobre 2025, en coalition avec ANO d'Andrej Babiš. Tomio Okamura, président du parti, est devenu président de la Chambre des députés. Le SPD dispose de plusieurs portefeuilles ministériels (défense, transports, agriculture) au sein du gouvernement Babiš.",
+      "Au gouvernement depuis le 15 décembre 2025, en coalition avec ANO d'Andrej Babiš et Motoristé sobě, après les élections législatives d'octobre 2025. Tomio Okamura, président du parti, préside la Chambre des députés depuis le 5 novembre 2025. Le SPD a obtenu trois ministères : la Défense (Jaromír Zůna), les Transports (Ivan Bednárik) et l'Agriculture (Martin Šebestyán).",
     electoralStatusSource: {
-      name: 'iRozhlas',
-      url: 'https://www.irozhlas.cz/zpravy-domov/tomio-okamura-byl-ano-spd-a-motoristy-nominovan-do-cela-snemovny-program-koalice_2510291414_cen',
-      accessedOn: '2026-09-07',
+      name: "Wikipedia — Third cabinet of Andrej Babiš",
+      url: "https://en.wikipedia.org/wiki/Third_cabinet_of_Andrej_Babi%C5%A1",
+      accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "Wikipedia — Tomio Okamura",
+        url: "https://en.wikipedia.org/wiki/Tomio_Okamura",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "iRozhlas",
+        url: "https://www.irozhlas.cz/zpravy-domov/tomio-okamura-byl-ano-spd-a-motoristy-nominovan-do-cela-snemovny-program-koalice_2510291414_cen",
+        accessedOn: '2026-09-07',
+      },
+    ],
     currentSeats: [
       {
         chamber: "Chambre des députés",
@@ -4173,11 +4408,11 @@ export const parties: Party[] = [
     positioning: 'National-conservateur, droite radicale',
     electoralStatus: 'opposition',
     electoralStatusDetail:
-      "Douze députés à la Vouli (Parlement hellénique), sur 300 sièges. Kyriakos Velopoulos, fondateur et président du parti, siège dans l'opposition ; le pays est dirigé par le gouvernement de la Nouvelle Démocratie (ND) de Kyriakos Mitsotakis.",
+      "Onze députés à la Vouli (Parlement hellénique), sur 300 sièges, contre douze élus en juin 2023. Kyriakos Velopoulos, fondateur et président du parti, siège dans l'opposition ; le pays est dirigé par le gouvernement de la Nouvelle Démocratie (ND) de Kyriakos Mitsotakis.",
     electoralStatusSource: {
-      name: 'Hellenic Parliament',
-      url: 'https://www.hellenicparliament.gr/vouleftes/ana-koinovouleftiki-omada/?partyId=c69150dd-3ea9-4abb-a756-aa8d00a2f334',
-      accessedOn: '2026-09-07',
+      name: "Wikipedia — Hellenic Parliament",
+      url: "https://en.wikipedia.org/wiki/Hellenic_Parliament",
+      accessedOn: '2026-12-25',
     },
     currentSeats: [
       {
@@ -4284,12 +4519,24 @@ export const parties: Party[] = [
     positioning: 'Ultra-conservateur, orthodoxe-nationaliste, droite radicale',
     electoralStatus: 'opposition',
     electoralStatusDetail:
-      "Dix députés à la Vouli (Parlement hellénique), entrés pour la première fois lors des élections de mai-juin 2023. Parti largement inconnu avant la campagne, centré sur la primauté de l'Église orthodoxe sur l'État et les thématiques de « guerre culturelle » (opposition à l'avortement, à l'immigration et au mariage homosexuel). Dans l'opposition face au gouvernement de la Nouvelle Démocratie.",
+      "Huit députés à la Vouli (Parlement hellénique), contre dix élus en juin 2023, lors de l'entrée du parti au Parlement ; l'un d'eux, Nikos Vrettos, a été exclu en septembre 2025. Parti centré sur la primauté de l'Église orthodoxe sur l'État et les thématiques de « guerre culturelle » (opposition à l'avortement, à l'immigration et au mariage homosexuel). Dans l'opposition face au gouvernement de la Nouvelle Démocratie.",
     electoralStatusSource: {
-      name: 'Al Jazeera — Very worrying: Three far-right parties enter Greek parliament',
-      url: 'https://www.aljazeera.com/news/2023/6/30/very-worrying-three-far-right-parties-enter-greek-parliament',
-      accessedOn: '2026-09-09',
+      name: "Wikipedia — Hellenic Parliament",
+      url: "https://en.wikipedia.org/wiki/Hellenic_Parliament",
+      accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "CNN Greece — Διαγράφηκε από τη «ΝΙΚΗ» ο Νίκος Βρεττός",
+        url: "https://www.cnn.gr/politiki/story/497610/diagrafike-apo-ti-niki-o-nikos-vrettos-stous-okto-vouleftes-i-koinovouleftiki-omada",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "Al Jazeera — Very worrying: Three far-right parties enter Greek parliament",
+        url: "https://www.aljazeera.com/news/2023/6/30/very-worrying-three-far-right-parties-enter-greek-parliament",
+        accessedOn: '2026-09-09',
+      },
+    ],
     currentSeats: [
       {
         chamber: "Vouli ton Ellinon",
@@ -4381,14 +4628,26 @@ export const parties: Party[] = [
     name: 'Σπαρτιάτες (Spartiates / Spartans)',
     countryCode: 'GR',
     positioning: 'Extrême droite, ultranationaliste',
-    electoralStatus: 'opposition',
+    electoralStatus: 'extra-parlementaire',
     electoralStatusDetail:
-      "Douze députés à la Vouli, entrés au Parlement dès leur première élection en juin 2023 — un résultat largement attribué au soutien affiché d'Ilias Kasidiaris, ancien député d'Aube dorée condamné pour appartenance à une organisation criminelle, dont le propre parti (Ethniko Komma – Ellines) avait été disqualifié par la justice grecque juste avant le scrutin. Dans l'opposition face au gouvernement de la Nouvelle Démocratie.",
+      "Plus aucun siège au Parlement. Douze députés avaient été élus en juin 2023, un résultat largement attribué au soutien affiché d'Ilias Kasidiaris, ancien député d'Aube dorée condamné pour appartenance à une organisation criminelle, dont le propre parti (Ethniko Komma – Ellines) avait été écarté du scrutin par la justice. Le 10 juin 2025, la Cour suprême spéciale a annulé l'élection de trois d'entre eux, dont le président du parti, Vassilis Stigkas, au motif que les électeurs avaient été trompés sur la direction réelle du parti. Le groupe a été dissous le 12 juin 2025 ; ses deux derniers membres siègent comme indépendants.",
     electoralStatusSource: {
-      name: 'NBC News — Greece election far right Spartans',
-      url: 'https://www.nbcnews.com/news/world/election-greece-right-wing-spartans-trend-europe-italy-lepen-vox-rcna91094',
-      accessedOn: '2026-09-09',
+      name: "Proto Thema — The Electoral Court decides for the Spartans: three MPs lose their seats, including Stigas",
+      url: "https://en.protothema.gr/2025/06/10/the-electoral-court-decides-for-the-spartans-three-mps-lose-their-seats-including-stigas/",
+      accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "Wikipedia — Spartans (Greek political party)",
+        url: "https://en.wikipedia.org/wiki/Spartans_(Greek_political_party)",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "NBC News — Greece election far right Spartans",
+        url: "https://www.nbcnews.com/news/world/election-greece-right-wing-spartans-trend-europe-italy-lepen-vox-rcna91094",
+        accessedOn: '2026-09-09',
+      },
+    ],
     currentSeats: [
       {
         chamber: "Vouli ton Ellinon",
@@ -4427,7 +4686,7 @@ export const parties: Party[] = [
         name: "Parlement hellénique — projets et propositions de loi déposés",
         url: "https://www.hellenicparliament.gr/Nomothetiko-Ergo/Katatethenta-Nomosxedia",
         unverified: "registre du Parlement grec inaccessible le 2026-10-20",
-        note: "Parti d'opposition sans participation gouvernementale. Statut à vérifier : le registre du Parlement grec n'a pas pu être consulté le 20 octobre 2026 (accès automatisé refusé).",
+        note: "Aucune participation gouvernementale. Statut à vérifier : le registre du Parlement grec n'a pas pu être consulté le 20 octobre 2026 (accès automatisé refusé).",
       },
     },
     electoralHistory: [
@@ -4467,12 +4726,29 @@ export const parties: Party[] = [
     positioning: 'National-souverainiste, droite radicale',
     electoralStatus: 'opposition',
     electoralStatusDetail:
-      "Parti d'opposition. Son président George Simion a perdu le second tour de l'élection présidentielle de mai 2025 face à Nicușor Dan et n'a pas participé aux négociations de la coalition gouvernementale qui a suivi. Le parti conteste devant la Cour constitutionnelle la loi de finances 2026 votée par la coalition au pouvoir.",
+      "Premier groupe d'opposition à la Chambre des députés (62 députés) ; 29 sénateurs. Le 20 octobre 2026, le parti a boycotté le vote d'investiture du gouvernement minoritaire de Luca Niculescu (PSD et technocrates), approuvé par 280 voix contre 58. Son président, George Simion, avait perdu le second tour de l'élection présidentielle de mai 2025 face à Nicușor Dan.",
     electoralStatusSource: {
-      name: 'Euronews România',
-      url: 'https://www.euronews.ro/articole/george-simion-nu-suntem-in-alianta-cu-psd-nici-cu-pnl',
-      accessedOn: '2026-09-07',
+      name: "Chambre des députés de Roumanie — groupe AUR (législature 2024-2028)",
+      url: "https://www.cdep.ro/ords/pls/parlam/structura2015.gp?cam=2&leg=2024&idl=1&idg=2",
+      accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "Sénat de Roumanie — groupes parlementaires",
+        url: "https://www.senat.ro/EnumGrupuri.aspx",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "OSW — Romania's new government: crisis over, uncertainty ahead",
+        url: "https://www.osw.waw.pl/en/publikacje/analyses/2026-10-22/romanias-new-government-crisis-over-uncertainty-ahead",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "Wikipedia — George Simion",
+        url: "https://en.wikipedia.org/wiki/George_Simion",
+        accessedOn: '2026-12-25',
+      },
+    ],
     currentSeats: [
       {
         chamber: "Chambre des députés",
@@ -4580,12 +4856,29 @@ export const parties: Party[] = [
     positioning: 'National-souverainiste, ultra-conservateur, droite radicale',
     electoralStatus: 'opposition',
     electoralStatusDetail:
-      "Entré au Parlement pour la première fois lors des élections du 1er décembre 2024 : 28 sièges à la Chambre des députés et 12 sièges au Sénat. Sa présidente Diana Șoșoacă, ancienne sénatrice AUR exclue du parti en 2021, s'est vu refuser sa candidature à l'élection présidentielle de 2025 par la Cour constitutionnelle en raison de positions jugées anticonstitutionnelles.",
+      "Treize députés, contre 28 élus le 1er décembre 2024, et plus de groupe au Sénat, où le parti avait obtenu 12 sièges. Dans l'opposition, il a voté contre le gouvernement Niculescu le 20 octobre 2026. Sa présidente Diana Șoșoacă, ancienne sénatrice AUR exclue du parti en 2021, s'est vu refuser sa candidature à l'élection présidentielle de 2025 par la Cour constitutionnelle en raison de positions jugées anticonstitutionnelles.",
     electoralStatusSource: {
-      name: 'RFE/RL — The Far-Right Firebrand Too Dangerous To Run For Romania\'s Presidency',
-      url: 'https://www.rferl.org/a/sosoaca-romania-far-right-presidential-election/33209702.html',
-      accessedOn: '2026-09-09',
+      name: "Chambre des députés de Roumanie — groupe SOS România (législature 2024-2028)",
+      url: "https://www.cdep.ro/ords/pls/parlam/structura2015.gp?cam=2&leg=2024&idl=1&idg=5",
+      accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "Sénat de Roumanie — groupes parlementaires",
+        url: "https://www.senat.ro/EnumGrupuri.aspx",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "OSW — Romania's new government: crisis over, uncertainty ahead",
+        url: "https://www.osw.waw.pl/en/publikacje/analyses/2026-10-22/romanias-new-government-crisis-over-uncertainty-ahead",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "RFE/RL — The Far-Right Firebrand Too Dangerous To Run For Romania's Presidency",
+        url: "https://www.rferl.org/a/sosoaca-romania-far-right-presidential-election/33209702.html",
+        accessedOn: '2026-09-09',
+      },
+    ],
     currentSeats: [
       {
         chamber: "Chambre des députés",
@@ -4678,12 +4971,19 @@ export const parties: Party[] = [
     positioning: 'National-conservateur, ultra-nationaliste, droite radicale',
     electoralStatus: 'pouvoir',
     electoralStatusDetail:
-      "Partenaire de la coalition gouvernementale de Robert Fico (SMER-SD, Hlas-SD, SNS) depuis le 25 octobre 2023. Le président du parti, Andrej Danko, ancien président du Conseil national, siège comme ministre au sein du gouvernement Fico IV.",
+      "Partenaire de la coalition gouvernementale de Robert Fico (SMER-SD, Hlas-SD, SNS) depuis le 25 octobre 2023. Son président, Andrej Danko, est depuis la même date vice-président du Conseil national, qu'il avait présidé auparavant. Le 30 septembre 2026, le SNS a voté avec l'opposition la révocation du ministre de l'Environnement Tomáš Taraba, élu sur sa liste. Depuis novembre 2026, la coalition est minoritaire, avec 75 sièges sur 150.",
     electoralStatusSource: {
-      name: 'Wikipedia — Fico\'s Fourth Cabinet',
-      url: 'https://en.wikipedia.org/wiki/Fico%27s_Fourth_Cabinet',
-      accessedOn: '2026-09-09',
+      name: "Wikipedia — Fico's Fourth Cabinet",
+      url: "https://en.wikipedia.org/wiki/Fico%27s_Fourth_Cabinet",
+      accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "Wikipedia — National Council (Slovakia)",
+        url: "https://en.wikipedia.org/wiki/National_Council_(Slovakia)",
+        accessedOn: '2026-12-25',
+      },
+    ],
     officialWebsite: 'https://www.sns.sk',
     socialAccounts: [
     ],
@@ -4760,14 +5060,21 @@ export const parties: Party[] = [
     name: 'Republika',
     countryCode: 'SK',
     positioning: 'National-conservateur, droite radicale',
-    electoralStatus: 'opposition',
+    electoralStatus: 'extra-parlementaire',
     electoralStatusDetail:
-      "Parti d'opposition en progression constante dans les sondages (11-13%), sans participation au gouvernement de coalition dirigé par Robert Fico (SMER) depuis octobre 2023. Les politologues slovaques évoquent la possibilité que Republika devienne un partenaire de coalition à l'avenir.",
+      "Aucun siège au Conseil national : aux élections de septembre 2023, le parti a obtenu 4,75 % des voix, sous le seuil de 5 %. Il compte deux eurodéputés, élus en juin 2024, et ne participe pas au gouvernement de Robert Fico. Le politologue Tomáš Koziak n'exclut pas qu'il devienne partenaire d'une coalition après les prochaines élections.",
     electoralStatusSource: {
-      name: 'StartitUp.sk',
-      url: 'https://www.startitup.sk/republika-moze-byt-vo-vlade-politolog-vysvetluje-preco-rastie-a-co-by-sa-od-nej-mohla-ucit-opozicia/',
-      accessedOn: '2026-09-07',
+      name: "Wikipedia — Republic Movement (Slovakia)",
+      url: "https://en.wikipedia.org/wiki/Republic_Movement_(Slovakia)",
+      accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "Startitup — Republika môže byť vo vláde. Politológ vysvetľuje, prečo rastie a čo by sa od nej mohla učiť opozícia",
+        url: "https://www.startitup.sk/republika-moze-byt-vo-vlade-politolog-vysvetluje-preco-rastie-a-co-by-sa-od-nej-mohla-ucit-opozicia/",
+        accessedOn: '2026-12-25',
+      },
+    ],
     officialWebsite: 'https://www.hnutie-republika.sk',
     socialAccounts: [
       { platform: 'X', url: 'https://x.com/hnutierepublika' },
@@ -4793,7 +5100,7 @@ export const parties: Party[] = [
         name: "Národná rada — registre des projets de loi",
         url: "https://www.nrsr.sk/web/?sid=zakony/zakony",
         unverified: "registre du Conseil national slovaque inaccessible le 2026-10-20",
-        note: "Parti d'opposition sans participation gouvernementale. Statut à vérifier : le registre du Conseil national slovaque n'a pas pu être consulté le 20 octobre 2026 (accès automatisé refusé).",
+        note: "Aucune participation gouvernementale. Statut à vérifier : le registre du Conseil national slovaque n'a pas pu être consulté le 20 octobre 2026 (accès automatisé refusé).",
       },
     },
     electoralHistory: [
@@ -4809,7 +5116,7 @@ export const parties: Party[] = [
           name: 'SITA — Výsledky predčasných volieb na Slovensku 2023',
           url: 'https://sita.sk/vysledky-predcasnych-volieb-na-slovensku-2023-zvoleni-poslanci-a-ucast-online/',
           accessedOn: '2026-09-09',
-          note: "Sous le seuil des 5% requis pour entrer au Parlement, de justesse (4,75%) — d'où l'absence de député malgré une progression continue dans les sondages depuis.",
+          note: "Sous le seuil de 5 % requis pour entrer au Parlement.",
         },
       },
       {
@@ -4849,12 +5156,29 @@ export const parties: Party[] = [
     positioning: 'National-conservateur, droite radicale',
     electoralStatus: 'opposition',
     electoralStatusDetail:
-      "Troisième force politique du Folketing après les élections de 2022, en recul aux élections législatives du 24 mars 2026 (10 sièges) et non conviée aux réunions de coalition du nouveau gouvernement qui en est issu. La présidente Inger Støjberg dénonce une politique migratoire quasi absente du programme du nouveau gouvernement.",
+      "Dix sièges au Folketing depuis les élections législatives du 24 mars 2026, contre quatorze en 2022, où le parti était arrivé cinquième. Dans l'opposition au gouvernement de Mette Frederiksen (sociaux-démocrates, Parti populaire socialiste, Modérés, Parti social-libéral). Sa présidente, Inger Støjberg, dénonce une politique migratoire quasi absente du programme du gouvernement.",
     electoralStatusSource: {
-      name: 'Kristeligt Dagblad',
-      url: 'https://www.kristeligt-dagblad.dk/danmark/stoejberg-skoser-regerings-udlaendingepolitik-et-svigt-af-danmark',
-      accessedOn: '2026-09-07',
+      name: "Wikipédia — Folketinget",
+      url: "https://da.wikipedia.org/wiki/Folketinget",
+      accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "Wikipédia — Folketingsvalget 2022",
+        url: "https://da.wikipedia.org/wiki/Folketingsvalget_2022",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "Wikipedia — 2026 Danish general election",
+        url: "https://en.wikipedia.org/wiki/2026_Danish_general_election",
+        accessedOn: '2026-10-21',
+      },
+      {
+        name: "Kristeligt Dagblad — Støjberg skoser regeringen for fraværende udlændingepolitik",
+        url: "https://www.kristeligt-dagblad.dk/danmark/stoejberg-skoser-regerings-udlaendingepolitik-et-svigt-af-danmark",
+        accessedOn: '2026-09-07',
+      },
+    ],
     currentSeats: [
       {
         chamber: "Folketing",
@@ -5104,10 +5428,17 @@ export const parties: Party[] = [
     electoralStatusDetail:
       "Quatre élus lors de sa toute première élection, celle du 24 mars 2026 (2,1% des voix). Trois des quatre députés (Jacob Harris, Nadia Natalie Isaksen, Emilie Schytte) sont devenus non-inscrits dès mai 2026 à la suite de dissensions internes, ne laissant que le président-fondateur Lars Boje Mathiesen comme unique élu du parti au Folketing.",
     electoralStatusSource: {
-      name: 'TV 2 — Borgernes Parti kommer i Folketinget',
-      url: 'https://nyheder.tv2.dk/politik/2026-03-24-borgernes-parti-kommer-i-folketinget',
-      accessedOn: '2026-09-10',
+      name: "Wikipédia — Folketinget",
+      url: "https://da.wikipedia.org/wiki/Folketinget",
+      accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "TV 2 — Borgernes Parti kommer i Folketinget",
+        url: "https://nyheder.tv2.dk/politik/2026-03-24-borgernes-parti-kommer-i-folketinget",
+        accessedOn: '2026-09-10',
+      },
+    ],
     currentSeats: [
       {
         chamber: "Folketing",
@@ -5176,12 +5507,29 @@ export const parties: Party[] = [
     positioning: 'National-populiste, droite radicale',
     electoralStatus: 'opposition',
     electoralStatusDetail:
-      "Quatre sièges au Sénat australien (dont celui de Pauline Hanson), après un gain de deux sièges lors des élections générales de mai 2025. En 2026 : victoire du parti à l'élection partielle fédérale de Farrer (9 mai) avec David Farley, premier député One Nation directement élu à la Chambre des représentants de son histoire (les précédents élus y étaient arrivés par défection) ; deuxième place à l'élection partielle de Nepean (Victoria, 2 mai) ; et, en Australie-Méridionale (21 mars), un score supérieur à celui des Libéraux, une première dans cet État. Reste un parti d'opposition, le pays étant dirigé par le gouvernement travailliste d'Anthony Albanese.",
+      "Sept parlementaires fédéraux. Au Sénat, cinq sièges sur 76 : quatre issus des élections de 2022 et 2025, dont celui de Pauline Hanson, et celui de Leah Blyth, sénatrice venue du Parti libéral en novembre 2026. À la Chambre des représentants, deux députés : Barnaby Joyce, ancien vice-Premier ministre, passé des Nationals à One Nation le 8 décembre 2025, et David Farley, vainqueur de l'élection partielle de Farrer le 9 mai 2026, premier député élu sous l'étiquette du parti à la chambre basse. En 2026, le parti est aussi arrivé deuxième à l'élection partielle de Nepean (Victoria, 2 mai) et a devancé les Libéraux en voix en Australie-Méridionale (21 mars), une première dans cet État. Il reste dans l'opposition au gouvernement travailliste d'Anthony Albanese.",
     electoralStatusSource: {
-      name: 'The Conversation — Labor easily wins South Australian election with One Nation beating Liberals into second',
-      url: 'https://theconversation.com/labor-easily-wins-south-australian-election-with-one-nation-beating-liberals-into-second-on-primary-votes-278423',
-      accessedOn: '2026-09-10',
+      name: "Parlement australien — composition du Sénat",
+      url: "https://www.aph.gov.au/Senators_and_Members/Senators/Senate_composition",
+      accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "Wikipedia — Barnaby Joyce",
+        url: "https://en.wikipedia.org/wiki/Barnaby_Joyce",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "Wikipedia — Leah Blyth",
+        url: "https://en.wikipedia.org/wiki/Leah_Blyth",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "The Conversation — Labor easily wins South Australian election with One Nation beating Liberals into second",
+        url: "https://theconversation.com/labor-easily-wins-south-australian-election-with-one-nation-beating-liberals-into-second-on-primary-votes-278423",
+        accessedOn: '2026-09-10',
+      },
+    ],
     currentSeats: [
       {
         chamber: "Chambre des représentants",
@@ -5229,7 +5577,7 @@ export const parties: Party[] = [
         name: "Parlement australien — Bills and Legislation",
         url: "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation",
         unverified: "registre des projets de loi du Parlement australien inaccessible le 2026-10-20",
-        note: "Parti minoritaire d'opposition (4 sièges sur 76 au Sénat). Statut à vérifier : le registre des projets de loi du Parlement australien n'a pas pu être consulté le 20 octobre 2026 (accès automatisé refusé).",
+        note: "Parti minoritaire d'opposition (5 sièges sur 76 au Sénat, 2 sur 150 à la Chambre des représentants). Statut à vérifier : le registre des projets de loi du Parlement australien n'a pas pu être consulté le 20 octobre 2026 (accès automatisé refusé).",
       },
     },
     electoralHistory: [
@@ -5314,9 +5662,9 @@ export const parties: Party[] = [
     electoralStatusDetail:
       "Aucun député élu à la Chambre des communes. Pire résultat électoral de son histoire aux élections fédérales de 2025, avec moins de 1% des voix (contre près de 5% en 2021).",
     electoralStatusSource: {
-      name: 'Wikipedia',
-      url: 'https://en.wikipedia.org/wiki/People%27s_Party_of_Canada',
-      accessedOn: '2026-09-07',
+      name: "Wikipedia — People's Party of Canada",
+      url: "https://en.wikipedia.org/wiki/People%27s_Party_of_Canada",
+      accessedOn: '2026-12-25',
     },
     officialWebsite: 'https://www.peoplespartyofcanada.ca',
     socialAccounts: [
@@ -5387,14 +5735,31 @@ export const parties: Party[] = [
     name: 'Domovinski pokret (Mouvement de la patrie)',
     countryCode: 'HR',
     positioning: 'National-conservateur, droite radicale',
-    electoralStatus: 'pouvoir',
+    electoralStatus: 'opposition',
     electoralStatusDetail:
-      "Partenaire de la coalition gouvernementale avec l'Union démocratique croate (HDZ) depuis avril 2024, malgré des tensions récurrentes au sein de la majorité en 2026. Dirigé par Ivan Penava.",
+      "Dans l'opposition depuis le 16 décembre 2026 : son président, Ivan Penava, a annoncé ce jour-là la sortie du gouvernement d'Andrej Plenković (HDZ), dont le parti était partenaire depuis mai 2024, après le renvoi du ministre David Vlajčić. Le parti s'est divisé : son groupe au Sabor est passé de huit à six membres, et le député Josip Dabro reste dans la majorité.",
     electoralStatusSource: {
-      name: 'Radio Slobodna Evropa',
-      url: 'https://www.slobodnaevropa.org/a/hrvatska-vlada-parlamentarna-vecina/32938194.html',
-      accessedOn: '2026-09-07',
+      name: "Index.hr — Penava: Izlazimo iz vlade",
+      url: "https://www.index.hr/clanak.aspx?id=2869525",
+      accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "Index.hr — Zanimljivo glasanje u Saboru uoči raspada koalicije",
+        url: "https://www.index.hr/clanak.aspx?id=2869393",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "tportal — Josip Dabro ostaje uz Plenkovića: 'Ja ne mogu izgubiti fotelju'",
+        url: "https://tportal.hr/vijesti/clanak/josip-dabro-ostaje-uz-plenkovica-ja-ne-mogu-izgubiti-fotelju-20261222",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "Wikipedia — Cabinet of Andrej Plenković III",
+        url: "https://en.wikipedia.org/wiki/Cabinet_of_Andrej_Plenkovi%C4%87_III",
+        accessedOn: '2026-12-25',
+      },
+    ],
     currentSeats: [
       {
         chamber: "Sabor",
@@ -5432,7 +5797,7 @@ export const parties: Party[] = [
         name: "TEB — Zakon o izmjenama i dopunama Zakona o strancima (NN 55/26)",
         url: "https://teb.hr/novosti/2026/zakon-o-izmjenama-i-dopunama-zakona-o-strancima/",
         accessedOn: '2026-10-21',
-        note: "Partenaire de la coalition gouvernementale avec le HDZ depuis 2024. La modification de la loi sur les étrangers adoptée en mai 2026 (Narodne novine 55/26) est en vigueur depuis le 4 juin 2026 ; elle impose à certains travailleurs étrangers un examen de croate et d'alphabet latin de niveau A1.1, exigible à partir du 4 juin 2027.",
+        note: "Partenaire du HDZ au gouvernement de mai 2024 à décembre 2026. La modification de la loi sur les étrangers adoptée en mai 2026 (Narodne novine 55/26) est en vigueur depuis le 4 juin 2026 ; elle impose à certains travailleurs étrangers un examen de croate et d'alphabet latin de niveau A1.1, exigible à partir du 4 juin 2027.",
       },
     },
     electoralHistory: [
@@ -5478,16 +5843,16 @@ export const parties: Party[] = [
     },
     localImplantation: {
       summary:
-        "Ivan Penava, président du parti, a perdu la mairie de Vukovar — qu'il détenait depuis 2013 — lors des élections locales de mai 2025, battu de 184 voix par Marijan Pavliček (Hrvatski suverenisti, parti plus radical encore que Domovinski pokret sur les questions identitaires). Le mouvement reste par ailleurs peu implanté dans les autres grandes villes croates.",
+        "Le parti a perdu la mairie de Vukovar, que dirigeait son président Ivan Penava depuis 2014 : au second tour des élections locales, le 1er juin 2025, son candidat Domagoj Bilić, soutenu aussi par le HDZ, a été battu de 184 voix par Marijan Pavliček (Hrvatski suverenisti).",
       source: {
-        name: 'HRT — Domovinski pokret izgubio Vukovar, pobijedio suverenist M. Pavliček',
-        url: 'https://vijesti.hrt.hr/hrvatska/domovinski-pokret-izgubio-vukovar-pobijedio-suverenist-m-pavlicek-12184051',
-        accessedOn: '2026-09-10',
+        name: "HRT — Vukovar: Pobijedio Marijan Pavliček, DP izgubio glavnu utvrdu",
+        url: "https://vijesti.hrt.hr/hrvatska/domovinski-pokret-izgubio-vukovar-pobijedio-suverenist-m-pavlicek-12184051",
+        accessedOn: '2026-12-25',
       },
     },
     founded: 2020,
     description:
-      "Fondé en 2020 par Miroslav Škoro, aujourd'hui dirigé par Ivan Penava. Partenaire de coalition du HDZ depuis 2024, malgré la perte de son fief de Vukovar en 2025.",
+      "Fondé en 2020 par Miroslav Škoro, aujourd'hui dirigé par Ivan Penava. Partenaire de coalition du HDZ de mai 2024 à décembre 2026. A perdu en 2025 la mairie de Vukovar, que dirigeait Ivan Penava.",
   },
   {
     slug: 'hrvatski-suverenisti',
@@ -5496,12 +5861,24 @@ export const parties: Party[] = [
     positioning: 'National-conservateur, droite radicale à extrême droite',
     electoralStatus: 'opposition',
     electoralStatusDetail:
-      "Deux sièges au Sabor (8,02 % en coalition avec Most aux élections de 2024). Au niveau local, son président Marijan Pavliček a conquis la mairie de Vukovar en mai 2025 avec 184 voix d'avance sur Ivan Penava (Domovinski pokret), qui la dirigeait depuis 2013.",
+      "Un siège au Sabor, celui de Martin Kordić, dans un groupe commun avec DOMiNO ; le parti en avait obtenu deux en 2024, en coalition avec Most (8,02 %). Au niveau local, son président Marijan Pavliček a remporté la mairie de Vukovar le 1er juin 2025, avec 184 voix d'avance sur Domagoj Bilić, candidat de Domovinski pokret et du HDZ. La ville était dirigée depuis 2014 par Ivan Penava (Domovinski pokret).",
     electoralStatusSource: {
-      name: 'HRT',
-      url: 'https://vijesti.hrt.hr/hrvatska/domovinski-pokret-izgubio-vukovar-pobijedio-suverenist-m-pavlicek-12184051',
-      accessedOn: '2026-09-10',
+      name: "Parlement croate — groupe Dom i nacionalno okupljanje et Hrvatski suverenisti (11e législature)",
+      url: "https://www.sabor.hr/hr/zastupnici/klubovi-zastupnika/klub-zastupnika-dom-i-nacionalno-okupljanje-i-hrvatski-suverenisti-11",
+      accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "HRT — Vukovar: Pobijedio Marijan Pavliček, DP izgubio glavnu utvrdu",
+        url: "https://vijesti.hrt.hr/hrvatska/domovinski-pokret-izgubio-vukovar-pobijedio-suverenist-m-pavlicek-12184051",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "Wikipedia — Ivan Penava",
+        url: "https://en.wikipedia.org/wiki/Ivan_Penava",
+        accessedOn: '2026-12-25',
+      },
+    ],
     currentSeats: [
       {
         chamber: "Sabor",
@@ -5539,7 +5916,7 @@ export const parties: Party[] = [
         name: "Sabor — registre e-doc des actes",
         url: "https://edoc.sabor.hr/Akti.aspx",
         unverified: "registre e-doc du Sabor non exploitable (recherche par formulaire) le 2026-10-20",
-        note: "Parti d'opposition minoritaire au niveau national (2 sièges). Statut à vérifier : le registre e-doc du Sabor, qui ne s'interroge que par formulaire, n'a pas pu être exploité le 20 octobre 2026.",
+        note: "Parti d'opposition minoritaire au niveau national (1 siège). Statut à vérifier : le registre e-doc du Sabor, qui ne s'interroge que par formulaire, n'a pas pu être exploité le 20 octobre 2026.",
       },
     },
     electoralHistory: [
@@ -5586,7 +5963,7 @@ export const parties: Party[] = [
     },
     localImplantation: {
       summary:
-        "Détient la mairie de Vukovar depuis mai 2025 (Marijan Pavliček), ville symbole de la mémoire nationale croate, prise à Domovinski pokret. Étend son implantation via une coalition locale à Split pour les élections d'arrondissement de septembre 2026.",
+        "Détient depuis juin 2025 la mairie de Vukovar (Marijan Pavliček), ville symbole de la mémoire nationale croate, prise à Domovinski pokret.",
       source: {
         name: 'Nacional.hr',
         url: 'https://www.nacional.hr/primopredaja-pavlicek-postao-gradonacelnik-vukovara-penava-ovdje-stvari-nisu-jednostavne/',
@@ -5604,12 +5981,19 @@ export const parties: Party[] = [
     positioning: 'National-conservateur, droite radicale',
     electoralStatus: 'pouvoir',
     electoralStatusDetail:
-      "Aux élections législatives du 22 mars 2026, le SDS arrive deuxième de très peu (28 sièges, 28,21% des voix) derrière le mouvement Svoboda de Robert Golob (29 sièges, 28,55%). N'ayant pas réussi à former de gouvernement, Svoboda cède la place : Janez Janša est élu Premier ministre le 22 mai 2026 par l'Assemblée nationale (51 voix), à la tête d'une coalition SDS-Demokrati-NSi-SLS-Fokus (2026-2030). Son équipe ministérielle a été confirmée le 4 juin 2026.",
+      "Aux élections législatives du 22 mars 2026, le SDS arrive deuxième de très peu (28 sièges, 28,21% des voix) derrière le mouvement Svoboda de Robert Golob (29 sièges, 28,55%). N'ayant pas réussi à former de gouvernement, Svoboda cède la place : Janez Janša est élu Premier ministre le 22 mai 2026 par l'Assemblée nationale (51 voix), à la tête d'une coalition SDS-Demokrati-NSi-SLS-Fokus (2026-2030). Son équipe ministérielle a été confirmée le 4 juin 2026. La coalition, qui détient 44 sièges sur 90, dépend d'un soutien extérieur, notamment celui du parti Resni.ca.",
     electoralStatusSource: {
-      name: 'STA (Agence de presse slovène)',
-      url: 'https://www.sta.si/v-srediscu/vlada2026',
-      accessedOn: '2026-09-07',
+      name: "Wikipedia — 16th Government of Slovenia",
+      url: "https://en.wikipedia.org/wiki/16th_Government_of_Slovenia",
+      accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "STA (Agence de presse slovène)",
+        url: "https://www.sta.si/v-srediscu/vlada2026",
+        accessedOn: '2026-09-07',
+      },
+    ],
     currentSeats: [
       {
         chamber: "Assemblée nationale (Državni zbor)",
@@ -5824,12 +6208,19 @@ export const parties: Party[] = [
     positioning: 'National-populiste, droite radicale',
     electoralStatus: 'pouvoir',
     electoralStatusDetail:
-      "Partenaire de la coalition gouvernementale avec le National Party depuis les élections d'octobre 2023 ; Winston Peters, chef du parti, a occupé le poste de vice-Premier ministre. Aux élections du 7 novembre 2026, le parti passe de 8 à 12 sièges (9,60 % des voix) ; la coalition sortante obtient 65 sièges sur 130, un de moins que la majorité, et les négociations sur le prochain gouvernement étaient en cours au 1er décembre 2026.",
+      "Partenaire du National Party et d'ACT au gouvernement depuis les élections d'octobre 2023 ; Winston Peters, chef du parti, a occupé le poste de vice-Premier ministre. Aux élections du 7 novembre 2026, le parti passe de 8 à 12 sièges (9,60 % des voix) ; la coalition sortante obtient 65 sièges sur 130, un de moins que la majorité. Au 24 décembre 2026, aucun gouvernement n'était formé : le cabinet sortant expédie les affaires courantes et les négociations reprennent le 27 décembre.",
     electoralStatusSource: {
-      name: 'Wikipedia — 2026 New Zealand general election',
-      url: 'https://en.wikipedia.org/wiki/2026_New_Zealand_general_election',
-      accessedOn: '2026-12-01',
+      name: "1News — No govt by Xmas: Luxon, Seymour say 'important', 'difficult' issues remain",
+      url: "https://www.1news.co.nz/2026/12/24/no-govt-by-xmas-luxon-seymour-say-important-difficult-issues-remain/",
+      accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "Wikipedia — 2026 New Zealand general election",
+        url: "https://en.wikipedia.org/wiki/2026_New_Zealand_general_election",
+        accessedOn: '2026-12-01',
+      },
+    ],
     officialWebsite: 'https://www.nzfirst.nz',
     socialAccounts: [
       { platform: 'X', url: 'https://x.com/nzfirst' },
@@ -5910,12 +6301,29 @@ export const parties: Party[] = [
     positioning: 'National-conservateur, droite radicale',
     electoralStatus: 'opposition',
     electoralStatusDetail:
-      "17 sièges obtenus aux élections de mars 2023, tombés à environ 10 sur 101 au Riigikogu après une scission interne en 2024 (« nuit des longs couteaux » ayant vu l'exclusion de plusieurs cadres, dont l'ancien président du Riigikogu Henn Põlluaas, à l'origine du parti rival ERK) puis de nouveaux départs en 2026. Dans l'opposition face à la coalition au pouvoir (Reform, SDE, Eesti 200), le parti se présente comme la seule véritable opposition et mène des actions d'obstruction parlementaire.",
+      "Neuf membres dans son groupe au Riigikogu, contre 17 élus en mars 2023 : une scission en 2024 (exclusion de plusieurs cadres, dont l'ancien président du Riigikogu Henn Põlluaas, à l'origine du parti rival ERK), puis de nouveaux départs en 2026. Dans l'opposition au gouvernement de Kristen Michal, formé du Parti de la réforme et d'Eesti 200 depuis mars 2025 et minoritaire depuis août 2026, le parti mène des actions d'obstruction parlementaire.",
     electoralStatusSource: {
-      name: 'Riigikogu',
-      url: 'https://www.riigikogu.ee/fraktsioonide-teated/eesti-konservatiivse-rahvaerakonna-fraktsioon/ekre-alustab-riigikogus-taiemahulist-obstruktsiooni-valitsuse-poliitika-pidurdamiseks/',
-      accessedOn: '2026-09-08',
+      name: "Riigikogu, données ouvertes — membres du parlement",
+      url: "https://api.riigikogu.ee/api/plenary-members?lang=et",
+      accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "Wikipedia — Kristen Michal's cabinet",
+        url: "https://en.wikipedia.org/wiki/Kristen_Michal%27s_cabinet",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "OSW — Estonia: Michal's new centre-right government",
+        url: "https://www.osw.waw.pl/en/publikacje/analyses/2025-03-26/estonia-michals-new-centre-right-government",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "Riigikogu",
+        url: "https://www.riigikogu.ee/fraktsioonide-teated/eesti-konservatiivse-rahvaerakonna-fraktsioon/ekre-alustab-riigikogus-taiemahulist-obstruktsiooni-valitsuse-poliitika-pidurdamiseks/",
+        accessedOn: '2026-09-08',
+      },
+    ],
     currentSeats: [
       {
         chamber: "Riigikogu",
@@ -5969,7 +6377,7 @@ export const parties: Party[] = [
           name: 'ERR — Top six takeaways from Estonia\'s 2023 Riigikogu elections',
           url: 'https://news.err.ee/1608905345/top-six-takeaways-from-estonia-s-2023-riigikogu-elections',
           accessedOn: '2026-09-09',
-          note: "Groupe parlementaire réduit à 17 puis, par scissions successives (2024, 2026), à environ 10 sièges sans nouvelle élection.",
+          note: "Le groupe parlementaire a depuis été réduit à neuf membres par des scissions (2024, 2026), sans nouvelle élection.",
         },
       },
       {
@@ -6022,12 +6430,19 @@ export const parties: Party[] = [
     positioning: 'National-conservateur, droite radicale',
     electoralStatus: 'pouvoir',
     electoralStatusDetail:
-      "Partenaire de la nouvelle coalition gouvernementale formée le 28 mai 2026 avec Apvienotais saraksts (Liste unie), Jaunā Vienotība (Nouvelle Unité) et ZZS (Union des Verts et des Agriculteurs). La ministre issue du parti, Ilze Indriksone, a annoncé vouloir « garantir que la Lettonie reste un État national » via une politique migratoire stricte.",
+      "Au gouvernement : partenaire de la Liste unie (Apvienotais saraksts) dans le second gouvernement d'Andris Kulbergs, en fonction depuis le 17 novembre 2026, après avoir participé au précédent, formé le 28 mai 2026. Le parti y détient trois ministères : l'Intérieur (Jānis Dombrava), la Culture (Nauris Puntulis) et les Affaires sociales (Ilze Indriksone).",
     electoralStatusSource: {
-      name: 'LSM.lv',
-      url: 'https://www.lsm.lv/raksts/zinas/latvija/28.05.2026-apvienotais-saraksts-nacionala-apvieniba-jauna-vienotiba-un-zzs-paraksta-koalicijas-ligumu-un-valdibas-deklaraciju.a649007/',
-      accessedOn: '2026-09-08',
+      name: "Wikipedia — Second Kulbergs cabinet",
+      url: "https://en.wikipedia.org/wiki/Second_Kulbergs_cabinet",
+      accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "LSM.lv",
+        url: "https://www.lsm.lv/raksts/zinas/latvija/28.05.2026-apvienotais-saraksts-nacionala-apvieniba-jauna-vienotiba-un-zzs-paraksta-koalicijas-ligumu-un-valdibas-deklaraciju.a649007/",
+        accessedOn: '2026-09-08',
+      },
+    ],
     currentSeats: [
       {
         chamber: "Saeima",
@@ -6076,11 +6491,12 @@ export const parties: Party[] = [
         date: '2026-10-03',
         seats: 10,
         totalSeats: 100,
+        votePercent: 9.02,
         source: {
-          name: "LSM — The votes are in: United List handed massive mandate by Latvian voters",
-          url: 'https://eng.lsm.lv/article/politics/election/04.10.2026-the-votes-are-in-united-list-handed-massive-mandate-by-latvian-voters.a666044/',
-          accessedOn: '2026-10-05',
-          note: "Résultats préliminaires. Coalition probable avec la Liste unie et Nouvelle Unité (59 sièges sur 100).",
+          name: "Wikipedia — 2026 Latvian parliamentary election",
+          url: "https://en.wikipedia.org/wiki/2026_Latvian_parliamentary_election",
+          accessedOn: '2026-12-25',
+          note: "Résultats définitifs. Le parti gouverne avec la Liste unie depuis le 17 novembre 2026.",
         },
       },
       {
@@ -6134,12 +6550,19 @@ export const parties: Party[] = [
     positioning: 'National-conservateur, droite radicale',
     electoralStatus: 'opposition',
     electoralStatusDetail:
-      "Parti d'opposition depuis la formation du gouvernement de coalition CSV-DP (Frieden-Bettel) le 17 novembre 2023. A fait son entrée au Parlement européen pour la première fois de son histoire lors des élections européennes de 2024.",
+      "Parti d'opposition, face au gouvernement CSV-DP (Frieden-Bettel) en fonction depuis le 17 novembre 2023. Entré au Parlement européen pour la première fois aux élections de 2024 ; son eurodéputé, Fernand Kartheiser, siège parmi les non-inscrits depuis son exclusion du groupe ECR en 2025.",
     electoralStatusSource: {
-      name: 'Wikipedia — Frieden-Bettel Government',
-      url: 'https://en.wikipedia.org/wiki/Frieden-Bettel_Government',
-      accessedOn: '2026-09-08',
+      name: "Wikipedia — Frieden-Bettel Government",
+      url: "https://en.wikipedia.org/wiki/Frieden-Bettel_Government",
+      accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "Euronews — EU Parliament Conservatives expel Luxembourgish MEP for trip to Moscow",
+        url: "https://www.euronews.com/2025/05/26/eu-parliaments-conservatives-expel-luxembourgish-mep-for-trip-to-moscow",
+        accessedOn: '2026-12-25',
+      },
+    ],
     currentSeats: [
       {
         chamber: "Chambre des députés",
@@ -6346,12 +6769,24 @@ export const parties: Party[] = [
     positioning: 'National-conservateur, droite radicale',
     electoralStatus: 'opposition',
     electoralStatusDetail:
-      "Représenté à l'Althing depuis les élections de novembre 2024. Aux élections municipales de Reykjavik de mai 2026, le parti passe de 0 à 3 sièges au conseil municipal de la capitale (11,36 % des voix).",
+      "Huit sièges sur 63 à l'Althing depuis les élections du 30 novembre 2024 (12,1 % des voix), contre trois en 2021. Dans l'opposition au gouvernement de Kristrún Frostadóttir. Aux élections municipales de Reykjavik de mai 2026, le parti passe de 0 à 3 sièges au conseil municipal de la capitale (11,36 % des voix).",
     electoralStatusSource: {
-      name: 'Iceland Review — Major changes ahead for Reykjavik City Council',
-      url: 'https://www.icelandreview.com/news/major-changes-ahead-for-reykjavik-city-council-after-election-results/',
-      accessedOn: '2026-09-10',
+      name: "Wikipedia — Centre Party (Iceland)",
+      url: "https://en.wikipedia.org/wiki/Centre_Party_(Iceland)",
+      accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "Wikipedia — Cabinet of Kristrún Frostadóttir",
+        url: "https://en.wikipedia.org/wiki/Cabinet_of_Kristr%C3%BAn_Frostad%C3%B3ttir",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "Iceland Review — Major changes ahead for Reykjavik City Council",
+        url: "https://www.icelandreview.com/news/major-changes-ahead-for-reykjavik-city-council-after-election-results/",
+        accessedOn: '2026-09-10',
+      },
+    ],
     currentSeats: [
       {
         chamber: "Althing",
@@ -6405,7 +6840,35 @@ export const parties: Party[] = [
           name: 'Wikipedia — 2026 Reykjavík City Council election',
           url: 'https://en.wikipedia.org/wiki/2026_Reykjav%C3%ADk_City_Council_election',
           accessedOn: '2026-09-10',
-          note: "Première entrée du parti au conseil municipal de la capitale, après un score nul en 2022.",
+          note: "Le parti avait eu un élu en 2018, puis aucun en 2022 (Wikipedia — Reykjavík City Council, consulté le 2026-12-25).",
+        },
+      },
+      {
+        label: 'Élections législatives 2024',
+        chamber: 'Althing',
+        level: 'national',
+        date: '2024-11-30',
+        seats: 8,
+        totalSeats: 63,
+        votePercent: 12.1,
+        source: {
+          name: 'Wikipedia — 2024 Icelandic parliamentary election',
+          url: 'https://en.wikipedia.org/wiki/2024_Icelandic_parliamentary_election',
+          accessedOn: '2026-12-25',
+        },
+      },
+      {
+        label: 'Élections législatives 2021',
+        chamber: 'Althing',
+        level: 'national',
+        date: '2021-09-25',
+        seats: 3,
+        totalSeats: 63,
+        votePercent: 5.45,
+        source: {
+          name: 'Wikipedia — 2021 Icelandic parliamentary election',
+          url: 'https://en.wikipedia.org/wiki/2021_Icelandic_parliamentary_election',
+          accessedOn: '2026-12-25',
         },
       },
     ],
@@ -6422,10 +6885,22 @@ export const parties: Party[] = [
     electoralStatusDetail:
       "Dans l'opposition aux deux chambres de la Diète, avec 15 sièges sur 465 à la Chambre des représentants et 15 sur 248 à la Chambre des conseillers. Le parti est passé de 4 à 30 parlementaires en sept mois, à la faveur de deux scrutins nationaux successifs : les sénatoriales du 20 juillet 2025 (de 1 à 15 conseillers) puis les élections générales anticipées du 8 février 2026 (de 3 à 15 députés). Malgré la supermajorité obtenue par le PLD de Sanae Takaichi lors de ce dernier scrutin, Sanseitō est devenu l'une des principales forces d'opposition.",
     electoralStatusSource: {
-      name: 'Wikipedia — 2026 Japanese general election',
-      url: 'https://en.wikipedia.org/wiki/2026_Japanese_general_election',
-      accessedOn: '2026-09-13',
+      name: "Shūgiin — composition par groupe",
+      url: "https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/shiryo/kaiha_m.htm",
+      accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "Sangiin — composition par groupe",
+        url: "https://www.sangiin.go.jp/japanese/joho1/kousei/giin/221/giinsu.htm",
+        accessedOn: '2026-12-25',
+      },
+      {
+        name: "Wikipedia — 2026 Japanese general election",
+        url: "https://en.wikipedia.org/wiki/2026_Japanese_general_election",
+        accessedOn: '2026-09-13',
+      },
+    ],
     currentSeats: [
       {
         chamber: "Chambre des représentants (Shūgiin)",

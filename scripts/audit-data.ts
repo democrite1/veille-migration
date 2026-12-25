@@ -102,6 +102,7 @@ for (const p of parties) {
     err(w, `année de fondation invraisemblable : ${p.founded}`);
 
   checkSource(`${w} / electoralStatusSource`, p.electoralStatusSource);
+  for (const s of p.electoralStatusMoreSources ?? []) checkSource(`${w} / electoralStatusMoreSources`, s);
   checkSource(`${w} / classificationSource`, p.classificationSource, 'err');
   checkSource(`${w} / intention`, p.intention?.source, 'err');
   checkSource(`${w} / actionStatus`, p.actionStatus?.source, 'warn');

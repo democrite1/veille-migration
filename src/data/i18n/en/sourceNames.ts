@@ -4,7 +4,6 @@ import type { Pair } from '../index';
 // "registre officiel", country names). Article titles in their own language
 // are left as they are, so a missing pair here is not an error.
 export const SOURCE_NAMES_EN: Pair[] = [
-  ["Touteleurope.eu — résultats définitifs 2024", "Touteleurope.eu — final results 2024"],
   ["The PopuList 4.0 — entrée « Front National / Rassemblement National » (France)", "The PopuList 4.0 — entry \"Front National / Rassemblement National\" (France)"],
   ["Assemblée nationale — données ouvertes, dossiers législatifs de la XVIIe législature", "Assemblée nationale — open data, legislative files of the 17th legislature"],
   ["Parlement européen — résultats des élections européennes 2024, France", "European Parliament — 2024 European election results, France"],
@@ -53,7 +52,6 @@ export const SOURCE_NAMES_EN: Pair[] = [
   ["Parlement européen — résultats des élections européennes 2024, Portugal", "European Parliament — 2024 European election results, Portugal"],
   ["The PopuList 4.0 — entrée « Prawo i Sprawiedliwosc » (Pologne)", "The PopuList 4.0 — entry \"Prawo i Sprawiedliwosc\" (Poland)"],
   ["Sejm — ustawa z dnia 29 października 2021 r. o budowie zabezpieczenia granicy państwowej (registre ELI)", "Sejm — ustawa z dnia 29 października 2021 r. o budowie zabezpieczenia granicy państwowej (ELI register)"],
-  ["Sejm RP — Klub Poselski Konfederacja (10e législature), données ouvertes", "Sejm RP — Klub Poselski Konfederacja (10th term), open data"],
   ["The PopuList 4.0 — entrée « Konfederacja Wolność i Niepodległość » (Pologne)", "The PopuList 4.0 — entry \"Konfederacja Wolność i Niepodległość\" (Poland)"],
   ["Sejm — impression n° 1043 (Xe législature) : projet de résolution sur la non-mise en œuvre du pacte sur la migration et l'asile", "Sejm — print no. 1043 (10th term): draft resolution on not implementing the pact on migration and asylum"],
   ["Parlement européen — résultats des élections européennes 2024, Pologne", "European Parliament — 2024 European election results, Poland"],
@@ -148,4 +146,18 @@ export const SOURCE_NAMES_EN: Pair[] = [
   ["Chambre des députés du Luxembourg — liste des députés", "Luxembourg Chamber of Deputies — list of members"],
   ["Shūgiin — composition par groupe", "Shūgiin — composition by group"],
   ["Sangiin — composition par groupe", "Sangiin — composition by group"],
+  ["UK Parliament, données ouvertes — députés Reform UK en exercice", "UK Parliament, open data — current Reform UK MPs"],
+  ["Wikipédia — Futuro Nazionale", "Wikipedia — Futuro Nazionale"],
+  ["Wikipédia — Regeringen Kristersson II", "Wikipedia — Regeringen Kristersson II"],
+  ["Wikipédia — Trzeci rząd Donalda Tuska", "Wikipedia — Trzeci rząd Donalda Tuska"],
+  ["Wikipédia — Folketingsvalget 2022", "Wikipedia — Folketingsvalget 2022"],
+  ["Parlement suisse — Marco Chiesa wird neuer Bundesrat", "Swiss Parliament — Marco Chiesa wird neuer Bundesrat"],
+  ["Conseil fédéral — admin.ch", "Federal Council — admin.ch"],
+  ["Chancellerie fédérale — admin.ch", "Federal Chancellery — admin.ch"],
+  ["Sénat de Roumanie — groupes parlementaires", "Romanian Senate — parliamentary groups"],
+  ["Valmyndigheten (Autorité électorale suédoise)", "Valmyndigheten (Swedish Election Authority)"],
+  ["Sejm — impression n° 1043 (Xe législature)", "Sejm — print no. 1043 (10th term)"],
+  ["Lovdata — utlendingsloven § 41 a (24-årskrav for familieetablering), texte consolidé", "Lovdata — utlendingsloven § 41 a (24-årskrav for familieetablering), consolidated text"],
+  ["Országgyűlés — recherche dans les documents parlementaires (irományok)", "Országgyűlés — parliamentary papers search (irományok)"],
+  ["Parlement australien — Bills and Legislation", "Australian Parliament — Bills and Legislation"],
 ];

@@ -23,6 +23,241 @@ export interface Correction {
 
 export const corrections: Correction[] = [
   {
+    id: '2026-12-25-domovinski-pokret-opposition',
+    date: '2026-12-25',
+    kind: 'reclassement',
+    page: '/partis/domovinski-pokret',
+    summary: {
+      fr: "Domovinski pokret : le parti passe de « au pouvoir » à « dans l'opposition ». Son président, Ivan Penava, a annoncé le 16 décembre 2026 sa sortie du gouvernement croate.",
+      en: "Domovinski pokret: the party moves from \"in power\" to \"in opposition\". On 16 December 2026 its leader, Ivan Penava, announced its withdrawal from the Croatian government.",
+    },
+    source: {
+      name: "Index.hr — Penava: Izlazimo iz vlade",
+      url: 'https://www.index.hr/clanak.aspx?id=2869525',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-spartiates',
+    date: '2026-12-25',
+    kind: 'reclassement',
+    page: '/partis/spartiates',
+    summary: {
+      fr: "Spartiates : le parti passe de « dans l'opposition » à « sans élu au parlement national ». La fiche lui attribuait encore douze députés, alors que la Cour suprême spéciale a annulé l'élection de trois d'entre eux le 10 juin 2025 et que le groupe a été dissous deux jours plus tard.",
+      en: "Spartiates: the party moves from \"in opposition\" to \"no seat in the national parliament\". The entry still credited it with twelve deputies, although the Special Supreme Court annulled the election of three of them on 10 June 2025 and the group was dissolved two days later.",
+    },
+    source: {
+      name: "Proto Thema — The Electoral Court decides for the Spartans: three MPs lose their seats, including Stigas",
+      url: 'https://en.protothema.gr/2025/06/10/the-electoral-court-decides-for-the-spartans-three-mps-lose-their-seats-including-stigas/',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-republika-sans-elu',
+    date: '2026-12-25',
+    kind: 'reclassement',
+    page: '/partis/republika-sk',
+    summary: {
+      fr: "Republika : le parti passe de « dans l'opposition » à « sans élu au parlement national ». Il a obtenu 4,75 % des voix en septembre 2023, sous le seuil de 5 % nécessaire pour entrer au Conseil national slovaque.",
+      en: "Republika: the party moves from \"in opposition\" to \"no seat in the national parliament\". It won 4.75% of the vote in September 2023, below the 5% threshold needed to enter the Slovak National Council.",
+    },
+    source: {
+      name: "Wikipedia — Republic Movement (Slovakia)",
+      url: 'https://en.wikipedia.org/wiki/Republic_Movement_(Slovakia)',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-bsw-sans-elu',
+    date: '2026-12-25',
+    kind: 'reclassement',
+    page: '/partis/bsw',
+    summary: {
+      fr: "BSW : le parti passe de « dans l'opposition » à « sans élu au parlement national », puisqu'il n'a aucun siège au Bundestag. La fiche indiquait aussi qu'il n'avait participé à aucun gouvernement : il a gouverné le Brandebourg avec le SPD jusqu'en janvier 2026 et la Thuringe avec la CDU et le SPD jusqu'en septembre 2026. L'écart au seuil de 5 % en 2025 était de 0,02 point, et non de 0,03. Le nom est mis à jour : le parti s'appelle Bündnis Soziale Gerechtigkeit und Wirtschaftliche Vernunft depuis le 1er octobre 2026.",
+      en: "BSW: the party moves from \"in opposition\" to \"no seat in the national parliament\", since it has no seat in the Bundestag. The entry also said that it had taken part in no government: it governed Brandenburg with the SPD until January 2026 and Thuringia with the CDU and SPD until September 2026. It missed the 5% threshold in 2025 by 0.02 points, not 0.03. The name has been updated: the party has been called Bündnis Soziale Gerechtigkeit und Wirtschaftliche Vernunft since 1 October 2026.",
+    },
+    source: {
+      name: "Wikipedia — BSW (political party)",
+      url: 'https://en.wikipedia.org/wiki/BSW_(political_party)',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-sieges-actuels',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/partis',
+    summary: {
+      fr: "Sièges actuels : plusieurs fiches donnaient pour actuel un nombre de députés dépassé. Sont corrigés : Rassemblement National (120 et non 126), PVV (19 et non 26, ce qui n'en fait plus le premier groupe d'opposition), PiS (147 et non 194), NIKI (8 et non 10), Elliniki Lisi (11 et non 12), Perussuomalaiset (45 et non 46), EKRE (9 et non « environ 10 »), Hrvatski suverenisti (1 et non 2) et One Nation, dont la fiche omettait le député Barnaby Joyce, venu des Nationals en décembre 2025. Les fiches indiquent désormais les sièges actuels, datés et sourcés, à côté des sièges gagnés au dernier scrutin.",
+      en: "Current seats: several entries gave an outdated number of deputies as current. Corrected: Rassemblement National (120, not 126), PVV (19, not 26, so it is no longer the largest opposition group), PiS (147, not 194), NIKI (8, not 10), Elliniki Lisi (11, not 12), Perussuomalaiset (45, not 46), EKRE (9, not \"about 10\"), Hrvatski suverenisti (1, not 2) and One Nation, whose entry left out Barnaby Joyce, a member who came from the Nationals in December 2025. The entries now give current seats, dated and sourced, beside the seats won at the last election.",
+    },
+  },
+  {
+    id: '2026-12-25-vukovar',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/partis/domovinski-pokret',
+    summary: {
+      fr: "Vukovar : les fiches de Domovinski pokret et de Hrvatski suverenisti indiquaient qu'Ivan Penava, maire depuis 2013, y avait été battu de 184 voix en mai 2025. Le candidat battu, le 1er juin 2025, était Domagoj Bilić ; Ivan Penava, maire depuis 2014, ne se représentait pas. La fiche de Hrvatski suverenisti ne mentionne plus de coalition à Split, dont la source citée ne parlait pas.",
+      en: "Vukovar: the entries for Domovinski pokret and Hrvatski suverenisti said that Ivan Penava, mayor since 2013, had been beaten there by 184 votes in May 2025. The candidate beaten, on 1 June 2025, was Domagoj Bilić; Ivan Penava, mayor since 2014, was not standing again. The Hrvatski suverenisti entry no longer mentions a coalition in Split, about which the cited source said nothing.",
+    },
+    source: {
+      name: "HRT — Vukovar: Pobijedio Marijan Pavliček, DP izgubio glavnu utvrdu",
+      url: 'https://vijesti.hrt.hr/hrvatska/domovinski-pokret-izgubio-vukovar-pobijedio-suverenist-m-pavlicek-12184051',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-rn-appel',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/partis/rassemblement-national',
+    summary: {
+      fr: "Rassemblement National : la fiche indiquait que l'éligibilité de Marine Le Pen dépendait encore d'une procédure en appel. La cour d'appel de Paris a rendu son arrêt le 7 juillet 2026 : condamnée, elle a déjà purgé la part ferme de son inéligibilité (15 mois) et peut se présenter à l'élection présidentielle de 2027.",
+      en: "Rassemblement National: the entry said that Marine Le Pen's eligibility still depended on appeal proceedings. The Paris Court of Appeal delivered its ruling on 7 July 2026: convicted, she has already served the non-suspended part of her ban from standing (15 months) and can run in the 2027 presidential election.",
+    },
+    source: {
+      name: "LCP — Marine Le Pen condamnée par la justice, mais éligible : comment la cour d'appel de Paris a motivé sa décision",
+      url: 'https://lcp.fr/actualites/marine-le-pen-condamnee-par-la-justice-mais-eligible-comment-la-cour-d-appel-de-paris-a',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-danmarksdemokraterne-rang',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/partis/danmarksdemokraterne',
+    summary: {
+      fr: "Danmarksdemokraterne : la fiche présentait le parti comme la « troisième force politique du Folketing » après les élections de 2022. Avec 14 sièges, il était arrivé cinquième.",
+      en: "Danmarksdemokraterne: the entry described the party as the \"third political force in the Folketing\" after the 2022 election. With 14 seats, it had come fifth.",
+    },
+    source: {
+      name: "Wikipédia — Folketingsvalget 2022",
+      url: 'https://da.wikipedia.org/wiki/Folketingsvalget_2022',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-sns-danko',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/partis/sns',
+    summary: {
+      fr: "SNS : la fiche indiquait que le président du parti, Andrej Danko, était ministre du gouvernement Fico. Il est vice-président du Conseil national slovaque depuis le 25 octobre 2023.",
+      en: "SNS: the entry said that the party's leader, Andrej Danko, was a minister in the Fico government. He has been a deputy speaker of the Slovak National Council since 25 October 2023.",
+    },
+    source: {
+      name: "Wikipedia — National Council (Slovakia)",
+      url: 'https://en.wikipedia.org/wiki/National_Council_(Slovakia)',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-ekre-coalition',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/partis/ekre',
+    summary: {
+      fr: "EKRE : la fiche plaçait encore les sociaux-démocrates (SDE) dans la coalition au pouvoir en Estonie. Ils en sont sortis en mars 2025 ; le gouvernement de Kristen Michal réunit depuis le Parti de la réforme et Eesti 200.",
+      en: "EKRE: the entry still placed the Social Democrats (SDE) in Estonia's ruling coalition. They left it in March 2025; Kristen Michal's government has since been made up of the Reform Party and Eesti 200.",
+    },
+    source: {
+      name: "OSW — Estonia: Michal's new centre-right government",
+      url: 'https://www.osw.waw.pl/en/publikacje/analyses/2025-03-26/estonia-michals-new-centre-right-government',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-fpo-coalition',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/partis/fpo',
+    summary: {
+      fr: "FPÖ : la fiche présentait le gouvernement Stocker comme la « première coalition tripartite » d'Autriche. C'est la première depuis 1949, non la première de l'histoire du pays.",
+      en: "FPÖ: the entry described the Stocker government as Austria's \"first three-party coalition\". It is the first since 1949, not the first in the country's history.",
+    },
+    source: {
+      name: "Wikipedia — Stocker government",
+      url: 'https://en.wikipedia.org/wiki/Stocker_government',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-lega-salvini',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/partis/lega',
+    summary: {
+      fr: "Lega : la fiche présentait Matteo Salvini comme président du parti. Il en est le secrétaire fédéral depuis 2013.",
+      en: "Lega: the entry described Matteo Salvini as the party's president. He has been its federal secretary since 2013.",
+    },
+    source: {
+      name: "Wikipedia — Matteo Salvini",
+      url: 'https://en.wikipedia.org/wiki/Matteo_Salvini',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-reform-uk-farage',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/partis/reform-uk',
+    summary: {
+      fr: "Reform UK : la fiche faisait débuter la direction de Nigel Farage en septembre 2024. Il dirige le parti depuis le 3 juin 2024.",
+      en: "Reform UK: the entry dated Nigel Farage's leadership from September 2024. He has led the party since 3 June 2024.",
+    },
+    source: {
+      name: "Wikipedia — Nigel Farage",
+      url: 'https://en.wikipedia.org/wiki/Nigel_Farage',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-futuro-nazionale-elus',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/partis/futuro-nazionale',
+    summary: {
+      fr: "Futuro Nazionale : la fiche indiquait que tous ses parlementaires avaient été élus sous l'étiquette de la Lega. C'est le cas de la plupart de ses députés, mais pas de tous : Emanuele Pozzolo, le premier à l'avoir rejoint, venait de Fratelli d'Italia.",
+      en: "Futuro Nazionale: the entry said that all its parliamentarians had been elected under the Lega's label. That is true of most of its deputies, but not all: Emanuele Pozzolo, the first to join it, came from Fratelli d'Italia.",
+    },
+    source: {
+      name: "Wikipédia — Futuro Nazionale",
+      url: 'https://it.wikipedia.org/wiki/Futuro_Nazionale',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-konfederacja-tusk',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/partis/konfederacja',
+    summary: {
+      fr: "Konfederacja : la fiche faisait débuter le gouvernement de Donald Tusk en octobre 2023, date des élections. Il est en fonction depuis le 13 décembre 2023.",
+      en: "Konfederacja: the entry dated Donald Tusk's government from October 2023, the month of the election. It has been in office since 13 December 2023.",
+    },
+    source: {
+      name: "Wikipédia — Trzeci rząd Donalda Tuska",
+      url: 'https://pl.wikipedia.org/wiki/Trzeci_rz%C4%85d_Donalda_Tuska',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-midflokkurinn-reykjavik',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/partis/midflokkurinn',
+    summary: {
+      fr: "Miðflokkurinn : la fiche présentait les élections de mai 2026 à Reykjavik comme la première entrée du parti au conseil municipal. Il y avait déjà obtenu un siège en 2018.",
+      en: "Miðflokkurinn: the entry described the May 2026 election in Reykjavik as the party's first entry onto the city council. It had already won a seat there in 2018.",
+    },
+    source: {
+      name: "Wikipedia — Reykjavík City Council",
+      url: 'https://en.wikipedia.org/wiki/Reykjav%C3%ADk_City_Council',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
     id: '2026-12-23-vox-gouvernements-regionaux',
     date: '2026-12-23',
     kind: 'correction',

@@ -157,6 +157,8 @@ export interface Party {
   electoralStatus: ElectoralStatus;
   electoralStatusDetail: string;
   electoralStatusSource: Source;
+  /** Further sources for electoralStatusDetail, when one page does not cover it all (lot 10). */
+  electoralStatusMoreSources?: Source[];
   currentSeats?: CurrentSeats[];
   officialWebsite: string;
   socialAccounts: SocialAccount[];
