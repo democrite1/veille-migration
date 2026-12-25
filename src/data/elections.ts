@@ -1308,6 +1308,7 @@ export const elections: Election[] = [
     result:
       "Pauline Hanson's One Nation passe de 2 à 4 sièges au Sénat, autant qu'en 2016 : le parti garde son siège du Queensland renouvelé à cette élection et en gagne un en Nouvelle-Galles du Sud (Warwick Stacey) et un en Australie-Occidentale (Tyron Whitten). Le gouvernement travailliste d'Anthony Albanese est reconduit.",
     totalSeats: 76,
+    seatsContested: 40,
     source: {
       name: "Wikipedia — 2025 Australian federal election",
       url: 'https://en.wikipedia.org/wiki/2025_Australian_federal_election',
