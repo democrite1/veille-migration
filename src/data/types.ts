@@ -103,6 +103,12 @@ export interface ElectoralResult {
   date: string; // ISO date
   seats: number;
   totalSeats: number; // size of the assembly, so dominance is legible at a glance
+  /**
+   * Seats filled that day, when fewer than the whole chamber: a by-election
+   * (1), half the Australian Senate. `seats` is then the number won that day,
+   * not the number the party holds afterwards.
+   */
+  seatsContested?: number;
   votePercent?: number;
   source: Source;
   /** The party's place in the executive formed after this election, when it governs (lot 5). */

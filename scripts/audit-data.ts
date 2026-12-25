@@ -130,6 +130,9 @@ for (const p of parties) {
     if (r.seats < 0) err(rw, `sièges négatifs : ${r.seats}`);
     if (r.totalSeats <= 0) err(rw, `taille d'assemblée invalide : ${r.totalSeats}`);
     if (r.seats > r.totalSeats) err(rw, `${r.seats} sièges sur une assemblée de ${r.totalSeats}`);
+    if (r.seatsContested != null && (r.seatsContested > r.totalSeats || r.seats > r.seatsContested))
+      err(rw, `${r.seats} sièges gagnés sur ${r.seatsContested} à pourvoir, assemblée de ${r.totalSeats}`);
+    if (/partielle/i.test(r.label) && r.totalSeats > 1 && r.seatsContested == null) err(rw, 'élection partielle sans seatsContested');
     if (r.votePercent != null && (r.votePercent < 0 || r.votePercent > 100))
       err(rw, `pourcentage hors bornes : ${r.votePercent}`);
     checkSource(rw, r.source, 'warn');

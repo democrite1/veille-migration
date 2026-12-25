@@ -65,7 +65,7 @@ function Section({ id, title, notes, children }: { id: string; title: string; no
 }
 
 const Ref = ({ n }: { n: number | number[] }) => (
-  <sup className="num ml-0.5 font-sans text-xs text-accent">{Array.isArray(n) ? n.join(", ") : n}</sup>
+  <sup className="num ml-0.5 whitespace-nowrap font-sans text-xs text-accent">{Array.isArray(n) ? n.join(", ") : n}</sup>
 );
 
 /**
@@ -127,15 +127,20 @@ function PartyPageInner({ party }: { party: Party }) {
   };
   const resultSources = (r: ElectoralResult): Source[] =>
     !r.government ? [r.source] : r.government.source.url === r.source.url ? [r.government.source] : [r.source, r.government.source];
+  // A by-election or a partial renewal fills part of the chamber only: its
+  // percentage is one constituency's, and its seats are not all the party has.
+  const votes = (r: ElectoralResult) => (r.votePercent == null ? undefined : t(r.seatsContested === 1 ? 'votesInSeat' : 'votes', { pct: pct(r.votePercent) }));
+  const atStake = (r: ElectoralResult) => (r.seatsContested && r.seatsContested > 1 ? t('seatsAtStake', { count: r.seatsContested }) : undefined);
   const resultItem = (r: ElectoralResult): NowItem => ({
     key: `${r.chamber}-${r.date}`,
     title: r.chamber ?? r.label,
     pie: { seats: r.seats, total: r.totalSeats },
     lines: [
       t('seats', { seats: r.seats, total: r.totalSeats, share: share(r.seats, r.totalSeats) }),
-      ...(r.votePercent != null ? [t('votes', { pct: pct(r.votePercent) })] : []),
+      ...(votes(r) ? [votes(r)] : []),
       <span key="when" className="text-muted">
         {t.rich('heldOn', { date: () => day(r.date) })}
+        {atStake(r) ? ` · ${atStake(r)}` : ''}
       </span>,
     ],
     note: r.government?.summary,
@@ -143,8 +148,8 @@ function PartyPageInner({ party }: { party: Party }) {
   });
   const wonLine = (r: ElectoralResult) => (
     <span key="won" className="text-muted">
-      {t.rich('wonOn', { seats: r.seats, date: () => day(r.date) })}
-      {r.votePercent != null ? ` · ${t('votes', { pct: pct(r.votePercent) })}` : ''}
+      {t.rich(r.seatsContested === 1 ? 'wonAtByElection' : 'wonOn', { seats: r.seats, date: () => day(r.date) })}
+      {[atStake(r), votes(r)].filter(Boolean).map((x) => ` · ${x}`)}
     </span>
   );
   // Seats held today, then the result they come from (lot 10): members leave,
@@ -279,7 +284,7 @@ function PartyPageInner({ party }: { party: Party }) {
               <span className="text-muted">{r.chamber}</span>
               <span>
                 {t('seats', { seats: r.seats, total: r.totalSeats, share: share(r.seats, r.totalSeats) })}
-                {r.votePercent != null ? ` · ${t('votes', { pct: pct(r.votePercent) })}` : ''}
+                {[atStake(r), votes(r)].filter(Boolean).map((x) => ` · ${x}`)}
               </span>
             </div>
             {r.source.note ? <p className="mt-1 text-sm italic text-muted">{prose(r.source.note)}</p> : null}

@@ -23,6 +23,21 @@ export interface Correction {
 
 export const corrections: Correction[] = [
   {
+    id: '2026-12-25-one-nation-senat',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/partis/one-nation',
+    summary: {
+      fr: "One Nation au Sénat australien : le parti a gagné 3 sièges en 2025 et 1 en 2022. La fiche présentait comme « obtenus » à ces scrutins les totaux du groupe (4 et 2), alors que seuls 40 des 76 sièges étaient renouvelés. Les élections partielles et les renouvellements partiels indiquent maintenant le nombre de sièges à pourvoir.",
+      en: "One Nation in the Australian Senate: the party won 3 seats in 2025 and 1 in 2022. The entry presented the group's totals (4 and 2) as seats \"won\" at those elections, although only 40 of the 76 seats were up for election. By-elections and partial renewals now show the number of seats up for election.",
+    },
+    source: {
+      name: "Wikipedia — 2025 Australian Senate election",
+      url: 'https://en.wikipedia.org/wiki/2025_Australian_Senate_election',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
     id: '2026-12-25-presentations-partis',
     date: '2026-12-25',
     kind: 'correction',
