@@ -9,9 +9,11 @@ import { pageMetadata } from '@/lib/metadata';
 import SourceCite from '@/components/SourceCite';
 import Entry, { EntryCountries } from '@/components/Entry';
 import PageHeader from '@/components/PageHeader';
+import { CountryFilter } from '@/components/FilterPanel';
 import { DotKey, LaneTimeline } from '@/components/ElectionTimeline';
 import { CONTENT_UPDATED, isShownElection } from '@/lib/freshness';
 import { useProse } from '@/lib/prose';
+import { countByCountry } from '@/lib/scope';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -30,11 +32,14 @@ export default async function ElectionsPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const view: View = (await searchParams).show === 'upcoming' ? 'upcoming' : 'results';
+  const { show, country: asked } = await searchParams;
+  const view: View = show === 'upcoming' ? 'upcoming' : 'results';
   const sorted = (await getElections(locale)).filter(isShownElection);
+  // A country without any election here is ignored rather than leaving two empty lists.
+  const country = sorted.find((e) => e.countryCode === asked)?.countryCode;
   const parties = await getParties(locale);
   const results = Object.fromEntries(sorted.map((e) => [e.id, trackedResults(e, parties)]));
-  return <ElectionsPageInner sorted={sorted} results={results} view={view} />;
+  return <ElectionsPageInner sorted={sorted} results={results} view={view} country={country} />;
 }
 
 /** One assembly: the pie and, beside it, every slice named with its figures (lot 5, G5). */
@@ -78,18 +83,23 @@ function ElectionsPageInner({
   sorted,
   results,
   view,
+  country,
 }: {
   sorted: Awaited<ReturnType<typeof getElections>>;
   results: Record<string, ChamberResult[]>;
   view: View;
+  country?: string;
 }) {
   const t = useTranslations('elections');
   const tc = useTranslations('common');
   const prose = useProse();
   const upcoming = sorted.filter((e) => e.status === 'a_venir').length;
-  // Results newest first; upcoming soonest first.
-  const listed =
-    view === 'upcoming' ? sorted.filter((e) => e.status === 'a_venir').reverse() : sorted.filter((e) => e.status !== 'a_venir');
+  // The two lists, results newest first and upcoming soonest first; the
+  // country (lot 13, G40) narrows them, not the timeline.
+  const lists = { results: sorted.filter((e) => e.status !== 'a_venir'), upcoming: sorted.filter((e) => e.status === 'a_venir').reverse() };
+  const inCountry = (list: typeof sorted) => (country ? list.filter((e) => e.countryCode === country) : list);
+  const listed = inCountry(lists[view]);
+  const address = (v: View, code?: string) => ({ pathname: '/elections', query: { ...(v === 'upcoming' ? { show: v } : {}), ...(code ? { country: code } : {}) } });
 
   return (
     <div>
@@ -123,17 +133,20 @@ function ElectionsPageInner({
       <section aria-labelledby="h-list" className="card">
         <h2 id="h-list" className="h-section mb-2">{view === 'upcoming' ? t('listTitleUpcoming') : t('listTitle')}</h2>
         <nav aria-label={t('listFilter')} className="mb-4 flex flex-wrap gap-2">
-          <Link href={{ pathname: '/elections', hash: 'h-list' }} className={`chip ${view === 'results' ? 'chip-active' : ''}`} aria-current={view === 'results' ? 'page' : undefined}>
-            {t('showResults', { count: sorted.length - upcoming })}
+          <Link href={{ ...address('results', country), hash: 'h-list' }} className={`chip ${view === 'results' ? 'chip-active' : ''}`} aria-current={view === 'results' ? 'page' : undefined}>
+            {t('showResults', { count: inCountry(lists.results).length })}
           </Link>
           <Link
-            href={{ pathname: '/elections', query: { show: 'upcoming' }, hash: 'h-list' }}
+            href={{ ...address('upcoming', country), hash: 'h-list' }}
             className={`chip ${view === 'upcoming' ? 'chip-active' : ''}`}
             aria-current={view === 'upcoming' ? 'page' : undefined}
           >
-            {t('showUpcoming', { count: upcoming })}
+            {t('showUpcoming', { count: inCountry(lists.upcoming).length })}
           </Link>
         </nav>
+        <div className="mb-5">
+          <CountryFilter countries={countByCountry(lists[view].map((e) => e.countryCode), country)} current={country} href={(code) => address(view, code)} />
+        </div>
         <p className="legend mb-4">
           <span>{t('pieKey')}</span>
           <span className="inline-flex items-center gap-1.5">
@@ -149,6 +162,7 @@ function ElectionsPageInner({
             {t('pieOthers')}
           </span>
         </p>
+        {listed.length ? null : <p className="border-t border-line py-6">{t(view === 'upcoming' ? 'noneUpcoming' : 'noneKnown')}</p>}
         <ol className="m-0 list-none p-0">
           {listed.map((e) => (
             <Entry

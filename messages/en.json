@@ -245,7 +245,9 @@
     "listTitleUpcoming": "Elections in the next twelve months",
     "listFilter": "Elections to show",
     "showResults": "{count, plural, one {Known result (#)} other {Known results (#)}}",
-    "showUpcoming": "Upcoming ({count})"
+    "showUpcoming": "Upcoming ({count})",
+    "noneKnown": "No result recorded for this country yet. Its next elections are listed under “Upcoming”.",
+    "noneUpcoming": "No election tracked in this country over the next twelve months."
   },
   "legislation": {
     "title": "Legislative tracker",

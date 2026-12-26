@@ -245,7 +245,9 @@
     "listTitleUpcoming": "Scrutins des douze prochains mois",
     "listFilter": "Scrutins à afficher",
     "showResults": "{count, plural, one {Résultat connu (#)} other {Résultats connus (#)}}",
-    "showUpcoming": "À venir ({count})"
+    "showUpcoming": "À venir ({count})",
+    "noneKnown": "Aucun résultat enregistré pour ce pays. Ses prochains scrutins figurent sous « À venir ».",
+    "noneUpcoming": "Aucun scrutin suivi pour ce pays dans les douze prochains mois."
   },
   "legislation": {
     "title": "Suivi législatif",
