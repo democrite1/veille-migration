@@ -13,7 +13,7 @@ export default function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <div className="border-b border-line pb-8 pt-10 text-center">
+    <div className="page-head">
       {kicker ? <p className="kicker text-[1.05rem]">{kicker}</p> : null}
       <h1 className="h-page mt-1">{title}</h1>
       {intro ? <p className="mx-auto mt-3 max-w-measure text-[1.05rem]">{intro}</p> : null}

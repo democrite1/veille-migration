@@ -65,6 +65,8 @@
   h2,
   h3 {
     line-height: 1.2;
+    /* No single word left on the last line, where the browser can do it. */
+    text-wrap: pretty;
   }
   time {
     font-family: var(--font-mono), ui-monospace, monospace;
@@ -132,8 +134,12 @@
     stroke: rgb(var(--ink));
     stroke-width: 2.5;
   }
-  /* An election reached from a timeline dot is briefly marked. */
-  .election-item:target {
+  /* A dated entry of a list (components/Entry). The one reached from another
+     page (a timeline dot, a profile) is marked. */
+  .entry {
+    @apply grid scroll-mt-6 grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 first:border-t-0 lg:grid-cols-[10rem_minmax(0,1fr)_16rem];
+  }
+  .entry:target {
     @apply bg-line/30;
   }
   .badge-swatch {
@@ -164,7 +170,7 @@
   /* Rounded, so the electoral status is not mistaken for a classification
      (and no longer underlined like a link). */
   .badge-status {
-    @apply rounded-full border-ink px-3;
+    @apply shrink-0 whitespace-nowrap rounded-full border-ink px-3;
   }
   /* Neutral labels (country, level) and filters. */
   .tag {
@@ -179,9 +185,68 @@
   .chip-active {
     @apply border-ink bg-ink text-paper hover:border-ink;
   }
+  /* Menu links; the page being read is underlined. */
+  .nav-link {
+    @apply py-2 hover:text-accent sm:py-3;
+  }
+  .nav-link[aria-current] {
+    @apply text-accent underline decoration-2 underline-offset-[0.45em];
+  }
+  /* Filters above a list (components/FilterPanel): always open on a wide
+     screen, folded under a line naming the current choice on a phone. */
+  .filter-choices {
+    @apply flex flex-wrap gap-2 text-sm;
+  }
+  .filter-toggle summary {
+    @apply flex min-h-[2.75rem] cursor-pointer list-none items-center justify-between gap-3 border border-muted/60 px-3 font-sans text-base;
+  }
+  .filter-toggle summary::-webkit-details-marker {
+    display: none;
+  }
+  .filter-toggle summary::after {
+    content: '';
+    @apply mb-1 h-2 w-2 shrink-0 rotate-45 border-b-2 border-r-2 border-accent;
+  }
+  .filter-toggle[open] summary::after {
+    @apply mb-0 mt-1 -rotate-[135deg];
+  }
+  .filter-toggle[open] + .filter-choices {
+    @apply pt-3;
+  }
+  @media (max-width: 639px) {
+    .filter-toggle:not([open]) + .filter-choices {
+      display: none;
+    }
+  }
+  @media (min-width: 640px) {
+    .filter-toggle {
+      display: none;
+    }
+  }
   /* A block of a page: separated by a thin rule, no box, no shadow. */
   .card {
     @apply border-t border-line py-7;
+  }
+  /* The heading of a page closes on a rule: the first block under it draws
+     none, or two rules follow each other. */
+  .page-head {
+    @apply border-b border-line pb-8 pt-10 text-center;
+    text-wrap: balance;
+  }
+  .page-head + .card,
+  .page-head + div > .card:first-child {
+    border-top-width: 0;
+  }
+  .link {
+    @apply text-accent underline underline-offset-2;
+  }
+  /* Way in to the search page, drawn as the field that waits there. */
+  .search-link {
+    @apply flex min-h-[2.75rem] items-center gap-3 border border-muted/60 px-4 text-left font-sans text-[0.95rem] text-muted hover:border-ink hover:text-ink;
+  }
+  mark {
+    background: rgb(var(--ochre) / 0.3);
+    color: inherit;
   }
   .kicker {
     @apply font-text text-muted;

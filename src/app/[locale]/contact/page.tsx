@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { pageMetadata } from '@/lib/metadata';
-import PageHeader from '@/components/PageHeader';
+import TextPage, { TextSection } from '@/components/TextPage';
 import { PUBLISHER } from '@/lib/publisher';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -19,17 +19,14 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
   const missing = tLegal('missing');
 
   return (
-    <div className="space-y-8">
-      <PageHeader title={t('title')} intro={t('intro')} />
-
-      <section className="card space-y-2">
-        <h2 className="h-section mb-2">{t('reportHeading')}</h2>
-        <p className="text-sm">
+    <TextPage title={t('title')} intro={t('intro')}>
+      <TextSection title={t('reportHeading')}>
+        <p>
           {t.rich('reportText', {
             email: PUBLISHER.email ?? missing,
             mail: (chunks: ReactNode) =>
               PUBLISHER.email ? (
-                <a href={`mailto:${PUBLISHER.email}`} className="text-accent underline">
+                <a href={`mailto:${PUBLISHER.email}`} className="link">
                   {chunks}
                 </a>
               ) : (
@@ -37,16 +34,15 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
               ),
           })}
         </p>
-      </section>
+      </TextSection>
 
-      <section className="card space-y-2">
-        <h2 className="h-section mb-2">{t('replyHeading')}</h2>
-        <p className="text-sm">{t('replyText')}</p>
-      </section>
+      <TextSection title={t('replyHeading')}>
+        <p>{t('replyText')}</p>
+      </TextSection>
 
-      <Link href="/corrections" className="text-sm font-medium hover:text-accent">
+      <Link href="/corrections" className="link">
         {t('journalLink')}
       </Link>
-    </div>
+    </TextPage>
   );
 }

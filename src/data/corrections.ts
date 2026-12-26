@@ -23,8 +23,8 @@ export interface Correction {
 
 export const corrections: Correction[] = [
   {
-    id: '2026-12-25-one-nation-senat',
-    date: '2026-12-25',
+    id: '2026-12-26-one-nation-senat',
+    date: '2026-12-26',
     kind: 'correction',
     page: '/partis/one-nation',
     summary: {
@@ -38,8 +38,8 @@ export const corrections: Correction[] = [
     },
   },
   {
-    id: '2026-12-25-presentations-partis',
-    date: '2026-12-25',
+    id: '2026-12-26-presentations-partis',
+    date: '2026-12-26',
     kind: 'correction',
     page: '/partis',
     summary: {
@@ -53,8 +53,8 @@ export const corrections: Correction[] = [
     },
   },
   {
-    id: '2026-12-25-statuts-partis',
-    date: '2026-12-25',
+    id: '2026-12-26-statuts-partis',
+    date: '2026-12-26',
     kind: 'correction',
     page: '/partis',
     summary: {
@@ -68,8 +68,8 @@ export const corrections: Correction[] = [
     },
   },
   {
-    id: '2026-12-25-retrait-presentations',
-    date: '2026-12-25',
+    id: '2026-12-26-retrait-presentations',
+    date: '2026-12-26',
     kind: 'retrait',
     page: '/partis',
     summary: {
@@ -78,8 +78,8 @@ export const corrections: Correction[] = [
     },
   },
   {
-    id: '2026-12-25-implantation-locale',
-    date: '2026-12-25',
+    id: '2026-12-26-implantation-locale',
+    date: '2026-12-26',
     kind: 'correction',
     page: '/partis',
     summary: {
@@ -93,8 +93,8 @@ export const corrections: Correction[] = [
     },
   },
   {
-    id: '2026-12-25-chiffres-precises',
-    date: '2026-12-25',
+    id: '2026-12-26-chiffres-precises',
+    date: '2026-12-26',
     kind: 'correction',
     page: '/partis',
     summary: {
@@ -108,8 +108,8 @@ export const corrections: Correction[] = [
     },
   },
   {
-    id: '2026-12-25-retrait-complement',
-    date: '2026-12-25',
+    id: '2026-12-26-retrait-complement',
+    date: '2026-12-26',
     kind: 'retrait',
     page: '/partis',
     summary: {
@@ -118,8 +118,8 @@ export const corrections: Correction[] = [
     },
   },
   {
-    id: '2026-12-25-retrait-implantation',
-    date: '2026-12-25',
+    id: '2026-12-26-retrait-implantation',
+    date: '2026-12-26',
     kind: 'retrait',
     page: '/partis',
     summary: {
@@ -128,8 +128,8 @@ export const corrections: Correction[] = [
     },
   },
   {
-    id: '2026-12-25-resultats-page-elections',
-    date: '2026-12-25',
+    id: '2026-12-26-resultats-page-elections',
+    date: '2026-12-26',
     kind: 'correction',
     page: '/elections',
     summary: {
@@ -143,8 +143,8 @@ export const corrections: Correction[] = [
     },
   },
   {
-    id: '2026-12-25-resultats-fiches',
-    date: '2026-12-25',
+    id: '2026-12-26-resultats-fiches',
+    date: '2026-12-26',
     kind: 'correction',
     page: '/partis',
     summary: {
@@ -158,8 +158,8 @@ export const corrections: Correction[] = [
     },
   },
   {
-    id: '2026-12-25-retrait-elections',
-    date: '2026-12-25',
+    id: '2026-12-26-retrait-elections',
+    date: '2026-12-26',
     kind: 'retrait',
     page: '/elections',
     summary: {
@@ -173,8 +173,8 @@ export const corrections: Correction[] = [
     },
   },
   {
-    id: '2026-12-25-berlin-2026',
-    date: '2026-12-25',
+    id: '2026-12-26-berlin-2026',
+    date: '2026-12-26',
     kind: 'correction',
     page: '/elections',
     summary: {
@@ -188,8 +188,8 @@ export const corrections: Correction[] = [
     },
   },
   {
-    id: '2026-12-25-vox-andalousie',
-    date: '2026-12-25',
+    id: '2026-12-26-vox-andalousie',
+    date: '2026-12-26',
     kind: 'correction',
     page: '/partis/vox',
     summary: {
@@ -203,8 +203,8 @@ export const corrections: Correction[] = [
     },
   },
   {
-    id: '2026-12-25-asielnoodmaatregelenwet',
-    date: '2026-12-25',
+    id: '2026-12-26-asielnoodmaatregelenwet',
+    date: '2026-12-26',
     kind: 'correction',
     page: '/legislation',
     summary: {
@@ -218,8 +218,8 @@ export const corrections: Correction[] = [
     },
   },
   {
-    id: '2026-12-25-parlement-europeen',
-    date: '2026-12-25',
+    id: '2026-12-26-parlement-europeen',
+    date: '2026-12-26',
     kind: 'correction',
     page: '/partis',
     summary: {
@@ -233,8 +233,8 @@ export const corrections: Correction[] = [
     },
   },
   {
-    id: '2026-12-25-domovinski-pokret-opposition',
-    date: '2026-12-25',
+    id: '2026-12-26-domovinski-pokret-opposition',
+    date: '2026-12-26',
     kind: 'reclassement',
     page: '/partis/domovinski-pokret',
     summary: {
@@ -248,8 +248,8 @@ export const corrections: Correction[] = [
     },
   },
   {
-    id: '2026-12-25-spartiates',
-    date: '2026-12-25',
+    id: '2026-12-26-spartiates',
+    date: '2026-12-26',
     kind: 'reclassement',
     page: '/partis/spartiates',
     summary: {
@@ -263,8 +263,8 @@ export const corrections: Correction[] = [
     },
   },
   {
-    id: '2026-12-25-republika-sans-elu',
-    date: '2026-12-25',
+    id: '2026-12-26-republika-sans-elu',
+    date: '2026-12-26',
     kind: 'reclassement',
     page: '/partis/republika-sk',
     summary: {
@@ -278,8 +278,8 @@ export const corrections: Correction[] = [
     },
   },
   {
-    id: '2026-12-25-bsw-sans-elu',
-    date: '2026-12-25',
+    id: '2026-12-26-bsw-sans-elu',
+    date: '2026-12-26',
     kind: 'reclassement',
     page: '/partis/bsw',
     summary: {
@@ -293,8 +293,8 @@ export const corrections: Correction[] = [
     },
   },
   {
-    id: '2026-12-25-sieges-actuels',
-    date: '2026-12-25',
+    id: '2026-12-26-sieges-actuels',
+    date: '2026-12-26',
     kind: 'correction',
     page: '/partis',
     summary: {
@@ -303,8 +303,8 @@ export const corrections: Correction[] = [
     },
   },
   {
-    id: '2026-12-25-vukovar',
-    date: '2026-12-25',
+    id: '2026-12-26-vukovar',
+    date: '2026-12-26',
     kind: 'correction',
     page: '/partis/domovinski-pokret',
     summary: {
@@ -318,8 +318,8 @@ export const corrections: Correction[] = [
     },
   },
   {
-    id: '2026-12-25-rn-appel',
-    date: '2026-12-25',
+    id: '2026-12-26-rn-appel',
+    date: '2026-12-26',
     kind: 'correction',
     page: '/partis/rassemblement-national',
     summary: {
@@ -333,8 +333,8 @@ export const corrections: Correction[] = [
     },
   },
   {
-    id: '2026-12-25-danmarksdemokraterne-rang',
-    date: '2026-12-25',
+    id: '2026-12-26-danmarksdemokraterne-rang',
+    date: '2026-12-26',
     kind: 'correction',
     page: '/partis/danmarksdemokraterne',
     summary: {
@@ -348,8 +348,8 @@ export const corrections: Correction[] = [
     },
   },
   {
-    id: '2026-12-25-sns-danko',
-    date: '2026-12-25',
+    id: '2026-12-26-sns-danko',
+    date: '2026-12-26',
     kind: 'correction',
     page: '/partis/sns',
     summary: {
@@ -363,8 +363,8 @@ export const corrections: Correction[] = [
     },
   },
   {
-    id: '2026-12-25-ekre-coalition',
-    date: '2026-12-25',
+    id: '2026-12-26-ekre-coalition',
+    date: '2026-12-26',
     kind: 'correction',
     page: '/partis/ekre',
     summary: {
@@ -378,8 +378,8 @@ export const corrections: Correction[] = [
     },
   },
   {
-    id: '2026-12-25-fpo-coalition',
-    date: '2026-12-25',
+    id: '2026-12-26-fpo-coalition',
+    date: '2026-12-26',
     kind: 'correction',
     page: '/partis/fpo',
     summary: {
@@ -393,8 +393,8 @@ export const corrections: Correction[] = [
     },
   },
   {
-    id: '2026-12-25-lega-salvini',
-    date: '2026-12-25',
+    id: '2026-12-26-lega-salvini',
+    date: '2026-12-26',
     kind: 'correction',
     page: '/partis/lega',
     summary: {
@@ -408,8 +408,8 @@ export const corrections: Correction[] = [
     },
   },
   {
-    id: '2026-12-25-reform-uk-farage',
-    date: '2026-12-25',
+    id: '2026-12-26-reform-uk-farage',
+    date: '2026-12-26',
     kind: 'correction',
     page: '/partis/reform-uk',
     summary: {
@@ -423,8 +423,8 @@ export const corrections: Correction[] = [
     },
   },
   {
-    id: '2026-12-25-futuro-nazionale-elus',
-    date: '2026-12-25',
+    id: '2026-12-26-futuro-nazionale-elus',
+    date: '2026-12-26',
     kind: 'correction',
     page: '/partis/futuro-nazionale',
     summary: {
@@ -438,8 +438,8 @@ export const corrections: Correction[] = [
     },
   },
   {
-    id: '2026-12-25-konfederacja-tusk',
-    date: '2026-12-25',
+    id: '2026-12-26-konfederacja-tusk',
+    date: '2026-12-26',
     kind: 'correction',
     page: '/partis/konfederacja',
     summary: {
@@ -453,8 +453,8 @@ export const corrections: Correction[] = [
     },
   },
   {
-    id: '2026-12-25-midflokkurinn-reykjavik',
-    date: '2026-12-25',
+    id: '2026-12-26-midflokkurinn-reykjavik',
+    date: '2026-12-26',
     kind: 'correction',
     page: '/partis/midflokkurinn',
     summary: {

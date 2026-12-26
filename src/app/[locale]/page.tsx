@@ -1,14 +1,15 @@
-import { useFormatter, useLocale, useTranslations } from 'next-intl';
+import { useFormatter, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { setRequestLocale } from 'next-intl/server';
 import { pageMetadata } from '@/lib/metadata';
 import { parties } from '@/data/parties';
-import { elections } from '@/data/elections';
-import { localize } from '@/data/i18n';
+import type { Election } from '@/data/types';
+import { getElections } from '@/lib/queries';
 import { legislation } from '@/data/legislation';
 import { SOURCE_KINDS, sourceBreakdown } from '@/lib/sourceStats';
 import { CONTENT_UPDATED, isoDay, isShownElection, monthStart, UPCOMING_UNTIL } from '@/lib/freshness';
 import PageHeader from '@/components/PageHeader';
+import SearchIcon from '@/components/SearchIcon';
 import Cartogram from '@/components/Cartogram';
 import { DotKey, WindowTimeline } from '@/components/ElectionTimeline';
 import { ActionStatusBadge, IntentionBadge } from '@/components/ClassificationBadges';
@@ -22,15 +23,15 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  return <HomePageInner />;
+  return <HomePageInner elections={await getElections(locale)} />;
 }
 
 // Every figure on this page is counted from src/data at build time.
-function HomePageInner() {
+function HomePageInner({ elections }: { elections: Election[] }) {
   const t = useTranslations('home');
   const tm = useTranslations('methodology');
+  const ts = useTranslations('search');
   const format = useFormatter();
-  const locale = useLocale();
 
   const perCountry: Record<string, number> = {};
   for (const p of parties) perCountry[p.countryCode] = (perCountry[p.countryCode] ?? 0) + 1;
@@ -69,6 +70,10 @@ function HomePageInner() {
   return (
     <div>
       <PageHeader kicker={t('kicker')} title={t('title')} intro={t('subtitle')}>
+        <Link href="/recherche" className="search-link mx-auto mt-6 max-w-[26rem]">
+          <SearchIcon className="h-5 w-5" />
+          {ts('openLong')}
+        </Link>
         <dl className="mt-7 flex flex-wrap justify-center gap-x-10 gap-y-4">
           {stats.map(([n, label]) => (
             <div key={label} className="flex min-w-[6.5rem] flex-col-reverse">
@@ -104,7 +109,7 @@ function HomePageInner() {
         <h2 id="h-calendar" className="h-section mb-2">{t('calendarTitle')}</h2>
         <p className="mb-4 max-w-measure text-muted">{t('calendarIntro', { recent, coming })}</p>
         <figure className="m-0">
-          <WindowTimeline elections={localize(elections, locale)} today={CONTENT_UPDATED} label={t('timelineLabel', { count: recent + coming })} />
+          <WindowTimeline elections={elections} today={CONTENT_UPDATED} label={t('timelineLabel', { count: recent + coming })} />
           <div className="legend mt-3">
             <span className="inline-flex items-center gap-1.5">
               <DotKey upcoming={false} />

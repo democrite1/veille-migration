@@ -2,6 +2,7 @@
   "nav": {
     "home": "Home",
     "parties": "Party directory",
+    "partiesShort": "Parties",
     "elections": "Elections",
     "legislation": "Legislation",
     "news": "News",
@@ -51,7 +52,7 @@
     "axis1": "Axis 1 — intention",
     "axis1Text": "Thin rule and ochre marker for reduction, heavy rule and plum marker for remigration; the written label alone is enough to tell them apart.",
     "axis2": "Axis 2 — action status",
-    "axis2Text": "Dotted rule for a programme, double rule for an adopted text or a measure in force, struck through when the measure has been repealed."
+    "axis2Text": "Dotted rule for a programme, double rule for an adopted text or a measure in force, dotted rule and grey lettering when the measure has been repealed."
   },
   "parties": {
     "title": "Party directory",
@@ -75,6 +76,11 @@
     "mayors": "{count, plural, one {# mayor} other {# mayors}}",
     "seats": "{seats, plural, one {# seat} other {# seats}} of {total} ({share})",
     "sectionProfile": "Fact file",
+    "sectionCountry": "Country coverage: {country}",
+    "countryIntro": "The country's other parties, elections, laws and news tracked on this site. They do not necessarily concern this party.",
+    "otherParties": "Other parties",
+    "allElections": "See the {count} elections tracked in this country →",
+    "ofCountry": "Parties tracked: {country}",
     "founded": "Founded",
     "viewProfile": "View profile →",
     "lastCheckedRich": "Sources last checked on <date></date>",
@@ -87,10 +93,10 @@
       "remigration": "remigration",
       "intentionHelp": "The party's position on immigration, from its texts and its leaders. Full rule in the methodology.",
       "action": "Action",
-      "programme": "platform pledge",
+      "programme": "programme",
       "measures": "concrete measures",
       "measuresRepealed": "measures repealed",
-      "actionHelp": "Platform pledge: commitments with no text adopted. Concrete measures: a law, decree or measure in force adopted while the party governed or backed the government in writing.",
+      "actionHelp": "Programme: commitments with no text adopted. Concrete measures: a law, decree or measure in force adopted while the party governed or backed the government in writing.",
       "status": "Status",
       "power": "in power",
       "opposition": "in opposition",
@@ -130,6 +136,7 @@
     "breadcrumb": "Breadcrumb",
     "filterCountries": "Filter by country",
     "filterBadges": "Filter by classification",
+    "filterClass": "Classification",
     "filterCount": "{count, plural, one {# party} other {# parties}} of {total}",
     "filterClear": "Clear filters",
     "mayorsOf": "{count, plural, one {# mayor} other {# mayors}} of {total, number} municipalities ({share})",
@@ -243,7 +250,9 @@
     "listTitleUpcoming": "Elections in the next twelve months",
     "listFilter": "Elections to show",
     "showResults": "{count, plural, one {Known result (#)} other {Known results (#)}}",
-    "showUpcoming": "Upcoming ({count})"
+    "showUpcoming": "Upcoming ({count})",
+    "noneKnown": "No result recorded for this country yet. Its next elections are listed under “Upcoming”.",
+    "noneUpcoming": "No election tracked in this country over the next twelve months."
   },
   "legislation": {
     "title": "Legislative tracker",
@@ -308,6 +317,30 @@
     "kind_retrait": "Withdrawal",
     "page": "Page"
   },
+  "search": {
+    "title": "Search",
+    "intro": "Parties, elections, laws and news on this site. Results appear as you type.",
+    "open": "Search",
+    "openLong": "Search for a party, a country…",
+    "label": "A party, a country, a person, a word:",
+    "examples": "For example:",
+    "example1": "Austria",
+    "example2": "Wilders",
+    "example3": "right to asylum",
+    "example4": "return grant",
+    "loading": "Loading…",
+    "failed": "The search could not be loaded.",
+    "count": "{count, plural, =0 {No results} one {# result} other {# results}} for “{query}”",
+    "more": "{count, plural, one {Show # more result} other {Show # more results}}",
+    "kind": {
+      "party": "{count, plural, one {# party} other {# parties}}",
+      "election": "{count, plural, one {# election} other {# elections}}",
+      "law": "{count, plural, one {# law} other {# laws}}",
+      "news": "{count, plural, one {# news item} other {# news items}}"
+    },
+    "browse": "Browse the party directory →",
+    "noScript": "The search needs JavaScript, which is turned off in this browser."
+  },
   "notFound": {
     "title": "Page not found",
     "text": "This page does not exist or has moved.",
@@ -353,7 +386,7 @@
     "cookieTitle": "Language cookie",
     "cookie": "The NEXT_LOCALE cookie remembers the language chosen (French or English). It is a session cookie, deleted when the browser closes. As it is strictly necessary for the service requested, it does not require consent (Article 82 of the French Data Protection Act).",
     "thirdTitle": "No third party during a visit",
-    "third": "Pages, flags and icons are served by the site itself, and no font is loaded from another server: a visit sends no request to any third party. Links to sources and party websites open those sites, which apply their own rules.",
+    "third": "Pages, flags and icons are served by the site itself, and no font is loaded from another server: a visit sends no request to any third party. The search runs in your browser: the words you type are sent to no server. Links to sources and party websites open those sites, which apply their own rules.",
     "contactTitle": "Messages and rights",
     "contact": "Messages sent to the contact address are used only to reply to them. For any question, or to exercise your rights of access, rectification or erasure, write to that address; you may also complain to the CNIL, the French data protection authority.",
     "donations": "Donations are processed by Liberapay under its own privacy policy; the publisher receives only what Liberapay passes on.",

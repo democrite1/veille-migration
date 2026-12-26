@@ -1,10 +1,12 @@
-import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server';
+import { useLocale, useTranslations } from 'next-intl';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { pageMetadata } from '@/lib/metadata';
-import { corrections } from '@/data/corrections';
-import { localize } from '@/data/i18n';
+import { getCorrections, getParties } from '@/lib/queries';
 import PageHeader from '@/components/PageHeader';
 import SourceCite from '@/components/SourceCite';
+import Entry from '@/components/Entry';
+import { useProse } from '@/lib/prose';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -15,34 +17,46 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function CorrectionsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations('corrections');
-  const tc = await getTranslations('common');
-  const format = await getFormatter();
-  const lang = locale === 'en' ? 'en' : 'fr';
-  const sorted = [...corrections].sort((a, b) => b.date.localeCompare(a.date));
+  const [sorted, parties] = await Promise.all([getCorrections(locale), getParties(locale)]);
+  return <CorrectionsPageInner sorted={sorted} profiles={new Map(parties.map((p) => [`/partis/${p.slug}`, p.name]))} />;
+}
+
+function CorrectionsPageInner({ sorted, profiles }: { sorted: Awaited<ReturnType<typeof getCorrections>>; profiles: Map<string, string> }) {
+  const t = useTranslations('corrections');
+  const tc = useTranslations('common');
+  const tn = useTranslations('nav');
+  const lang = useLocale() === 'en' ? 'en' : 'fr';
+  const prose = useProse();
+  // The page concerned, by its name on the site rather than its address (G42).
+  const sections: Record<string, string> = {
+    '/partis': tn('parties'),
+    '/elections': tn('elections'),
+    '/legislation': tn('legislation'),
+    '/actualites': tn('news'),
+    '/methodologie': tn('methodology'),
+  };
 
   return (
-    <div className="space-y-8">
+    <div>
       <PageHeader title={t('title')} intro={t('intro')} />
 
-      <ol className="space-y-4">
+      <ol className="m-0 list-none p-0">
         {sorted.map((c) => (
-          <li key={c.id} className="card space-y-2">
-            <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
-              <span className="tag">{t(`kind_${c.kind}`)}</span>
-              <time dateTime={c.date} className="text-muted">
-                {format.dateTime(new Date(`${c.date}T12:00:00Z`), { dateStyle: 'long' })}
-              </time>
-            </div>
-            <p className="text-sm">{c.summary[lang]}</p>
-            <p className="text-sm">
+          <Entry
+            key={c.id}
+            id={c.id}
+            date={c.date}
+            under={<p className="smallcaps text-muted">{t(`kind_${c.kind}`)}</p>}
+            notes={c.source ? <SourceCite source={c.source} /> : null}
+          >
+            <p>{prose(c.summary[lang])}</p>
+            <p className="mt-2 text-sm">
               <span className="text-muted">{tc('field', { label: t('page') })}</span>
-              <Link href={c.page} className="text-accent underline">
-                {c.page}
+              <Link href={c.page} className="link">
+                {profiles.get(c.page) ?? sections[c.page] ?? c.page}
               </Link>
             </p>
-            {c.source ? <SourceCite source={localize(c.source, locale)} /> : null}
-          </li>
+          </Entry>
         ))}
       </ol>
     </div>

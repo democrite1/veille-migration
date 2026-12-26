@@ -19,7 +19,6 @@ function Badge({
   criterion,
   value,
   help,
-  struck,
   swatch,
   filter,
 }: {
@@ -27,7 +26,6 @@ function Badge({
   criterion: string;
   value: string;
   help: string;
-  struck?: boolean;
   swatch?: string;
   filter: [FilterKey, string];
 }) {
@@ -36,7 +34,7 @@ function Badge({
     <Link href={{ pathname: '/partis', query: { [filter[0]]: filter[1] } }} className={`badge badge-link ${style}`} title={help}>
       {swatch ? <span aria-hidden="true" className={`badge-swatch ${swatch}`} /> : null}
       <span className="badge-key">{criterion}</span>
-      <span className={struck ? 'line-through decoration-1' : undefined}>{value}</span>
+      <span>{value}</span>
       <span className="sr-only"> — {t('seeAll')}</span>
     </Link>
   );
@@ -72,7 +70,6 @@ export function ActionStatusBadge({ classification }: { classification: Pick<Cla
       criterion={t('action')}
       value={value}
       help={t('actionHelp')}
-      struck={tag === 'mesures_concretes_abrogee'}
       filter={['action', tag === 'mesures_concretes' || tag === 'mesures_concretes_abrogee' ? tag : 'programme']}
     />
   );

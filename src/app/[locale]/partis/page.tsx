@@ -10,6 +10,8 @@ import FlagIcon from '@/components/FlagIcon';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { pageMetadata } from '@/lib/metadata';
 import PageHeader from '@/components/PageHeader';
+import SearchIcon from '@/components/SearchIcon';
+import FilterPanel, { CountryFilter } from '@/components/FilterPanel';
 import { countryName } from '@/lib/scope';
 import { LINE_BG, LINE_BORDER, lineOf } from '@/lib/lines';
 import { FILTER_VALUES, matches, readFilters, withFilters, type FilterKey, type PartyFilters } from '@/lib/partyFilters';
@@ -44,11 +46,10 @@ type Parties = Awaited<ReturnType<typeof getParties>>;
 function PartiesPageInner({ filters, allParties }: { filters: PartyFilters; allParties: Parties }) {
   const t = useTranslations('parties');
   const tb = useTranslations('parties.badge');
+  const ts = useTranslations('search');
   const locale = useLocale();
   const filtered = allParties.filter((p) => matches(p, filters));
-  const countries = Array.from(new Set(allParties.map((p) => p.countryCode))).sort((a, b) =>
-    countryName(a, locale).localeCompare(countryName(b, locale), locale),
-  );
+  const countries = [...new Set(allParties.map((p) => p.countryCode))].map((code) => ({ code }));
   const active = Object.values(filters).some(Boolean);
   const countWith = (change: PartyFilters) => allParties.filter((p) => matches(p, { ...filters, ...change })).length;
 
@@ -57,51 +58,49 @@ function PartiesPageInner({ filters, allParties }: { filters: PartyFilters; allP
     action: { programme: tb('programme'), mesures_concretes: tb('measures'), mesures_concretes_abrogee: tb('measuresRepealed') },
     status: { pouvoir: tb('power'), opposition: tb('opposition'), 'extra-parlementaire': tb('extra') },
   };
+  const keys = Object.keys(FILTER_VALUES) as FilterKey[];
   const groupName: Record<FilterKey, string> = { intention: tb('intention'), action: tb('action'), status: tb('status') };
 
   return (
     <div className="space-y-8">
       <PageHeader title={t('title')} />
 
-      <nav aria-label={t('filterCountries')} className="flex flex-wrap gap-2 text-sm">
-        <Link href={{ pathname: '/partis', query: withFilters(filters, { country: undefined }) }} className={`chip ${!filters.country ? 'chip-active' : ''}`}>
-          {t('filterAll')}
+      <div className="space-y-3 sm:space-y-5">
+        <Link href="/recherche" className="search-link sm:max-w-[26rem]">
+          <SearchIcon className="h-5 w-5" />
+          {ts('openLong')}
         </Link>
-        {countries.map((c) => (
-          <Link
-            key={c}
-            href={{ pathname: '/partis', query: withFilters(filters, { country: filters.country === c ? undefined : c }) }}
-            className={`chip ${filters.country === c ? 'chip-active' : ''}`}
-            aria-current={filters.country === c ? 'true' : undefined}
-          >
-            <FlagIcon countryCode={c} className="h-3.5 w-auto rounded-[1px]" /> {countryName(c, locale)}
-          </Link>
-        ))}
-      </nav>
+        <CountryFilter countries={countries} current={filters.country} href={(country) => ({ pathname: '/partis', query: withFilters(filters, { country }) })} />
 
-      <nav aria-label={t('filterBadges')} className="space-y-2 text-sm">
-        {(Object.keys(FILTER_VALUES) as FilterKey[]).map((key) => (
-          <div key={key} className="flex flex-wrap items-center gap-2">
-            <span className="smallcaps w-20 text-muted">{groupName[key]}</span>
-            {FILTER_VALUES[key].map((value) => {
-              const on = filters[key] === value;
-              const n = on ? filtered.length : countWith({ [key]: value });
-              return (
-                <Link
-                  key={value}
-                  href={{ pathname: '/partis', query: withFilters(filters, { [key]: on ? undefined : value }) }}
-                  className={`chip ${on ? 'chip-active' : ''} ${!on && n === 0 ? 'text-muted' : ''}`}
-                  aria-current={on ? 'true' : undefined}
-                >
-                  {key === 'intention' ? <span aria-hidden="true" className={`badge-swatch ${LINE_BG[value as 'remigration' | 'reduction']}`} /> : null}
-                  {labels[key][value]}
-                  <span className={`num ${on ? '' : 'text-muted'}`}>{n}</span>
-                </Link>
-              );
-            })}
-          </div>
-        ))}
-      </nav>
+        <FilterPanel
+          label={t('filterClass')}
+          name={t('filterBadges')}
+          value={keys.flatMap((key) => (filters[key] ? [labels[key][filters[key]]] : [])).join(' · ') || t('filterAll').toLowerCase()}
+        >
+          {keys.map((key) => (
+            <div key={key} className="flex w-full flex-wrap items-center gap-2">
+              <span className="smallcaps w-full text-muted sm:w-20">{groupName[key]}</span>
+              {FILTER_VALUES[key].map((value) => {
+                const on = filters[key] === value;
+                const n = on ? filtered.length : countWith({ [key]: value });
+                return (
+                  <Link
+                    key={value}
+                    href={{ pathname: '/partis', query: withFilters(filters, { [key]: on ? undefined : value }) }}
+                    scroll={false}
+                    className={`chip ${on ? 'chip-active' : ''} ${!on && n === 0 ? 'text-muted' : ''}`}
+                    aria-current={on ? 'true' : undefined}
+                  >
+                    {key === 'intention' ? <span aria-hidden="true" className={`badge-swatch ${LINE_BG[value as 'remigration' | 'reduction']}`} /> : null}
+                    {labels[key][value]}
+                    <span className={`num ${on ? '' : 'text-muted'}`}>{n}</span>
+                  </Link>
+                );
+              })}
+            </div>
+          ))}
+        </FilterPanel>
+      </div>
 
       <p className="flex flex-wrap items-baseline gap-x-4 border-b border-ink pb-2 font-sans">
         <span className="num">{t('filterCount', { count: filtered.length, total: allParties.length })}</span>
@@ -115,13 +114,14 @@ function PartiesPageInner({ filters, allParties }: { filters: PartyFilters; allP
       <ul className="grid gap-4 sm:grid-cols-2">
         {filtered.map((party) => (
           <li key={party.slug} className={`card flex flex-col gap-3 border-l-4 pl-4 ${LINE_BORDER[lineOf(party.intention)]}`}>
-            <div className="flex items-start justify-between gap-2">
-              <div>
+            {/* On a phone the status goes under the name, which would have half the width left. */}
+            <div className="flex flex-col items-start gap-3 sm:flex-row sm:justify-between sm:gap-2">
+              <div className="min-w-0">
                 <Link href={`/partis/${party.slug}`} className="h-item hover:text-accent">
                   {party.name}
                 </Link>
-                <p className="flex items-center gap-1.5 text-sm text-muted">
-                  <FlagIcon countryCode={party.countryCode} className="h-3.5 w-auto rounded-[1px]" />
+                <p className="text-sm text-muted">
+                  <FlagIcon countryCode={party.countryCode} className="mr-1.5 inline-block h-3.5 w-auto rounded-[1px] align-[-0.1em]" />
                   {countryName(party.countryCode, locale)} — {party.positioning}
                 </p>
               </div>

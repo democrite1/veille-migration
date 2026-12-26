@@ -36,13 +36,15 @@ export default async function LocaleLayout({
   }
   setRequestLocale(locale);
 
-  const messages = await getMessages();
+  // Only the texts that components running in the browser display: the whole
+  // file (27 KB) used to travel with every page (lot 13, G39).
+  const { error, search } = await getMessages();
   const tc = await getTranslations('common');
 
   return (
     <html lang={locale} className={fontVariables}>
       <body className="min-h-screen">
-        <NextIntlClientProvider locale={locale} messages={messages}>
+        <NextIntlClientProvider locale={locale} messages={{ error, search }}>
           <a href="#main-content" className="skip-link">
             {tc('skipLink')}
           </a>

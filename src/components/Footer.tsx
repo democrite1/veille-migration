@@ -1,5 +1,5 @@
 import { useFormatter, useTranslations } from 'next-intl';
-import { Link } from '@/i18n/navigation';
+import NavLink from './NavLink';
 import { CONTENT_UPDATED, isoDay } from '@/lib/freshness';
 import { donationUrl } from '@/lib/publisher';
 
@@ -12,23 +12,13 @@ export default function Footer() {
     <footer className="rule-double mt-8">
       <div className="mx-auto max-w-6xl space-y-2 px-4 py-8 text-center text-sm text-muted sm:px-8">
         <nav aria-label={t('legal')} className="smallcaps flex flex-wrap justify-center gap-x-6 text-[1rem] text-ink">
-          <Link href="/a-propos" className="py-2.5 hover:text-accent">
-            {t('about')}
-          </Link>
-          <Link href="/mentions-legales" className="py-2.5 hover:text-accent">
-            {t('legal')}
-          </Link>
-          <Link href="/confidentialite" className="py-2.5 hover:text-accent">
-            {t('privacy')}
-          </Link>
-          <Link href="/contact" className="py-2.5 hover:text-accent">
-            {t('contact')}
-          </Link>
-          <Link href="/corrections" className="py-2.5 hover:text-accent">
-            {t('corrections')}
-          </Link>
+          <NavLink href="/a-propos">{t('about')}</NavLink>
+          <NavLink href="/mentions-legales">{t('legal')}</NavLink>
+          <NavLink href="/confidentialite">{t('privacy')}</NavLink>
+          <NavLink href="/contact">{t('contact')}</NavLink>
+          <NavLink href="/corrections">{t('corrections')}</NavLink>
           {donate ? (
-            <a href={donate} className="py-2.5 hover:text-accent">
+            <a href={donate} className="nav-link">
               {t('donate')}
             </a>
           ) : null}

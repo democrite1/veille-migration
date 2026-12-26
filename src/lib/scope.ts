@@ -10,6 +10,16 @@ export const EU27 = [
 ] as const;
 export const SCOPE: readonly string[] = [...EU27, 'GB', 'NO', 'CH', 'IS', 'US', 'CA', 'AU', 'NZ', 'AR', 'JP'];
 
+/**
+ * Countries of a list, each with the number of entries it keeps, for the
+ * filter above it. The one being read stays on offer even when it has none.
+ */
+export function countByCountry(codes: readonly string[], current?: string): { code: string; count: number }[] {
+  const counts = new Map<string, number>(current ? [[current, 0]] : []);
+  for (const code of codes) counts.set(code, (counts.get(code) ?? 0) + 1);
+  return [...counts].map(([code, count]) => ({ code, count }));
+}
+
 /** Country name in the reader's language, from the ISO code. */
 export function countryName(code: string, locale: string): string {
   return new Intl.DisplayNames([locale], { type: 'region' }).of(code) ?? code;

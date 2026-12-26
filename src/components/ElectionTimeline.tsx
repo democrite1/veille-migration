@@ -1,10 +1,12 @@
 import type { ReactNode } from 'react';
 import { useFormatter, useLocale } from 'next-intl';
 import type { Election } from '@/data/types';
-import { isoDay, monthStart } from '@/lib/freshness';
+import { electionPath, isoDay, monthStart } from '@/lib/freshness';
 import { countryName } from '@/lib/scope';
+import TimelineScroll from './TimelineScroll';
 
 const W = 1000;
+const H = 300; // the lanes' figure
 const day = (iso: string) => isoDay(iso).getTime();
 
 function Dot({ x, y, upcoming }: { x: number; y: number; upcoming: boolean }) {
@@ -25,7 +27,7 @@ function DotLink({ e, x, y, children }: { e: Election; x: number; y: number; chi
   const locale = useLocale();
   const name = `${countryName(e.countryCode, locale)} — ${e.scopeName} — ${format.dateTime(isoDay(e.date), { dateStyle: 'long' })}`;
   return (
-    <a href={`/${locale}/elections${e.status === 'a_venir' ? '?show=upcoming' : ''}#${e.id}`} className="timeline-dot">
+    <a href={`/${locale}${electionPath(e)}`} className="timeline-dot">
       <title>{name}</title>
       <circle cx={x} cy={y} r={11} fill="transparent" />
       <Dot x={x} y={y} upcoming={e.status === 'a_venir'} />
@@ -70,7 +72,7 @@ export function WindowTimeline({ elections, today, label }: { elections: Electio
   });
 
   return (
-    <div className="overflow-x-auto border-y border-line">
+    <TimelineScroll at={x(today) / W} anchor={0.4}>
       <svg role="img" aria-label={label} viewBox={`0 ${top} ${W} ${234 - top}`} className="block h-auto w-full min-w-[47.5rem]">
         <line x1={20} y1={186} x2={980} y2={186} className="stroke-ink" />
         {months.map((m) => (
@@ -100,7 +102,7 @@ export function WindowTimeline({ elections, today, label }: { elections: Electio
           </DotLink>
         ))}
       </svg>
-    </div>
+    </TimelineScroll>
   );
 }
 
@@ -145,37 +147,50 @@ export function LaneTimeline({
     mid: (x(`${y}-01-01`) + x(`${y + 1}-01-01`)) / 2,
   }));
 
+  const inLane = (lane: (typeof LANES)[number]) => elections.filter((e) => e.level === lane).length;
+
   return (
-    <div className="overflow-x-auto border-y border-line">
-      <svg role="img" aria-label={label} viewBox={`0 0 ${W} 300`} className="block h-auto w-full min-w-[47.5rem]">
+    <div className="relative">
+      <TimelineScroll at={x(today) / W} anchor={0.55}>
+        <svg role="img" aria-label={label} viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full min-w-[47.5rem]">
+          {LANES.map((lane) => (
+            <g key={lane}>
+              <line x1={140} y1={laneY[lane]} x2={985} y2={laneY[lane]} className="stroke-line" />
+              <text x={10} y={laneY[lane] + 4} className="fill-ink font-sans text-[13px] max-lg:hidden">
+                {laneLabels[lane]}
+              </text>
+              <text x={128} y={laneY[lane] + 4} textAnchor="end" className="num fill-muted font-sans text-[12px] max-lg:hidden">
+                {inLane(lane)}
+              </text>
+            </g>
+          ))}
+          <line x1={140} y1={262} x2={985} y2={262} className="stroke-ink" />
+          {yearTicks.map((t) => (
+            <g key={t.y}>
+              <line x1={t.x} y1={258} x2={t.x} y2={268} className="stroke-ink" />
+              <text x={t.mid} y={286} textAnchor="middle" className="fill-muted font-mono text-[12px]">
+                {t.y}
+              </text>
+            </g>
+          ))}
+          <line x1={x(today)} y1={20} x2={x(today)} y2={262} strokeDasharray="3 3" className="stroke-muted" />
+          <text x={x(today)} y={14} textAnchor="middle" className="fill-muted font-mono text-[11px]">
+            {format.dateTime(isoDay(today), { dateStyle: 'medium' })}
+          </text>
+          {dots.map((d) => (
+            <DotLink key={d.e.id} e={d.e} x={d.x} y={d.y} />
+          ))}
+        </svg>
+      </TimelineScroll>
+      {/* Where the figure scrolls, the names of the lanes stay in place. */}
+      <div aria-hidden="true" className="pointer-events-none absolute bottom-px left-0 top-px w-[5.25rem] border-r border-line bg-paper font-sans text-xs leading-tight lg:hidden">
         {LANES.map((lane) => (
-          <g key={lane}>
-            <line x1={140} y1={laneY[lane]} x2={985} y2={laneY[lane]} className="stroke-line" />
-            <text x={10} y={laneY[lane] + 4} className="fill-ink font-sans text-[13px]">
-              {laneLabels[lane]}
-            </text>
-            <text x={128} y={laneY[lane] + 4} textAnchor="end" className="num fill-muted font-sans text-[12px]">
-              {elections.filter((e) => e.level === lane).length}
-            </text>
-          </g>
+          <p key={lane} className="absolute left-0 -translate-y-1/2" style={{ top: `${(laneY[lane] / H) * 100}%` }}>
+            {laneLabels[lane]}
+            <span className="num block text-muted">{inLane(lane)}</span>
+          </p>
         ))}
-        <line x1={140} y1={262} x2={985} y2={262} className="stroke-ink" />
-        {yearTicks.map((t) => (
-          <g key={t.y}>
-            <line x1={t.x} y1={258} x2={t.x} y2={268} className="stroke-ink" />
-            <text x={t.mid} y={286} textAnchor="middle" className="fill-muted font-mono text-[12px]">
-              {t.y}
-            </text>
-          </g>
-        ))}
-        <line x1={x(today)} y1={20} x2={x(today)} y2={262} strokeDasharray="3 3" className="stroke-muted" />
-        <text x={x(today)} y={14} textAnchor="middle" className="fill-muted font-mono text-[11px]">
-          {format.dateTime(isoDay(today), { dateStyle: 'medium' })}
-        </text>
-        {dots.map((d) => (
-          <DotLink key={d.e.id} e={d.e} x={d.x} y={d.y} />
-        ))}
-      </svg>
+      </div>
     </div>
   );
 }

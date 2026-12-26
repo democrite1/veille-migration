@@ -1,6 +1,6 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { pageMetadata } from '@/lib/metadata';
-import PageHeader from '@/components/PageHeader';
+import TextPage, { TextSection } from '@/components/TextPage';
 import { HOST, PUBLISHER, isNamed } from '@/lib/publisher';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -15,37 +15,32 @@ export default async function LegalNoticePage({ params }: { params: Promise<{ lo
   const t = await getTranslations('legal');
 
   return (
-    <div className="space-y-8">
-      <PageHeader title={t('title')} />
-
-      <section className="card space-y-2">
-        <h2 className="h-section mb-2">{t('publisherHeading')}</h2>
-        <p className="text-sm">
+    <TextPage title={t('title')}>
+      <TextSection title={t('publisherHeading')}>
+        <p>
           {isNamed()
             ? t('publisherNamed', { name: PUBLISHER.name!, address: PUBLISHER.address!, phone: PUBLISHER.phone! })
             : t('publisherText')}
         </p>
-      </section>
+      </TextSection>
 
-      <section className="card space-y-2">
-        <h2 className="h-section mb-2">{t('contactHeading')}</h2>
-        <p className="text-sm">
+      <TextSection title={t('contactHeading')}>
+        <p>
           {PUBLISHER.email ? (
-            <a href={`mailto:${PUBLISHER.email}`} className="text-accent underline">
+            <a href={`mailto:${PUBLISHER.email}`} className="link">
               {PUBLISHER.email}
             </a>
           ) : (
             <span className="font-medium text-accent">{t('missing')}</span>
           )}
         </p>
-      </section>
+      </TextSection>
 
-      <section className="card space-y-2">
-        <h2 className="h-section mb-2">{t('hostHeading')}</h2>
-        <p className="text-sm">{t('hostText', { name: HOST.name, address: HOST.address })}</p>
-      </section>
+      <TextSection title={t('hostHeading')}>
+        <p>{t('hostText', { name: HOST.name, address: HOST.address })}</p>
+      </TextSection>
 
-      <p className="text-sm text-muted">{t('lawText')}</p>
-    </div>
+      <p className="text-muted">{t('lawText')}</p>
+    </TextPage>
   );
 }

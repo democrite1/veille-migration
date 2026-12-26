@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
 import { Link } from '@/i18n/navigation';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
-import { getPartyBySlug, getParties } from '@/lib/queries';
+import { getElections, getLegislation, getNews, getPartyBySlug, getParties } from '@/lib/queries';
 import type { CurrentSeats, ElectoralResult, Party, ResultLevel, Source } from '@/data/types';
 import {
   ActionStatusBadge,
@@ -12,10 +12,11 @@ import {
 import { LINE_FILL, lineOf } from '@/lib/lines';
 import SourceCite from '@/components/SourceCite';
 import CountryBanner from '@/components/CountryBanner';
+import CountryTracking, { type CountryEntries } from '@/components/CountryTracking';
 import SeatPie from '@/components/SeatPie';
 import { setRequestLocale } from 'next-intl/server';
 import { pageMetadata } from '@/lib/metadata';
-import { isoDay, lastChecked } from '@/lib/freshness';
+import { isoDay, isShownElection, lastChecked } from '@/lib/freshness';
 import { countryName } from '@/lib/scope';
 import { useProse } from '@/lib/prose';
 
@@ -27,7 +28,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }) {
   const { locale, slug } = await params;
   const party = await getPartyBySlug(slug, locale);
-  if (!party) return {};
+  if (!party) notFound();
   return pageMetadata({
     locale,
     path: `/partis/${slug}`,
@@ -46,7 +47,15 @@ export default async function PartyPage({
   const party = await getPartyBySlug(slug, locale);
   if (!party) notFound();
 
-  return <PartyPageInner party={party} />;
+  const [parties, elections, laws, news] = await Promise.all([getParties(locale), getElections(locale), getLegislation(locale), getNews(locale)]);
+  const code = party.countryCode;
+  const inCountry: CountryEntries = {
+    parties: parties.filter((p) => p.countryCode === code && p.slug !== slug),
+    elections: elections.filter((e) => e.countryCode === code && isShownElection(e)),
+    laws: laws.filter((l) => l.countryOrLevel === code),
+    news: news.filter((n) => n.countries.includes(code)),
+  };
+  return <PartyPageInner party={party} inCountry={inCountry} />;
 }
 
 /** A numbered section: main column, and its sources as margin notes. */
@@ -90,12 +99,13 @@ type NowItem = { key: string; title: string; pie?: { seats: number; total: numbe
  * they are recorded (lot 10) and its latest election otherwise), then what it
  * wants and what it has done (the two axes of the method), its results, its
  * local presence and its identity card (F4). National and European results are
- * kept apart from regional and local ones, which do not compare.
+ * kept apart from regional and local ones, which do not compare. Last comes
+ * what else the site follows in the country (lot 13, G41).
  */
 /** MEPs outside any group: a label of its own, not a group's name. */
 const NON_ATTACHED = /^Non-(inscrits|attached)$/;
 
-function PartyPageInner({ party }: { party: Party }) {
+function PartyPageInner({ party, inCountry }: { party: Party; inCountry: CountryEntries }) {
   const t = useTranslations('parties');
   const format = useFormatter();
   const locale = useLocale();
@@ -165,7 +175,7 @@ function PartyPageInner({ party }: { party: Party }) {
       </span>,
       ...(r ? [wonLine(r)] : []),
     ],
-    note: [c.source.note && prose(c.source.note), r?.government?.summary].filter(Boolean).join(' ') || undefined,
+    note: [c.source.note, r?.government?.summary].filter(Boolean).join(' ') || undefined,
     sources: [c.source, ...(r ? resultSources(r) : [])],
   });
   // Elected officials counted in the profile's local presence: a pie when the
@@ -183,7 +193,7 @@ function PartyPageInner({ party }: { party: Party }) {
     title,
     pie: of ? { seats: n, total: of } : undefined,
     lines: [of && withTotal ? withTotal(n, of) : bare(n)],
-    note: note && prose(note),
+    note,
     sources: of && local?.totalsSource ? [local.source, local.totalsSource] : local ? [local.source] : [],
   });
   const nationalNow = latest(['national']);
@@ -225,7 +235,7 @@ function PartyPageInner({ party }: { party: Party }) {
               ],
               // One note when both figures come from the same results page.
               sources: !euVote ? [eu.source] : euVote.source.url === eu.source.url ? [euVote.source] : [eu.source, euVote.source],
-              note: eu.source.note && prose(eu.source.note),
+              note: eu.source.note,
             },
           ]
         : latest(['european']).map(resultItem),
@@ -296,7 +306,7 @@ function PartyPageInner({ party }: { party: Party }) {
 
   return (
     <article>
-      <header className="border-b border-line pb-8 pt-10 text-center">
+      <header className="page-head">
         <CountryBanner countryCode={party.countryCode} countryLabel={countryName(party.countryCode, locale)} />
         <h1 className="h-page mt-1">{party.name}</h1>
         <p className="mt-2 italic text-muted">{party.positioning}</p>
@@ -348,7 +358,7 @@ function PartyPageInner({ party }: { party: Party }) {
                             {line}
                           </p>
                         ))}
-                        {item.note ? <p className="mt-1 text-sm italic text-muted">{item.note}</p> : null}
+                        {item.note ? <p className="mt-1 text-sm italic text-muted">{prose(item.note)}</p> : null}
                       </div>
                     </li>
                   ))}
@@ -450,15 +460,16 @@ function PartyPageInner({ party }: { party: Party }) {
           </>
         }
       >
-        <dl className="grid grid-cols-[minmax(0,10rem)_minmax(0,1fr)] gap-x-5 gap-y-2">
+        {/* On a phone the label goes above the value, which had a third of the width. */}
+        <dl className="grid gap-x-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-y-2 [&>dd]:mb-3 sm:[&>dd]:mb-0">
           {party.founded ? (
             <>
               <dt className="smallcaps text-muted">{t('founded')}</dt>
-              <dd className="m-0 font-mono text-sm">{party.founded}</dd>
+              <dd className="font-mono text-sm">{party.founded}</dd>
             </>
           ) : null}
           <dt className="smallcaps text-muted">{t('officialSite')}</dt>
-          <dd className="m-0 break-words font-mono text-sm">
+          <dd className="min-w-0 break-words font-mono text-sm">
             <a href={party.officialWebsite} target="_blank" rel="nofollow noopener noreferrer" className="text-accent underline underline-offset-2">
               {party.officialWebsite.replace(/^https?:\/\//, '')}
             </a>
@@ -466,7 +477,7 @@ function PartyPageInner({ party }: { party: Party }) {
           {party.socialAccounts.length ? (
             <>
               <dt className="smallcaps text-muted">{t('socialAccounts')}</dt>
-              <dd className="m-0 flex flex-wrap gap-x-4 gap-y-1">
+              <dd className="flex min-w-0 flex-wrap gap-x-4 gap-y-1">
                 {party.socialAccounts.map((s) => (
                   <span key={s.url}>
                     <a href={s.url} target="_blank" rel="nofollow noopener noreferrer" className="text-accent underline underline-offset-2">
@@ -480,6 +491,12 @@ function PartyPageInner({ party }: { party: Party }) {
           ) : null}
         </dl>
       </Section>
+
+      {Object.values(inCountry).some((list) => list.length > 0) ? (
+        <Section id="s-country" title={t('sectionCountry', { country: countryName(party.countryCode, locale) })}>
+          <CountryTracking code={party.countryCode} entries={inCountry} />
+        </Section>
+      ) : null}
     </article>
   );
 }
