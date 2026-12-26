@@ -1,23 +1,13 @@
-import type { ReactNode } from 'react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { pageMetadata } from '@/lib/metadata';
-import PageHeader from '@/components/PageHeader';
+import TextPage, { TextSection } from '@/components/TextPage';
 import { HOST, donationUrl } from '@/lib/publisher';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'privacy' });
   return pageMetadata({ locale, path: '/confidentialite', title: t('title'), description: t('intro') });
-}
-
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="card space-y-2">
-      <h2 className="h-section mb-2">{title}</h2>
-      {children}
-    </section>
-  );
 }
 
 // What a visit processes (audit J3): host logs, the session language cookie,
@@ -28,31 +18,29 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
   const t = await getTranslations('privacy');
 
   return (
-    <div className="space-y-8">
-      <PageHeader title={t('title')} intro={t('intro')} />
-
-      <Section title={t('hostTitle')}>
-        <p className="text-sm">{t('host', { host: HOST.name })}</p>
-        <a href={HOST.source} target="_blank" rel="nofollow noopener noreferrer" className="text-sm text-accent hover:underline">
+    <TextPage title={t('title')} intro={t('intro')}>
+      <TextSection title={t('hostTitle')}>
+        <p>{t('host', { host: HOST.name })}</p>
+        <a href={HOST.source} target="_blank" rel="nofollow noopener noreferrer" className="link">
           {t('hostLink')}
         </a>
-      </Section>
+      </TextSection>
 
-      <Section title={t('cookieTitle')}>
-        <p className="text-sm">{t('cookie')}</p>
-      </Section>
+      <TextSection title={t('cookieTitle')}>
+        <p>{t('cookie')}</p>
+      </TextSection>
 
-      <Section title={t('thirdTitle')}>
-        <p className="text-sm">{t('third')}</p>
-      </Section>
+      <TextSection title={t('thirdTitle')}>
+        <p>{t('third')}</p>
+      </TextSection>
 
-      <Section title={t('contactTitle')}>
-        <p className="text-sm">{t('contact')}</p>
-        {donationUrl() ? <p className="text-sm">{t('donations')}</p> : null}
-        <Link href="/contact" className="text-sm hover:text-accent">
+      <TextSection title={t('contactTitle')}>
+        <p>{t('contact')}</p>
+        {donationUrl() ? <p>{t('donations')}</p> : null}
+        <Link href="/contact" className="link">
           {t('contactLink')}
         </Link>
-      </Section>
-    </div>
+      </TextSection>
+    </TextPage>
   );
 }

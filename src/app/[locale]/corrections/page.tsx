@@ -1,9 +1,12 @@
-import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server';
+import { useLocale, useTranslations } from 'next-intl';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { pageMetadata } from '@/lib/metadata';
 import { getCorrections } from '@/lib/queries';
 import PageHeader from '@/components/PageHeader';
 import SourceCite from '@/components/SourceCite';
+import Entry from '@/components/Entry';
+import { useProse } from '@/lib/prose';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -14,34 +17,36 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function CorrectionsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations('corrections');
-  const tc = await getTranslations('common');
-  const format = await getFormatter();
-  const lang = locale === 'en' ? 'en' : 'fr';
-  const sorted = await getCorrections(locale);
+  return <CorrectionsPageInner sorted={await getCorrections(locale)} />;
+}
+
+function CorrectionsPageInner({ sorted }: { sorted: Awaited<ReturnType<typeof getCorrections>> }) {
+  const t = useTranslations('corrections');
+  const tc = useTranslations('common');
+  const lang = useLocale() === 'en' ? 'en' : 'fr';
+  const prose = useProse();
 
   return (
-    <div className="space-y-8">
+    <div>
       <PageHeader title={t('title')} intro={t('intro')} />
 
-      <ol className="space-y-4">
+      <ol className="m-0 list-none p-0">
         {sorted.map((c) => (
-          <li key={c.id} className="card space-y-2">
-            <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
-              <span className="tag">{t(`kind_${c.kind}`)}</span>
-              <time dateTime={c.date} className="text-muted">
-                {format.dateTime(new Date(`${c.date}T12:00:00Z`), { dateStyle: 'long' })}
-              </time>
-            </div>
-            <p className="text-sm">{c.summary[lang]}</p>
-            <p className="text-sm">
+          <Entry
+            key={c.id}
+            id={c.id}
+            date={c.date}
+            under={<p className="smallcaps text-muted">{t(`kind_${c.kind}`)}</p>}
+            notes={c.source ? <SourceCite source={c.source} /> : null}
+          >
+            <p>{prose(c.summary[lang])}</p>
+            <p className="mt-2 text-sm">
               <span className="text-muted">{tc('field', { label: t('page') })}</span>
-              <Link href={c.page} className="text-accent underline">
+              <Link href={c.page} className="link">
                 {c.page}
               </Link>
             </p>
-            {c.source ? <SourceCite source={c.source} /> : null}
-          </li>
+          </Entry>
         ))}
       </ol>
     </div>

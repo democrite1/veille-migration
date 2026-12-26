@@ -296,7 +296,7 @@ function PartyPageInner({ party }: { party: Party }) {
 
   return (
     <article>
-      <header className="border-b border-line pb-8 pt-10 text-center">
+      <header className="page-head">
         <CountryBanner countryCode={party.countryCode} countryLabel={countryName(party.countryCode, locale)} />
         <h1 className="h-page mt-1">{party.name}</h1>
         <p className="mt-2 italic text-muted">{party.positioning}</p>

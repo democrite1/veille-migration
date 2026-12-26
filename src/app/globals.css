@@ -65,6 +65,8 @@
   h2,
   h3 {
     line-height: 1.2;
+    /* No single word left on the last line, where the browser can do it. */
+    text-wrap: balance;
   }
   time {
     font-family: var(--font-mono), ui-monospace, monospace;
@@ -132,8 +134,12 @@
     stroke: rgb(var(--ink));
     stroke-width: 2.5;
   }
-  /* An election reached from a timeline dot is briefly marked. */
-  .election-item:target {
+  /* A dated entry of a list (components/Entry). The one reached from another
+     page (a timeline dot, a profile) is marked. */
+  .entry {
+    @apply grid scroll-mt-6 grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 first:border-t-0 lg:grid-cols-[10rem_minmax(0,1fr)_16rem];
+  }
+  .entry:target {
     @apply bg-line/30;
   }
   .badge-swatch {
@@ -182,6 +188,19 @@
   /* A block of a page: separated by a thin rule, no box, no shadow. */
   .card {
     @apply border-t border-line py-7;
+  }
+  /* The heading of a page closes on a rule: the first block under it draws
+     none, or two rules follow each other. */
+  .page-head {
+    @apply border-b border-line pb-8 pt-10 text-center;
+    text-wrap: balance;
+  }
+  .page-head + .card,
+  .page-head + div > .card:first-child {
+    border-top-width: 0;
+  }
+  .link {
+    @apply text-accent underline underline-offset-2;
   }
   .kicker {
     @apply font-text text-muted;
