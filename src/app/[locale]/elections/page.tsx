@@ -12,6 +12,7 @@ import PageHeader from '@/components/PageHeader';
 import { DotKey, LaneTimeline } from '@/components/ElectionTimeline';
 import { CONTENT_UPDATED, isoDay, isShownElection } from '@/lib/freshness';
 import { countryName } from '@/lib/scope';
+import { useProse } from '@/lib/prose';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -87,6 +88,7 @@ function ElectionsPageInner({
   const tc = useTranslations('common');
   const format = useFormatter();
   const locale = useLocale();
+  const prose = useProse();
   const upcoming = sorted.filter((e) => e.status === 'a_venir').length;
   // Results newest first; upcoming soonest first.
   const listed =
@@ -180,9 +182,9 @@ function ElectionsPageInner({
                 </p>
                 <p className="text-muted">
                   <span className="smallcaps">{tc('field', { label: t('powers') })}</span>
-                  {e.powers}
+                  {prose(e.powers)}
                 </p>
-                {e.result ? <p className="mt-2">{e.result}</p> : null}
+                {e.result ? <p className="mt-2">{prose(e.result)}</p> : null}
                 {results[e.id].map((c) => (
                   <Chamber key={c.chamber} c={c} />
                 ))}

@@ -6,6 +6,7 @@ import SourceCite from '@/components/SourceCite';
 import FlagIcon from '@/components/FlagIcon';
 import PageHeader from '@/components/PageHeader';
 import { isoDay } from '@/lib/freshness';
+import { useProse } from '@/lib/prose';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -24,6 +25,7 @@ function NewsPageInner({ sorted }: { sorted: Awaited<ReturnType<typeof getNews>>
   const t = useTranslations('news');
   const tc = useTranslations('common');
   const format = useFormatter();
+  const prose = useProse();
 
   return (
     <div className="space-y-8">
@@ -47,10 +49,10 @@ function NewsPageInner({ sorted }: { sorted: Awaited<ReturnType<typeof getNews>>
                 {format.dateTime(isoDay(n.date), { dateStyle: 'long' })}
               </time>
             </div>
-            <p className="text-sm">{n.summary}</p>
+            <p className="text-sm">{prose(n.summary)}</p>
             <p className="text-sm">
               <span className="font-medium">{tc('field', { label: t('legalStatus') })}</span>
-              {n.legalStatus}
+              {prose(n.legalStatus)}
             </p>
             <SourceCite source={n.source} />
           </li>

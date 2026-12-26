@@ -165,7 +165,7 @@ function PartyPageInner({ party }: { party: Party }) {
       </span>,
       ...(r ? [wonLine(r)] : []),
     ],
-    note: [c.source.note && prose(c.source.note), r?.government?.summary].filter(Boolean).join(' ') || undefined,
+    note: [c.source.note, r?.government?.summary].filter(Boolean).join(' ') || undefined,
     sources: [c.source, ...(r ? resultSources(r) : [])],
   });
   // Elected officials counted in the profile's local presence: a pie when the
@@ -183,7 +183,7 @@ function PartyPageInner({ party }: { party: Party }) {
     title,
     pie: of ? { seats: n, total: of } : undefined,
     lines: [of && withTotal ? withTotal(n, of) : bare(n)],
-    note: note && prose(note),
+    note,
     sources: of && local?.totalsSource ? [local.source, local.totalsSource] : local ? [local.source] : [],
   });
   const nationalNow = latest(['national']);
@@ -225,7 +225,7 @@ function PartyPageInner({ party }: { party: Party }) {
               ],
               // One note when both figures come from the same results page.
               sources: !euVote ? [eu.source] : euVote.source.url === eu.source.url ? [euVote.source] : [eu.source, euVote.source],
-              note: eu.source.note && prose(eu.source.note),
+              note: eu.source.note,
             },
           ]
         : latest(['european']).map(resultItem),
@@ -348,7 +348,7 @@ function PartyPageInner({ party }: { party: Party }) {
                             {line}
                           </p>
                         ))}
-                        {item.note ? <p className="mt-1 text-sm italic text-muted">{item.note}</p> : null}
+                        {item.note ? <p className="mt-1 text-sm italic text-muted">{prose(item.note)}</p> : null}
                       </div>
                     </li>
                   ))}

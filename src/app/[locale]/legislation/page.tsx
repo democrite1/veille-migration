@@ -6,6 +6,7 @@ import SourceCite from '@/components/SourceCite';
 import { isoDay } from '@/lib/freshness';
 import PageHeader from '@/components/PageHeader';
 import { countryName } from '@/lib/scope';
+import { useProse } from '@/lib/prose';
 
 // A rejected, struck-down or repealed text must never read as being in force.
 const STATUS_STYLES: Record<string, string> = {
@@ -34,6 +35,7 @@ function LegislationPageInner({ sorted }: { sorted: Awaited<ReturnType<typeof ge
   const t = useTranslations('legislation');
   const format = useFormatter();
   const locale = useLocale();
+  const prose = useProse();
 
   return (
     <div className="space-y-8">
@@ -54,7 +56,7 @@ function LegislationPageInner({ sorted }: { sorted: Awaited<ReturnType<typeof ge
             <p className="text-sm text-muted">
               <time dateTime={l.date}>{format.dateTime(isoDay(l.date), { dateStyle: 'long' })}</time>
             </p>
-            <p className="text-sm">{l.description}</p>
+            <p className="text-sm">{prose(l.description)}</p>
             <SourceCite source={l.source} />
           </li>
         ))}
