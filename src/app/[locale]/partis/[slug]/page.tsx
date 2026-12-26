@@ -460,15 +460,16 @@ function PartyPageInner({ party, inCountry }: { party: Party; inCountry: Country
           </>
         }
       >
-        <dl className="grid grid-cols-[minmax(0,10rem)_minmax(0,1fr)] gap-x-5 gap-y-2">
+        {/* On a phone the label goes above the value, which had a third of the width. */}
+        <dl className="grid gap-x-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-y-2 [&>dd]:mb-3 sm:[&>dd]:mb-0">
           {party.founded ? (
             <>
               <dt className="smallcaps text-muted">{t('founded')}</dt>
-              <dd className="m-0 font-mono text-sm">{party.founded}</dd>
+              <dd className="font-mono text-sm">{party.founded}</dd>
             </>
           ) : null}
           <dt className="smallcaps text-muted">{t('officialSite')}</dt>
-          <dd className="m-0 break-words font-mono text-sm">
+          <dd className="min-w-0 break-words font-mono text-sm">
             <a href={party.officialWebsite} target="_blank" rel="nofollow noopener noreferrer" className="text-accent underline underline-offset-2">
               {party.officialWebsite.replace(/^https?:\/\//, '')}
             </a>
@@ -476,7 +477,7 @@ function PartyPageInner({ party, inCountry }: { party: Party; inCountry: Country
           {party.socialAccounts.length ? (
             <>
               <dt className="smallcaps text-muted">{t('socialAccounts')}</dt>
-              <dd className="m-0 flex flex-wrap gap-x-4 gap-y-1">
+              <dd className="flex min-w-0 flex-wrap gap-x-4 gap-y-1">
                 {party.socialAccounts.map((s) => (
                   <span key={s.url}>
                     <a href={s.url} target="_blank" rel="nofollow noopener noreferrer" className="text-accent underline underline-offset-2">
