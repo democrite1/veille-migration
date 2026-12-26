@@ -110,9 +110,9 @@
 }
 
 @layer components {
-  /* Classification badges: one neutral tint, told apart by label and shape
-     (outline or fill, plain, dotted or double rule). "Remigration" never takes
-     the accent colour; the intention badges carry their line's swatch (lot 5). */
+  /* Classification badges: neutral text and rules, told apart by label and
+     shape (plain, heavy, dotted or double rule). "Remigration" never takes the
+     accent colour; the intention badges carry their line's swatch (lot 5). */
   .badge {
     @apply inline-flex items-baseline gap-1.5 border px-2.5 py-0.5 font-sans text-sm leading-snug tracking-[0.03em] text-ink;
   }

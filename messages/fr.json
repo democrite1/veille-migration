@@ -49,7 +49,7 @@
     "sourcesCaption": "Fig. 3 — Chaque source porte sa date de consultation et un lien vers sa copie archivée ; {count, plural, one {# reste marquée} other {# restent marquées}} « non vérifiée ».",
     "readTitle": "Lire une fiche",
     "axis1": "Axe 1 — intention",
-    "axis1Text": "Filet simple pour la réduction, filet épais pour la remigration : une même teinte neutre, distinguée par la forme et le libellé.",
+    "axis1Text": "Filet simple et repère ocre pour la réduction, filet épais et repère prune pour la remigration ; le libellé, toujours écrit, suffit à les distinguer.",
     "axis2": "Axe 2 — statut d'action",
     "axis2Text": "Filet pointillé pour un programme, double filet pour un texte adopté ou une mesure en vigueur, barré quand la mesure a été abrogée."
   },
@@ -59,6 +59,7 @@
     "filterAll": "Tous",
     "source": "Source",
     "classificationSource": "Source de classification",
+    "descriptionSource": "Source de la présentation",
     "officialSite": "Site officiel",
     "socialAccounts": "Comptes officiels",
     "verifiedOn": "vérifié le {date}",
@@ -115,12 +116,17 @@
       "regional": "Échelon régional",
       "local": "Échelon local"
     },
-    "nowCaption": "Sièges obtenus au dernier scrutin de chaque assemblée ; le trait sous chaque disque marque la moitié des sièges. Scrutins précédents en section « Résultats électoraux ».",
+    "nowCaption": "Sièges détenus à la date indiquée ou, à défaut, sièges obtenus au dernier scrutin de chaque assemblée ; le trait sous chaque disque marque la moitié des sièges. Scrutins précédents en section « Résultats électoraux ».",
     "mepsOfTotalShare": "{count, plural, one {# député européen} other {# députés européens}} sur {total} pour le pays ({share})",
     "regionalCouncillorsTitle": "Conseils régionaux",
     "regionalCouncillors": "{count, plural, one {# conseiller régional} other {# conseillers régionaux}}",
     "mayorsTitle": "Mairies",
     "heldOn": "Scrutin du <date></date>",
+    "asOf": "au <date></date>",
+    "wonOn": "{seats, plural, one {# siège gagné} other {# sièges gagnés}} au scrutin du <date></date>",
+    "wonAtByElection": "{seats, plural, one {# siège gagné} other {# sièges gagnés}} à l'élection partielle du <date></date>",
+    "votesInSeat": "{pct} des voix dans la circonscription",
+    "seatsAtStake": "{count} sièges à pourvoir",
     "breadcrumb": "Fil d'Ariane",
     "filterCountries": "Filtrer par pays",
     "filterBadges": "Filtrer par classement",
@@ -167,11 +173,12 @@
         "official": "Sources officielles",
         "dataset": "Jeux de données et travaux académiques",
         "wikipedia": "Wikipédia",
-        "press": "Presse",
+        "press": "Presse et autres sites",
         "party": "Documents et comptes des partis"
       },
       "kindLine": "{label} : {count} ({percent})",
-      "dates": "Chaque source porte sa date de consultation et un lien vers sa copie archivée dans la Wayback Machine. Les liens sont contrôlés et archivés chaque semaine. Une source qui n'a pas pu être vérifiée est signalée comme telle sur la page, avec la raison : {count, plural, one {# source} other {# sources}} aujourd'hui."
+      "dates": "Chaque source porte sa date de consultation et un lien vers sa copie archivée dans la Wayback Machine. Les liens sont contrôlés et archivés chaque semaine. Une source qui n'a pas pu être vérifiée est signalée comme telle sur la page, avec la raison : {count, plural, one {# source} other {# sources}} aujourd'hui.",
+      "seats": "En tête de fiche, les sièges d'un parti dans son parlement national sont ceux qu'il détient à la date indiquée, relevés sur le site de l'assemblée ou, quand ce site ne peut pas être lu automatiquement, sur Wikipédia ou dans la presse. Les sièges gagnés au dernier scrutin sont rappelés en dessous. Chaque semaine, un contrôle signale à l'éditeur les fiches dont le statut, les sièges ou les eurodéputés n'ont pas été relus depuis trois mois."
     },
     "corrections": {
       "title": "Politique de correction",
@@ -240,10 +247,11 @@
   },
   "legislation": {
     "title": "Suivi législatif",
-    "intro": "Textes sur l'immigration (lois, décrets, actes européens) adoptés ou en discussion avancée, par pays et au niveau de l'Union européenne.",
+    "intro": "Textes sur l'immigration (lois, décrets, actes européens) adoptés ou en discussion avancée, et ce qu'ils sont devenus, par pays et au niveau de l'Union européenne.",
     "status": {
       "promulguee": "Promulguée",
       "en_discussion": "En discussion",
+      "rejetee": "Rejetée",
       "invalidee": "Invalidée par la justice",
       "abrogee": "Abrogée",
       "caduque": "Caduque"

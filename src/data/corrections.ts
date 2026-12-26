@@ -23,6 +23,451 @@ export interface Correction {
 
 export const corrections: Correction[] = [
   {
+    id: '2026-12-25-one-nation-senat',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/partis/one-nation',
+    summary: {
+      fr: "One Nation au Sénat australien : le parti a gagné 3 sièges en 2025 et 1 en 2022. La fiche présentait comme « obtenus » à ces scrutins les totaux du groupe (4 et 2), alors que seuls 40 des 76 sièges étaient renouvelés. Les élections partielles et les renouvellements partiels indiquent maintenant le nombre de sièges à pourvoir.",
+      en: "One Nation in the Australian Senate: the party won 3 seats in 2025 and 1 in 2022. The entry presented the group's totals (4 and 2) as seats \"won\" at those elections, although only 40 of the 76 seats were up for election. By-elections and partial renewals now show the number of seats up for election.",
+    },
+    source: {
+      name: "Wikipedia — 2025 Australian Senate election",
+      url: 'https://en.wikipedia.org/wiki/2025_Australian_Senate_election',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-presentations-partis',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/partis',
+    summary: {
+      fr: "Présentations des partis, relues une par une. Le Vlaams Blok n'a pas été dissous par la justice : il s'est dissous lui-même en novembre 2004, après la condamnation de trois associations qui lui étaient liées. Santiago Abascal préside Vox depuis septembre 2014, et non depuis sa création. Pauline Hanson n'a pas été députée libérale et n'a pas dirigé One Nation sans interruption. Inger Støjberg a quitté Venstre et n'en a pas été exclue. Le Dansk Folkeparti a soutenu des gouvernements sans jamais y participer. Diana Șoșoacă n'a pas fondé S.O.S. România : elle l'a rejoint en 2022. Les Spartiates ont été fondés en 2017, et non en 2023. Kyriakos Velopoulos a été député du LAOS, et non de Nouvelle Démocratie. Chega a été troisième force avant d'être deuxième, jamais quatrième. La Konfederacja est enregistrée depuis 2019, et non 2023. L'actuelle Lega date de 2017 ; la fiche donnait 1989, année de la Lega Nord. La chaîne à l'origine de Sanseitō a été lancée avant la pandémie. Rupert Lowe a été suspendu de Reform UK, et non exclu. Kostadin Kostadinov est historien, et non journaliste.",
+      en: "Party introductions, re-read one by one. Vlaams Blok was not dissolved by the courts: it dissolved itself in November 2004, after three associations linked to it were convicted. Santiago Abascal has led Vox since September 2014, not since its creation. Pauline Hanson was not a Liberal MP and has not led One Nation without interruption. Inger Støjberg left Venstre and was not expelled from it. Dansk Folkeparti supported governments without ever taking part in them. Diana Șoșoacă did not found S.O.S. România: she joined it in 2022. The Spartans were founded in 2017, not 2023. Kyriakos Velopoulos was an MP for LAOS, not New Democracy. Chega was third force before becoming second, never fourth. Konfederacja has been registered since 2019, not 2023. Today's Lega dates from 2017; the entry gave 1989, the year of the Lega Nord. The channel behind Sanseitō was launched before the pandemic. Rupert Lowe was suspended from Reform UK, not expelled. Kostadin Kostadinov is a historian, not a journalist.",
+    },
+    source: {
+      name: "Wikipedia — Vlaams Blok",
+      url: 'https://en.wikipedia.org/wiki/Vlaams_Blok',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-statuts-partis',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/partis',
+    summary: {
+      fr: "Situation actuelle de quatre partis. Grzegorz Braun a été exclu de la Konfederacja le 17 janvier 2025, avant l'élection présidentielle polonaise et non après. Diana Șoșoacă a été écartée de la présidentielle roumaine de 2024 par la Cour constitutionnelle ; en 2025, c'est le Bureau électoral central qui a rejeté sa candidature. Ilias Kasidiaris a été condamné pour avoir dirigé une organisation criminelle, et non pour y avoir appartenu. L'UDR a gagné deux législatives partielles sous son nom, en octobre 2025 et février 2026 ; la fiche disait qu'elle n'avait jamais disputé de législatives.",
+      en: "Current situation of four parties. Grzegorz Braun was expelled from Konfederacja on 17 January 2025, before the Polish presidential election and not after it. Diana Șoșoacă was barred from the 2024 Romanian presidential election by the Constitutional Court; in 2025 it was the Central Electoral Bureau that rejected her candidacy. Ilias Kasidiaris was convicted of directing a criminal organisation, not of belonging to one. The UDR has won two legislative by-elections under its own name, in October 2025 and February 2026; the entry said it had never contested a legislative election.",
+    },
+    source: {
+      name: "Wikipedia — Confederation of the Polish Crown",
+      url: 'https://en.wikipedia.org/wiki/Confederation_of_the_Polish_Crown',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-retrait-presentations',
+    date: '2026-12-25',
+    kind: 'retrait',
+    page: '/partis',
+    summary: {
+      fr: "Affirmations retirées des fiches, faute de source précise : SNS « plus ancien parti nationaliste slovaque encore actif » ; ĽSNS « dissous par la justice slovaque en 2024 » ; UDR « charnière entre la droite parlementaire classique et le RN » ; Miðflokkurinn « seul parti islandais de cette envergure » restrictif sur l'immigration ; Mi Hazánk « parti le plus radical » entré au Parlement hongrois depuis 1945 et fondé avec des cadres de la Garde hongroise ; Restore Britain plus nombreux en adhérents « que la plupart des partis établis britanniques » ; reproches de la Konfederacja au PiS sur l'immigration de travail ; politique migratoire danoise parmi « les plus restrictives d'Europe du Nord ».",
+      en: "Statements withdrawn from the entries for lack of a precise source: SNS \"the oldest Slovak nationalist party still active\"; ĽSNS \"dissolved by the Slovak courts in 2024\"; UDR \"the hinge between the traditional parliamentary right and the RN\"; Miðflokkurinn \"the only Icelandic party of this size\" restrictive on immigration; Mi Hazánk \"the most radical party\" to enter the Hungarian parliament since 1945, founded with Hungarian Guard officials; Restore Britain with more members \"than most established British parties\"; Konfederacja's criticism of PiS over labour immigration; Danish migration policy among \"the most restrictive in northern Europe\".",
+    },
+  },
+  {
+    id: '2026-12-25-implantation-locale',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/partis',
+    summary: {
+      fr: "Implantation locale des partis, relue fiche par fiche. Vlaams Belang : le parti a un bourgmestre, à Ninove, depuis les élections d'octobre 2024 ; la fiche disait qu'il n'en avait aucun. Chega a gagné trois mairies en octobre 2025, et non aucune. Le FPÖ dirige la Styrie depuis décembre 2024 ; la fiche disait qu'il ne présidait aucun Land. Fratelli d'Italia est premier parti dans 8 régions sur 21, et non dans la majorité. L'UDC n'est pas le premier parti de la plupart des gouvernements cantonaux : elle y a moins d'un cinquième des sièges. Rassemblement National : 74 mairies avec l'UDR, contre 22 pour le RN avant le scrutin de mars 2026 ; la fiche donnait 62 et 17. Les fiches de Sverigedemokraterna, de Perussuomalaiset et de One Nation dataient d'avant leurs dernières élections locales ou régionales.",
+      en: "Local presence of the parties, re-read entry by entry. Vlaams Belang: the party has had a mayor, in Ninove, since the October 2024 elections; the entry said it had none. Chega won three town halls in October 2025, not none. The FPÖ has led Styria since December 2024; the entry said it headed no state. Fratelli d'Italia is the first party in 8 of 21 regions, not in most of them. The UDC is not the first party in most cantonal governments: it holds less than a fifth of their seats. Rassemblement National: 74 town halls with the UDR, against 22 for the RN before the March 2026 vote; the entry gave 62 and 17. The entries for Sverigedemokraterna, Perussuomalaiset and One Nation predated their latest local or state elections.",
+    },
+    source: {
+      name: "Wikipedia — 2024 Belgian local elections",
+      url: 'https://en.wikipedia.org/wiki/2024_Belgian_local_elections',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-chiffres-precises',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/partis',
+    summary: {
+      fr: "Trois chiffres précisés dans les fiches. BSW : aux élections fédérales de 2025, le parti a manqué le seuil de 5 % de 0,02 point (4,981 %), et non de 0,03. AUR et S.O.S. România : 134 sièges étaient pourvus au Sénat roumain en 2024, et non 136. AfD : ses 15 eurodéputés siègent tous au groupe Europe des nations souveraines ; la fiche en comptait 14.",
+      en: "Three figures made exact in the profiles. BSW: at the 2025 federal election, the party missed the 5% threshold by 0.02 points (4.981%), not 0.03. AUR and S.O.S. România: 134 seats were filled in the Romanian Senate in 2024, not 136. AfD: its 15 MEPs all sit in the Europe of Sovereign Nations group; the profile counted 14.",
+    },
+    source: {
+      name: "Die Bundeswahlleiterin — résultat définitif Bundestagswahl 2025",
+      url: 'https://www.bundeswahlleiterin.de/info/presse/mitteilungen/bundestagswahl-2025/29_25_endgueltiges-ergebnis.html',
+      accessedOn: '2026-12-23',
+    },
+  },
+  {
+    id: '2026-12-25-retrait-complement',
+    date: '2026-12-25',
+    kind: 'retrait',
+    page: '/partis',
+    summary: {
+      fr: "Autres affirmations retirées des fiches et de la page des élections, faute de source précise : le Rassemblement National « encore rare dans les grandes villes » ; aux élections locales anglaises de 2026, Labour « pour la première fois troisième » ; Hrvatski suverenisti « plus radical encore » que Domovinski pokret, et ce dernier « peu implanté dans les autres grandes villes croates » ; Fidesz, maillage local « le plus dense du pays en zone rurale » ; Sverigedemokraterna sans présidence « d'aucune grande municipalité » ; Perussuomalaiset « premier ou deuxième parti dans de nombreuses communes » en 2021 ; Futuro Nazionale parmi « les mieux dotés en militants » ; BSW « meilleur score jamais obtenu par un nouveau parti allemand sans siège », et son projet de groupe européen en 2024 ; JA21 porté par le ralliement d'une ancienne secrétaire d'État issue du PVV ; EKRE « seule véritable opposition » ; l'exclusion des Spartiates des européennes de 2024 « soutenue par l'ensemble des grands partis grecs » ; Nye Borgerlige sans siège à l'élection danoise de mars 2026, et l'appel de Pernille Vermund à dissoudre ce parti ; Grzegorz Braun refusé par les trois groupes de droite du Parlement européen ; Republika « en progression constante dans les sondages » ; l'UDC « en permanence au Conseil fédéral depuis 1929 ».",
+      en: "Other statements withdrawn from the profiles and the elections page for lack of a precise source: the Rassemblement National \"still rare in the large cities\"; Labour \"third for the first time\" at the 2026 English local elections; Hrvatski suverenisti \"even more radical\" than Domovinski pokret, and the latter \"with little presence in the other large Croatian cities\"; Fidesz's local network \"the densest in the country in rural areas\"; Sverigedemokraterna without the leadership \"of any large municipality\"; Perussuomalaiset \"first or second party in many municipalities\" in 2021; Futuro Nazionale among \"the best endowed with activists\"; BSW \"best score ever by a new German party without a seat\", and its plan for a European group in 2024; JA21 carried by the arrival of a former state secretary from the PVV; EKRE \"the only real opposition\"; the exclusion of the Spartans from the 2024 European election \"backed by all the major Greek parties\"; Nye Borgerlige without a seat at the Danish election of March 2026, and Pernille Vermund's call to dissolve that party; Grzegorz Braun turned down by the three right-wing groups of the European Parliament; Republika \"rising steadily in the polls\"; the SVP \"permanently in the Federal Council since 1929\".",
+    },
+  },
+  {
+    id: '2026-12-25-retrait-implantation',
+    date: '2026-12-25',
+    kind: 'retrait',
+    page: '/partis',
+    summary: {
+      fr: "Sections « implantation locale » de NZ First et d'Elliniki Lisi retirées : elles ne citaient que la page d'accueil d'un journal et aucune source précise n'a été trouvée. Pour la même raison, les fiches ne disent plus que le Rassemblement National a atteint en 2026 la « plus forte implantation locale de l'histoire du parti », ni que l'UDR a conclu avec lui « des accords de désistement réciproque ».",
+      en: "\"Local presence\" sections of NZ First and Elliniki Lisi withdrawn: they cited only a newspaper's home page and no precise source was found. For the same reason, the entries no longer say that in 2026 the Rassemblement National reached \"the strongest local presence in the party's history\", or that the UDR had concluded \"mutual withdrawal agreements\" with it.",
+    },
+  },
+  {
+    id: '2026-12-25-resultats-page-elections',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/elections',
+    summary: {
+      fr: "Page des élections : résultats relus un par un. Portugal (18 mai 2025) : Chega a obtenu 60 sièges et non 58, l'Alliance démocratique 91 et non 89, et le score de Chega n'a pas doublé (18,1 %, puis 22,8 %). Slovénie (22 mars 2026) : 28,66 % pour Svoboda et 27,88 % pour le SDS, et non 28,55 % et 28,21 %. Allemagne (2025) : 28,5 % pour la CDU/CSU, et non 28,6 %. Australie (2025) : One Nation a un siège de plus au Sénat dans deux États, et non dans trois : celui du Queensland lui appartenait déjà. Écosse (2026) : 15,8 % et 16,6 % pour Reform UK, et non « 18-19 % ». Municipales françaises de 2026 : 74 mairies pour le RN et l'UDR réunis, contre 22 pour le RN avant le scrutin ; la page donnait 62 et 17 pour le RN seul. Municipales néerlandaises de 2026 : le nombre d'électeurs du Forum voor Democratie a été multiplié par cinq, et non par quatre.",
+      en: "Elections page: results re-read one by one. Portugal (18 May 2025): Chega won 60 seats, not 58, the Democratic Alliance 91, not 89, and Chega's share did not double (18.1%, then 22.8%). Slovenia (22 March 2026): 28.66% for Svoboda and 27.88% for the SDS, not 28.55% and 28.21%. Germany (2025): 28.5% for the CDU/CSU, not 28.6%. Australia (2025): One Nation gained a Senate seat in two states, not three: it already held the one in Queensland. Scotland (2026): 15.8% and 16.6% for Reform UK, not \"18-19%\". French municipal elections of 2026: 74 town halls for the RN and the UDR together, against 22 for the RN before the vote; the page gave 62 and 17 for the RN alone. Dutch municipal elections of 2026: the number of Forum voor Democratie voters grew fivefold, not fourfold.",
+    },
+    source: {
+      name: "Wikipedia — 2025 Portuguese legislative election",
+      url: 'https://en.wikipedia.org/wiki/2025_Portuguese_legislative_election',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-resultats-fiches',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/partis',
+    summary: {
+      fr: "Résultats électoraux des fiches, relus un par un. PVV (2025) : 16,66 % des voix, et non 15,3 %. Rassemblement National (2024) : 125 élus et 32,05 % des voix au second tour ; la fiche associait 126 sièges à un score de 37,1 %, qui compte aussi ses alliés. Reform UK (Écosse, 2026) : 16,6 % des voix de liste, et non 18,5 %. Fidesz (2026) : le parti recule en voix, de 54,13 % à 38,61 %, alors que la fiche disait qu'il progressait. PiS (Sénat, 2023) : recul de 48 à 34 sièges, et non de 46. Konfederacja (2019) : c'étaient les premières législatives de la coalition, qui n'avait donc pas « gagné 8 sièges ». Chega (2024) : le parti était déjà la troisième force du Parlement depuis 2022. Niki (2023) : entrée au Parlement quatre ans après sa fondation, et non un an. ELAM (2026) : ce n'était pas la plus forte progression du scrutin, car deux partis créés depuis 2021 ont obtenu quatre sièges chacun. SDS (2026) : 27,88 %, et non 28,21 %.",
+      en: "Election results on the party entries, re-read one by one. PVV (2025): 16.66% of the vote, not 15.3%. Rassemblement National (2024): 125 members elected and 32.05% of the second-round vote; the entry paired 126 seats with a share of 37.1%, which also counts its allies. Reform UK (Scotland, 2026): 16.6% of the list vote, not 18.5%. Fidesz (2026): the party lost votes, from 54.13% to 38.61%, whereas the entry said it had gained. PiS (Senate, 2023): down from 48 to 34 seats, not from 46. Konfederacja (2019): it was the coalition's first parliamentary election, so it had not \"gained 8 seats\". Chega (2024): the party had already been the third force in parliament since 2022. Niki (2023): entered parliament four years after its founding, not one. ELAM (2026): this was not the largest gain of the election, as two parties created since 2021 won four seats each. SDS (2026): 27.88%, not 28.21%.",
+    },
+    source: {
+      name: "Kiesraad — Verkiezingsuitslagen, Tweede Kamer 29 oktober 2025",
+      url: 'https://www.verkiezingsuitslagen.nl/verkiezingen/detail/TK20251029',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-retrait-elections',
+    date: '2026-12-25',
+    kind: 'retrait',
+    page: '/elections',
+    summary: {
+      fr: "Affirmations retirées de la page des élections, faute de source : aux élections locales britanniques de 2026, « la plus forte progression jamais enregistrée par un parti hors des deux principaux » (Reform UK) et le gain de 441 sièges des Verts, que la source cite aussi à 411 ; aux municipales néerlandaises de 2026, les « 104 communes » du Forum voor Democratie et son absence de tout exécutif municipal ; aux municipales françaises de 2026, Nice comme « seule ville de plus de 200 000 habitants gagnée par l'extrême droite ».",
+      en: "Statements withdrawn from the elections page for lack of a source: for the 2026 United Kingdom local elections, \"the largest gain ever recorded by a party outside the main two\" (Reform UK) and the Greens' gain of 441 seats, which the source also gives as 411; for the 2026 Dutch municipal elections, Forum voor Democratie's \"104 municipalities\" and its absence from every municipal executive; for the 2026 French municipal elections, Nice as \"the only city of more than 200,000 inhabitants won by the far right\".",
+    },
+    source: {
+      name: "Wikipedia — 2026 United Kingdom local elections",
+      url: 'https://en.wikipedia.org/wiki/2026_United_Kingdom_local_elections',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-berlin-2026',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/elections',
+    summary: {
+      fr: "Élections de Berlin (20 septembre 2026) : la page des élections et les fiches de l'AfD et du BSW donnaient des chiffres provisoires pour définitifs. Le Parlement élu compte 153 sièges, et non 158 ; Die Linke en a obtenu 45, et non 47, la CDU 33, et non 34. La participation (74,2 %) n'était pas la plus élevée depuis 1990 : celle de 2021 l'avait dépassée.",
+      en: "Berlin election (20 September 2026): the elections page and the AfD and BSW entries gave provisional figures as final. The elected parliament has 153 seats, not 158; Die Linke won 45, not 47, and the CDU 33, not 34. Turnout (74.2%) was not the highest since 1990: it was higher in 2021.",
+    },
+    source: {
+      name: "Abgeordnetenhaus Berlin — Fraktionen",
+      url: 'https://www.parlament-berlin.de/das-parlament/fraktionen',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-vox-andalousie',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/partis/vox',
+    summary: {
+      fr: "Vox : la fiche oubliait l'Andalousie parmi les régions où le parti gouverne avec le PP. La coalition y est en fonction depuis le 9 juillet 2026. Sur la page des élections, le scrutin d'Aragon était présenté comme le premier des quatre votes régionaux espagnols de 2025-2026 ; l'Estrémadure avait voté avant lui, le 21 décembre 2025.",
+      en: "Vox: the entry left Andalusia out of the regions where the party governs with the PP. The coalition there has been in office since 9 July 2026. On the elections page, the Aragon vote was described as the first of Spain's four regional elections of 2025-2026; Extremadura had voted before it, on 21 December 2025.",
+    },
+    source: {
+      name: "Wikipedia — Third government of Juanma Moreno",
+      url: 'https://en.wikipedia.org/wiki/Third_government_of_Juanma_Moreno',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-asielnoodmaatregelenwet',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/legislation',
+    summary: {
+      fr: "Loi d'urgence néerlandaise sur l'asile (Asielnoodmaatregelenwet) : la page la donnait « en discussion » et jamais votée. Déposée le 7 mars 2025, et non le 25 octobre 2024, elle a été adoptée par la Tweede Kamer le 3 juillet 2025, puis rejetée par le Sénat le 21 avril 2026.",
+      en: "Dutch emergency asylum law (Asielnoodmaatregelenwet): the page listed it as \"under discussion\" and never voted on. Tabled on 7 March 2025, not 25 October 2024, it was passed by the Tweede Kamer on 3 July 2025, then rejected by the Senate on 21 April 2026.",
+    },
+    source: {
+      name: "Eerste Kamer — Asielnoodmaatregelenwet (36.704)",
+      url: 'https://www.eerstekamer.nl/wetsvoorstel/36704_asielnoodmaatregelenwet',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-parlement-europeen',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/partis',
+    summary: {
+      fr: "Parlement européen : le nombre, le groupe ou le nom des eurodéputés étaient faux ou dépassés sur plusieurs fiches. Sont corrigés, d'après la liste officielle des députés en exercice : Rassemblement National (29 et non 30), AUR (3 et non 6), BSW (4 et non 5), Republika (2 et non 1) et Domovinski pokret (aucun et non 1) ; le groupe du SPD tchèque (Europe des nations souveraines) et la situation de l'ADR (non-inscrit) ; le nom de l'élue de Mi Hazánk (Zsuzsanna Borvendég et non László Toroczkai). Trois notes étaient fausses : le PiS n'est pas la première délégation du groupe ECR, Fratelli d'Italia y comptant plus d'élus ; le SNS n'a pas perdu de siège en 2024, n'en ayant obtenu aucun en 2019 ; le FVD a recueilli 2,49 % des voix en 2024, et non 1,9 %.",
+      en: "European Parliament: the number, group or name of MEPs was wrong or outdated in several entries. Corrected, from the official list of sitting members: Rassemblement National (29, not 30), AUR (3, not 6), BSW (4, not 5), Republika (2, not 1) and Domovinski pokret (none, not 1); the group of the Czech SPD (Europe of Sovereign Nations) and the position of the ADR (non-attached); the name of Mi Hazánk's MEP (Zsuzsanna Borvendég, not László Toroczkai). Three notes were wrong: PiS is not the largest delegation in the ECR group, where Fratelli d'Italia has more members; the SNS did not lose a seat in 2024, having won none in 2019; the FVD won 2.49% of the vote in 2024, not 1.9%.",
+    },
+    source: {
+      name: "Parlement européen, données ouvertes — députés en exercice",
+      url: 'https://data.europarl.europa.eu/api/v2/meps/show-current',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-domovinski-pokret-opposition',
+    date: '2026-12-25',
+    kind: 'reclassement',
+    page: '/partis/domovinski-pokret',
+    summary: {
+      fr: "Domovinski pokret : le parti passe de « au pouvoir » à « dans l'opposition ». Son président, Ivan Penava, a annoncé le 16 décembre 2026 sa sortie du gouvernement croate.",
+      en: "Domovinski pokret: the party moves from \"in power\" to \"in opposition\". On 16 December 2026 its leader, Ivan Penava, announced its withdrawal from the Croatian government.",
+    },
+    source: {
+      name: "Index.hr — Penava: Izlazimo iz vlade",
+      url: 'https://www.index.hr/clanak.aspx?id=2869525',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-spartiates',
+    date: '2026-12-25',
+    kind: 'reclassement',
+    page: '/partis/spartiates',
+    summary: {
+      fr: "Spartiates : le parti passe de « dans l'opposition » à « sans élu au parlement national ». La fiche lui attribuait encore douze députés, alors que la Cour suprême spéciale a annulé l'élection de trois d'entre eux le 10 juin 2025 et que le groupe a été dissous deux jours plus tard.",
+      en: "Spartiates: the party moves from \"in opposition\" to \"no seat in the national parliament\". The entry still credited it with twelve deputies, although the Special Supreme Court annulled the election of three of them on 10 June 2025 and the group was dissolved two days later.",
+    },
+    source: {
+      name: "Proto Thema — The Electoral Court decides for the Spartans: three MPs lose their seats, including Stigas",
+      url: 'https://en.protothema.gr/2025/06/10/the-electoral-court-decides-for-the-spartans-three-mps-lose-their-seats-including-stigas/',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-republika-sans-elu',
+    date: '2026-12-25',
+    kind: 'reclassement',
+    page: '/partis/republika-sk',
+    summary: {
+      fr: "Republika : le parti passe de « dans l'opposition » à « sans élu au parlement national ». Il a obtenu 4,75 % des voix en septembre 2023, sous le seuil de 5 % nécessaire pour entrer au Conseil national slovaque.",
+      en: "Republika: the party moves from \"in opposition\" to \"no seat in the national parliament\". It won 4.75% of the vote in September 2023, below the 5% threshold needed to enter the Slovak National Council.",
+    },
+    source: {
+      name: "Wikipedia — Republic Movement (Slovakia)",
+      url: 'https://en.wikipedia.org/wiki/Republic_Movement_(Slovakia)',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-bsw-sans-elu',
+    date: '2026-12-25',
+    kind: 'reclassement',
+    page: '/partis/bsw',
+    summary: {
+      fr: "BSW : le parti passe de « dans l'opposition » à « sans élu au parlement national », puisqu'il n'a aucun siège au Bundestag. La fiche indiquait aussi qu'il n'avait participé à aucun gouvernement : il a gouverné le Brandebourg avec le SPD jusqu'en janvier 2026 et la Thuringe avec la CDU et le SPD jusqu'en septembre 2026. L'écart au seuil de 5 % en 2025 était de 0,02 point, et non de 0,03. Le nom est mis à jour : le parti s'appelle Bündnis Soziale Gerechtigkeit und Wirtschaftliche Vernunft depuis le 1er octobre 2026.",
+      en: "BSW: the party moves from \"in opposition\" to \"no seat in the national parliament\", since it has no seat in the Bundestag. The entry also said that it had taken part in no government: it governed Brandenburg with the SPD until January 2026 and Thuringia with the CDU and SPD until September 2026. It missed the 5% threshold in 2025 by 0.02 points, not 0.03. The name has been updated: the party has been called Bündnis Soziale Gerechtigkeit und Wirtschaftliche Vernunft since 1 October 2026.",
+    },
+    source: {
+      name: "Wikipedia — BSW (political party)",
+      url: 'https://en.wikipedia.org/wiki/BSW_(political_party)',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-sieges-actuels',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/partis',
+    summary: {
+      fr: "Sièges actuels : plusieurs fiches donnaient pour actuel un nombre de députés dépassé. Sont corrigés : Rassemblement National (120 et non 126), PVV (19 et non 26, ce qui n'en fait plus le premier groupe d'opposition), PiS (147 et non 194), NIKI (8 et non 10), Elliniki Lisi (11 et non 12), Perussuomalaiset (45 et non 46), EKRE (9 et non « environ 10 »), Hrvatski suverenisti (1 et non 2) et One Nation, dont la fiche omettait le député Barnaby Joyce, venu des Nationals en décembre 2025. Les fiches indiquent désormais les sièges actuels, datés et sourcés, à côté des sièges gagnés au dernier scrutin.",
+      en: "Current seats: several entries gave an outdated number of deputies as current. Corrected: Rassemblement National (120, not 126), PVV (19, not 26, so it is no longer the largest opposition group), PiS (147, not 194), NIKI (8, not 10), Elliniki Lisi (11, not 12), Perussuomalaiset (45, not 46), EKRE (9, not \"about 10\"), Hrvatski suverenisti (1, not 2) and One Nation, whose entry left out Barnaby Joyce, a member who came from the Nationals in December 2025. The entries now give current seats, dated and sourced, beside the seats won at the last election.",
+    },
+  },
+  {
+    id: '2026-12-25-vukovar',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/partis/domovinski-pokret',
+    summary: {
+      fr: "Vukovar : les fiches de Domovinski pokret et de Hrvatski suverenisti indiquaient qu'Ivan Penava, maire depuis 2013, y avait été battu de 184 voix en mai 2025. Le candidat battu, le 1er juin 2025, était Domagoj Bilić ; Ivan Penava, maire depuis 2014, ne se représentait pas. La fiche de Hrvatski suverenisti ne mentionne plus de coalition à Split, dont la source citée ne parlait pas.",
+      en: "Vukovar: the entries for Domovinski pokret and Hrvatski suverenisti said that Ivan Penava, mayor since 2013, had been beaten there by 184 votes in May 2025. The candidate beaten, on 1 June 2025, was Domagoj Bilić; Ivan Penava, mayor since 2014, was not standing again. The Hrvatski suverenisti entry no longer mentions a coalition in Split, about which the cited source said nothing.",
+    },
+    source: {
+      name: "HRT — Vukovar: Pobijedio Marijan Pavliček, DP izgubio glavnu utvrdu",
+      url: 'https://vijesti.hrt.hr/hrvatska/domovinski-pokret-izgubio-vukovar-pobijedio-suverenist-m-pavlicek-12184051',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-rn-appel',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/partis/rassemblement-national',
+    summary: {
+      fr: "Rassemblement National : la fiche indiquait que l'éligibilité de Marine Le Pen dépendait encore d'une procédure en appel. La cour d'appel de Paris a rendu son arrêt le 7 juillet 2026 : condamnée, elle a déjà purgé la part ferme de son inéligibilité (15 mois) et peut se présenter à l'élection présidentielle de 2027.",
+      en: "Rassemblement National: the entry said that Marine Le Pen's eligibility still depended on appeal proceedings. The Paris Court of Appeal delivered its ruling on 7 July 2026: convicted, she has already served the non-suspended part of her ban from standing (15 months) and can run in the 2027 presidential election.",
+    },
+    source: {
+      name: "LCP — Marine Le Pen condamnée par la justice, mais éligible : comment la cour d'appel de Paris a motivé sa décision",
+      url: 'https://lcp.fr/actualites/marine-le-pen-condamnee-par-la-justice-mais-eligible-comment-la-cour-d-appel-de-paris-a',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-danmarksdemokraterne-rang',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/partis/danmarksdemokraterne',
+    summary: {
+      fr: "Danmarksdemokraterne : la fiche présentait le parti comme la « troisième force politique du Folketing » après les élections de 2022. Avec 14 sièges, il était arrivé cinquième.",
+      en: "Danmarksdemokraterne: the entry described the party as the \"third political force in the Folketing\" after the 2022 election. With 14 seats, it had come fifth.",
+    },
+    source: {
+      name: "Wikipédia — Folketingsvalget 2022",
+      url: 'https://da.wikipedia.org/wiki/Folketingsvalget_2022',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-sns-danko',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/partis/sns',
+    summary: {
+      fr: "SNS : la fiche indiquait que le président du parti, Andrej Danko, était ministre du gouvernement Fico. Il est vice-président du Conseil national slovaque depuis le 25 octobre 2023.",
+      en: "SNS: the entry said that the party's leader, Andrej Danko, was a minister in the Fico government. He has been a deputy speaker of the Slovak National Council since 25 October 2023.",
+    },
+    source: {
+      name: "Wikipedia — National Council (Slovakia)",
+      url: 'https://en.wikipedia.org/wiki/National_Council_(Slovakia)',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-ekre-coalition',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/partis/ekre',
+    summary: {
+      fr: "EKRE : la fiche plaçait encore les sociaux-démocrates (SDE) dans la coalition au pouvoir en Estonie. Ils en sont sortis en mars 2025 ; le gouvernement de Kristen Michal réunit depuis le Parti de la réforme et Eesti 200.",
+      en: "EKRE: the entry still placed the Social Democrats (SDE) in Estonia's ruling coalition. They left it in March 2025; Kristen Michal's government has since been made up of the Reform Party and Eesti 200.",
+    },
+    source: {
+      name: "OSW — Estonia: Michal's new centre-right government",
+      url: 'https://www.osw.waw.pl/en/publikacje/analyses/2025-03-26/estonia-michals-new-centre-right-government',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-fpo-coalition',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/partis/fpo',
+    summary: {
+      fr: "FPÖ : la fiche présentait le gouvernement Stocker comme la « première coalition tripartite » d'Autriche. C'est la première depuis 1949, non la première de l'histoire du pays.",
+      en: "FPÖ: the entry described the Stocker government as Austria's \"first three-party coalition\". It is the first since 1949, not the first in the country's history.",
+    },
+    source: {
+      name: "Wikipedia — Stocker government",
+      url: 'https://en.wikipedia.org/wiki/Stocker_government',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-lega-salvini',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/partis/lega',
+    summary: {
+      fr: "Lega : la fiche présentait Matteo Salvini comme président du parti. Il en est le secrétaire fédéral, comme il l'était de la Lega Nord depuis décembre 2013.",
+      en: "Lega: the entry described Matteo Salvini as the party's president. He is its federal secretary, as he had been of the Lega Nord since December 2013.",
+    },
+    source: {
+      name: "Wikipedia — Matteo Salvini",
+      url: 'https://en.wikipedia.org/wiki/Matteo_Salvini',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-reform-uk-farage',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/partis/reform-uk',
+    summary: {
+      fr: "Reform UK : la fiche faisait débuter la direction de Nigel Farage en septembre 2024. Il dirige le parti depuis le 3 juin 2024.",
+      en: "Reform UK: the entry dated Nigel Farage's leadership from September 2024. He has led the party since 3 June 2024.",
+    },
+    source: {
+      name: "Wikipedia — Nigel Farage",
+      url: 'https://en.wikipedia.org/wiki/Nigel_Farage',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-futuro-nazionale-elus',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/partis/futuro-nazionale',
+    summary: {
+      fr: "Futuro Nazionale : la fiche indiquait que tous ses parlementaires avaient été élus sous l'étiquette de la Lega. C'est le cas de la plupart de ses députés, mais pas de tous : Emanuele Pozzolo, le premier à l'avoir rejoint, venait de Fratelli d'Italia. Elle écrivait aussi que Roberto Vannacci avait été expulsé du groupe Patriotes pour l'Europe : il l'a quitté le 3 février 2026, en même temps que la Lega.",
+      en: "Futuro Nazionale: the entry said that all its parliamentarians had been elected under the Lega's label. That is true of most of its deputies, but not all: Emanuele Pozzolo, the first to join it, came from Fratelli d'Italia. It also said that Roberto Vannacci had been expelled from the Patriots for Europe group: he left it on 3 February 2026, at the same time as the Lega.",
+    },
+    source: {
+      name: "Wikipédia — Futuro Nazionale",
+      url: 'https://it.wikipedia.org/wiki/Futuro_Nazionale',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-konfederacja-tusk',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/partis/konfederacja',
+    summary: {
+      fr: "Konfederacja : la fiche faisait débuter le gouvernement de Donald Tusk en octobre 2023, date des élections. Il est en fonction depuis le 13 décembre 2023.",
+      en: "Konfederacja: the entry dated Donald Tusk's government from October 2023, the month of the election. It has been in office since 13 December 2023.",
+    },
+    source: {
+      name: "Wikipédia — Trzeci rząd Donalda Tuska",
+      url: 'https://pl.wikipedia.org/wiki/Trzeci_rz%C4%85d_Donalda_Tuska',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
+    id: '2026-12-25-midflokkurinn-reykjavik',
+    date: '2026-12-25',
+    kind: 'correction',
+    page: '/partis/midflokkurinn',
+    summary: {
+      fr: "Miðflokkurinn : la fiche et la page des élections présentaient le scrutin de mai 2026 à Reykjavik comme la première entrée du parti au conseil municipal. Il y avait déjà obtenu un siège en 2018.",
+      en: "Miðflokkurinn: the entry and the elections page described the May 2026 election in Reykjavik as the party's first entry onto the city council. It had already won a seat there in 2018.",
+    },
+    source: {
+      name: "Wikipedia — Reykjavík City Council",
+      url: 'https://en.wikipedia.org/wiki/Reykjav%C3%ADk_City_Council',
+      accessedOn: '2026-12-25',
+    },
+  },
+  {
     id: '2026-12-23-vox-gouvernements-regionaux',
     date: '2026-12-23',
     kind: 'correction',
@@ -248,7 +693,7 @@ export const corrections: Correction[] = [
     kind: 'correction',
     page: '/partis/perussuomalaiset',
     summary: {
-      fr: "Vrais Finlandais : 1 eurodéputé élu en 2024, et non 2. Lega : 7 eurodéputés aujourd'hui, et non 8, Roberto Vannacci siégeant depuis 2026 avec Futuro Nazionale au groupe ENS.",
+      fr: "Vrais Finlandais : 1 eurodéputé élu en 2024, et non 2. Lega : 7 eurodéputés aujourd'hui, et non 8, Roberto Vannacci siégeant depuis 2026 avec Futuro Nazionale au groupe ESN.",
       en: "Finns Party: 1 MEP elected in 2024, not 2. Lega: 7 MEPs today, not 8, as Roberto Vannacci has sat with Futuro Nazionale in the ESN group since 2026.",
     },
     source: {

@@ -49,7 +49,7 @@
     "sourcesCaption": "Fig. 3 — Each source shows the date it was checked and a link to its archived copy; {count, plural, one {# is} other {# are}} still marked \"not verified\".",
     "readTitle": "Reading a profile",
     "axis1": "Axis 1 — intention",
-    "axis1Text": "Thin rule for reduction, heavy rule for remigration: one neutral tint, told apart by shape and label.",
+    "axis1Text": "Thin rule and ochre marker for reduction, heavy rule and plum marker for remigration; the written label alone is enough to tell them apart.",
     "axis2": "Axis 2 — action status",
     "axis2Text": "Dotted rule for a programme, double rule for an adopted text or a measure in force, struck through when the measure has been repealed."
   },
@@ -59,6 +59,7 @@
     "filterAll": "All",
     "source": "Source",
     "classificationSource": "Classification source",
+    "descriptionSource": "Introduction source",
     "officialSite": "Official website",
     "socialAccounts": "Official accounts",
     "verifiedOn": "checked on {date}",
@@ -115,12 +116,17 @@
       "regional": "Regional level",
       "local": "Local level"
     },
-    "nowCaption": "Seats won at the latest election to each assembly; the tick under each disc marks half of the seats. Earlier elections under “Election results”.",
+    "nowCaption": "Seats held on the date shown or, failing that, seats won at the latest election to each assembly; the tick under each disc marks half of the seats. Earlier elections under “Election results”.",
     "mepsOfTotalShare": "{count, plural, one {# MEP} other {# MEPs}} of the country's {total} ({share})",
     "regionalCouncillorsTitle": "Regional councils",
     "regionalCouncillors": "{count, plural, one {# regional councillor} other {# regional councillors}}",
     "mayorsTitle": "Mayors",
     "heldOn": "Election of <date></date>",
+    "asOf": "as of <date></date>",
+    "wonOn": "{seats, plural, one {# seat won} other {# seats won}} in the election of <date></date>",
+    "wonAtByElection": "{seats, plural, one {# seat won} other {# seats won}} at the by-election of <date></date>",
+    "votesInSeat": "{pct} of the vote in the constituency",
+    "seatsAtStake": "{count} seats up for election",
     "breadcrumb": "Breadcrumb",
     "filterCountries": "Filter by country",
     "filterBadges": "Filter by classification",
@@ -167,11 +173,12 @@
         "official": "Official sources",
         "dataset": "Datasets and academic work",
         "wikipedia": "Wikipedia",
-        "press": "Press",
+        "press": "Press and other websites",
         "party": "Party documents and accounts"
       },
       "kindLine": "{label}: {count} ({percent})",
-      "dates": "Each source shows the date it was checked and a link to its archived copy in the Wayback Machine. Links are checked and archived every week. A source that could not be verified is marked as such on the page, with the reason: {count, plural, one {# source} other {# sources}} today."
+      "dates": "Each source shows the date it was checked and a link to its archived copy in the Wayback Machine. Links are checked and archived every week. A source that could not be verified is marked as such on the page, with the reason: {count, plural, one {# source} other {# sources}} today.",
+      "seats": "At the top of a profile, the seats a party has in its national parliament are those it holds on the date shown, read on the assembly's own website or, when that site cannot be read automatically, on Wikipedia or in the press. The seats won at the last election are given underneath. Every week, a check tells the publisher which profiles have not had their status, seats or MEPs reviewed for three months."
     },
     "corrections": {
       "title": "Corrections policy",
@@ -240,10 +247,11 @@
   },
   "legislation": {
     "title": "Legislative tracker",
-    "intro": "Immigration legislation (laws, decrees, EU acts) adopted or under advanced discussion, by country and at EU level.",
+    "intro": "Immigration legislation (laws, decrees, EU acts) adopted or under advanced discussion, and what became of it, by country and at EU level.",
     "status": {
       "promulguee": "Enacted",
       "en_discussion": "Under discussion",
+      "rejetee": "Rejected",
       "invalidee": "Struck down by the courts",
       "abrogee": "Repealed",
       "caduque": "Lapsed"

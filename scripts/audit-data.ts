@@ -20,6 +20,7 @@ import { SCOPE, countryName } from '../src/lib/scope';
 import { englishPairs, hasEnglish, sourceNamePairs, translatable } from '../src/data/i18n';
 import { allSources } from '../src/lib/sourceStats';
 import { usedFlagCodes } from '../src/lib/flags';
+import { REVIEW_AFTER_DAYS, dueForReview } from '../src/lib/freshness';
 import { missingTiles } from '../src/lib/cartogram';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -92,6 +93,8 @@ function checkSource(where: string, s: Source | undefined, onBare: 'ok' | 'warn'
 // ------------------------------------------------- chamber size cross-checks
 // Two fiches citing the same chamber on the same date must agree on its size.
 const chamberSizes = new Map<string, { total: number; who: string[] }>();
+// Same rule for the seats held today (lot 10), whatever the date they were read.
+const currentSizes = new Map<string, { total: number; who: string }>();
 
 for (const p of parties) {
   const w = `parti ${p.slug}`;
@@ -99,6 +102,7 @@ for (const p of parties) {
     err(w, `année de fondation invraisemblable : ${p.founded}`);
 
   checkSource(`${w} / electoralStatusSource`, p.electoralStatusSource);
+  for (const s of p.electoralStatusMoreSources ?? []) checkSource(`${w} / electoralStatusMoreSources`, s);
   checkSource(`${w} / classificationSource`, p.classificationSource, 'err');
   checkSource(`${w} / intention`, p.intention?.source, 'err');
   checkSource(`${w} / actionStatus`, p.actionStatus?.source, 'warn');
@@ -108,6 +112,8 @@ for (const p of parties) {
   }
   checkSource(`${w} / europeanRepresentation`, p.europeanRepresentation?.source);
   checkSource(`${w} / localImplantation`, p.localImplantation?.source);
+  for (const s of p.localImplantation?.moreSources ?? []) checkSource(`${w} / localImplantation.moreSources`, s);
+  for (const s of p.descriptionSources ?? []) checkSource(`${w} / descriptionSources`, s);
 
   const eu = p.europeanRepresentation;
   if (eu) {
@@ -124,6 +130,9 @@ for (const p of parties) {
     if (r.seats < 0) err(rw, `sièges négatifs : ${r.seats}`);
     if (r.totalSeats <= 0) err(rw, `taille d'assemblée invalide : ${r.totalSeats}`);
     if (r.seats > r.totalSeats) err(rw, `${r.seats} sièges sur une assemblée de ${r.totalSeats}`);
+    if (r.seatsContested != null && (r.seatsContested > r.totalSeats || r.seats > r.seatsContested))
+      err(rw, `${r.seats} sièges gagnés sur ${r.seatsContested} à pourvoir, assemblée de ${r.totalSeats}`);
+    if (/partielle/i.test(r.label) && r.totalSeats > 1 && r.seatsContested == null) err(rw, 'élection partielle sans seatsContested');
     if (r.votePercent != null && (r.votePercent < 0 || r.votePercent > 100))
       err(rw, `pourcentage hors bornes : ${r.votePercent}`);
     checkSource(rw, r.source, 'warn');
@@ -143,6 +152,23 @@ for (const p of parties) {
       } else if (prev) prev.who.push(p.slug);
       else chamberSizes.set(key, { total: r.totalSeats, who: [p.slug] });
     }
+  }
+
+  for (const c of p.currentSeats ?? []) {
+    const cw = `${w} / sièges actuels « ${c.chamber} »`;
+    checkSource(cw, c.source, 'warn');
+    if (c.seats < 0 || c.totalSeats <= 0 || c.seats > c.totalSeats) err(cw, `${c.seats} sièges sur une assemblée de ${c.totalSeats}`);
+    const last = (p.electoralHistory ?? [])
+      .filter((r) => r.chamber === c.chamber)
+      .sort((a, b) => b.date.localeCompare(a.date))[0];
+    if (last && last.totalSeats !== c.totalSeats)
+      err(cw, `assemblée de ${c.totalSeats} sièges, mais ${last.totalSeats} au scrutin du ${last.date}`);
+    if (last && c.source.accessedOn < last.date) err(cw, `relevé le ${c.source.accessedOn}, avant le scrutin du ${last.date}`);
+    const key = `${p.countryCode}|${c.chamber}`;
+    const prev = currentSizes.get(key);
+    if (prev && prev.total !== c.totalSeats)
+      err('cohérence inter-fiches', `« ${c.chamber} » : ${prev.total} sièges selon ${prev.who} mais ${c.totalSeats} selon ${p.slug}`);
+    else if (!prev) currentSizes.set(key, { total: c.totalSeats, who: p.slug });
   }
 }
 
@@ -211,6 +237,7 @@ for (const e of elections) {
   // present the whole chamber as up for election.
   if (e.level === 'partial' && e.seatsContested == null) err(w, 'élection partielle sans seatsContested');
   checkSource(w, e.source, e.status === 'resultat_connu' ? 'warn' : 'ok');
+  for (const s of e.moreSources ?? []) checkSource(`${w} / moreSources`, s);
 }
 
 // Elections and party fiches must agree on the size of the body being elected —
@@ -294,6 +321,7 @@ function checkNeutral(where: string, s: Source | undefined) {
 for (const p of parties) {
   checkNeutral(`parti ${p.slug} / electoralStatusSource`, p.electoralStatusSource);
   for (const r of p.electoralHistory ?? []) checkNeutral(`parti ${p.slug} / « ${r.label} »`, r.source);
+  for (const c of p.currentSeats ?? []) checkNeutral(`parti ${p.slug} / sièges actuels « ${c.chamber} »`, c.source);
 }
 for (const e of elections) checkNeutral(`élection ${e.id}`, e.source);
 for (const l of legislation) checkNeutral(`législation ${l.id}`, l.source);
@@ -419,6 +447,14 @@ const seenFr = new Set<string>();
 for (const [fr] of pairs) {
   if (seenFr.has(fr)) err('traduction', `texte traduit deux fois : « ${fr.slice(0, 90)} »`);
   seenFr.add(fr);
+}
+
+// -------------------------------------------- profiles to review (lot 10)
+// Seats and governments change between elections: the weekly digest lists the
+// same profiles, this line shows them before a release.
+const due = dueForReview(TODAY);
+if (due.length) {
+  warn('fiches à revérifier', `${due.length} fiche(s) dont le statut, les sièges ou les eurodéputés n'ont pas été relus depuis plus de ${REVIEW_AFTER_DAYS} jours : ${due.map((p) => p.slug).join(', ')}`);
 }
 
 // -------------------------------------------------------------------- report

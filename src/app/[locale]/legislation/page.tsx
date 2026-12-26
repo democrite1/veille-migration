@@ -7,10 +7,11 @@ import { isoDay } from '@/lib/freshness';
 import PageHeader from '@/components/PageHeader';
 import { countryName } from '@/lib/scope';
 
-// A struck-down or repealed text must never read as being in force.
+// A rejected, struck-down or repealed text must never read as being in force.
 const STATUS_STYLES: Record<string, string> = {
   promulguee: '',
   en_discussion: 'border-dashed',
+  rejetee: 'text-muted line-through',
   invalidee: 'text-muted line-through',
   abrogee: 'text-muted line-through',
   caduque: 'text-muted line-through',

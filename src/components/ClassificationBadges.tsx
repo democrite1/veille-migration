@@ -7,9 +7,9 @@ import type { FilterKey } from '@/lib/partyFilters';
 /**
  * Classification badges (lot 4, F1). Each one names its criterion before its
  * value ("Intention : remigration"), so a reader landing on a profile does not
- * need the legend on the home page. One neutral tint, told apart by label and
- * shape; `title` gives a one-line definition, and the methodology's grid
- * (/methodologie#grille) gives the full rule.
+ * need the legend on the home page. Told apart by label and shape, never by
+ * the swatch alone; `title` gives a one-line definition, and the methodology's
+ * grid (/methodologie#grille) gives the full rule.
  *
  * Lot 5 (G2): every badge links to the directory filtered on its value, so
  * "Intention : remigration" opens the list of all the parties classed so.

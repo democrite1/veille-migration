@@ -10,7 +10,7 @@ import SourceCite from '@/components/SourceCite';
 import FlagIcon from '@/components/FlagIcon';
 import PageHeader from '@/components/PageHeader';
 import { DotKey, LaneTimeline } from '@/components/ElectionTimeline';
-import { CONTENT_UPDATED, isoDay, isShownUpcoming } from '@/lib/freshness';
+import { CONTENT_UPDATED, isoDay, isShownElection } from '@/lib/freshness';
 import { countryName } from '@/lib/scope';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -31,8 +31,7 @@ export default async function ElectionsPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const view: View = (await searchParams).show === 'upcoming' ? 'upcoming' : 'results';
-  // Past elections, plus those of the coming twelve months (lot 5).
-  const sorted = (await getElections(locale)).filter((e) => e.status !== 'a_venir' || isShownUpcoming(e));
+  const sorted = (await getElections(locale)).filter(isShownElection);
   const parties = await getParties(locale);
   const results = Object.fromEntries(sorted.map((e) => [e.id, trackedResults(e, parties)]));
   return <ElectionsPageInner sorted={sorted} results={results} view={view} />;
@@ -189,7 +188,9 @@ function ElectionsPageInner({
                 ))}
               </div>
               <aside className="atlas-notes self-start lg:border-t-0 lg:pt-0">
-                <SourceCite source={e.source} />
+                {[e.source, ...(e.moreSources ?? [])].map((s) => (
+                  <SourceCite key={s.url} source={s} />
+                ))}
               </aside>
             </li>
           ))}

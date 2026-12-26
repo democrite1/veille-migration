@@ -7,7 +7,7 @@ import { elections } from '@/data/elections';
 import { localize } from '@/data/i18n';
 import { legislation } from '@/data/legislation';
 import { SOURCE_KINDS, sourceBreakdown } from '@/lib/sourceStats';
-import { CONTENT_UPDATED, isoDay, monthStart, UPCOMING_UNTIL } from '@/lib/freshness';
+import { CONTENT_UPDATED, isoDay, isShownElection, monthStart, UPCOMING_UNTIL } from '@/lib/freshness';
 import PageHeader from '@/components/PageHeader';
 import Cartogram from '@/components/Cartogram';
 import { DotKey, WindowTimeline } from '@/components/ElectionTimeline';
@@ -39,6 +39,7 @@ function HomePageInner() {
   const windowFrom = monthStart(CONTENT_UPDATED, -6);
   const windowTo = UPCOMING_UNTIL;
   const recent = elections.filter((e) => e.date >= windowFrom && e.date <= CONTENT_UPDATED).length;
+  const shown = elections.filter(isShownElection).length;
   const coming = elections.filter((e) => e.date > CONTENT_UPDATED && e.date < windowTo).length;
   const count = (f: (p: (typeof parties)[number]) => boolean) => parties.filter(f).length;
   // Each row links to the directory filtered on it (lot 5, G2).
@@ -55,11 +56,15 @@ function HomePageInner() {
   const stats: [number, string][] = [
     [parties.length, t('statParties', { count: parties.length })],
     [Object.keys(perCountry).length, t('statCountries', { count: Object.keys(perCountry).length })],
-    [elections.length, t('statElections', { count: elections.length })],
+    [shown, t('statElections', { count: shown })],
     [legislation.length, t('statLaws', { count: legislation.length })],
     [sources.total, t('statSources', { count: sources.total })],
   ];
-  const maxShare = 0.4;
+  // Axis of figure 3: up to the first round tick above the longest bar, whatever the shares become.
+  const topShare = Math.max(...SOURCE_KINDS.map((k) => sources.counts[k] / sources.total));
+  const tickStep = topShare > 0.6 ? 20 : 10;
+  const axisMax = Math.ceil((topShare * 100) / tickStep) * tickStep;
+  const ticks = Array.from({ length: axisMax / tickStep + 1 }, (_, i) => i * tickStep);
 
   return (
     <div>
@@ -145,10 +150,10 @@ function HomePageInner() {
               {SOURCE_KINDS.map((k) => {
                 const share = sources.counts[k] / sources.total;
                 return (
-                  <li key={k} className="grid grid-cols-[minmax(0,10rem)_minmax(0,1fr)_5.5rem] items-center gap-2.5">
+                  <li key={k} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2.5 gap-y-1.5 sm:grid-cols-[minmax(0,10rem)_minmax(0,1fr)_5.5rem]">
                     <span>{tm(`sources.kind.${k}`)}</span>
-                    <span className="relative h-2 border-l border-ink">
-                      <span className="absolute left-0 top-0 h-2 bg-accent" style={{ width: `${Math.min(100, (share / maxShare) * 100)}%` }} />
+                    <span className="relative order-last col-span-2 h-2 border-l border-ink sm:order-none sm:col-span-1">
+                      <span className="absolute left-0 top-0 h-2 bg-accent" style={{ width: `${(share * 10_000) / axisMax}%` }} />
                     </span>
                     <span className="text-right">
                       {sources.counts[k]} · {format.number(share, { style: 'percent' })}
@@ -156,16 +161,20 @@ function HomePageInner() {
                   </li>
                 );
               })}
-              <li aria-hidden="true" className="grid grid-cols-[minmax(0,10rem)_minmax(0,1fr)_5.5rem] gap-2.5 text-xs text-muted">
-                <span />
-                <span className="flex justify-between border-t border-muted pt-0.5">
-                  <span>0</span>
-                  <span>10</span>
-                  <span>20</span>
-                  <span>30</span>
-                  <span>40 %</span>
+              <li aria-hidden="true" className="grid gap-2.5 text-xs text-muted sm:grid-cols-[minmax(0,10rem)_minmax(0,1fr)_5.5rem]">
+                <span className="hidden sm:block" />
+                <span className="relative block h-5 border-t border-muted">
+                  {ticks.map((n) => (
+                    <span
+                      key={n}
+                      className={`absolute top-0.5 whitespace-nowrap ${n === 0 ? '' : n === axisMax ? '-translate-x-full sm:-translate-x-1/2' : '-translate-x-1/2'}`}
+                      style={{ left: `${(n / axisMax) * 100}%` }}
+                    >
+                      {n === axisMax ? format.number(n / 100, { style: 'percent' }) : n}
+                    </span>
+                  ))}
                 </span>
-                <span />
+                <span className="hidden sm:block" />
               </li>
             </ul>
             <figcaption className="fig-caption">{t('sourcesCaption', { count: sources.unverified })}</figcaption>

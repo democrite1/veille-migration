@@ -103,18 +103,37 @@ export interface ElectoralResult {
   date: string; // ISO date
   seats: number;
   totalSeats: number; // size of the assembly, so dominance is legible at a glance
+  /**
+   * Seats filled that day, when fewer than the whole chamber: a by-election
+   * (1), half the Australian Senate. `seats` is then the number won that day,
+   * not the number the party holds afterwards.
+   */
+  seatsContested?: number;
   votePercent?: number;
   source: Source;
   /** The party's place in the executive formed after this election, when it governs (lot 5). */
   government?: { summary: string; source: Source };
 }
 
+/**
+ * Seats a party holds in a national assembly today (lot 10), read on the
+ * assembly's own site, or on Wikipedia when that site refuses automated
+ * reading. Shown beside the seats won at the last election, which change when
+ * members leave, join or are unseated.
+ */
+export interface CurrentSeats {
+  chamber: string; // the name used in electoralHistory, so both figures meet
+  seats: number;
+  totalSeats: number;
+  source: CheckedSource; // accessedOn is the date the figure is given for
+}
+
 /** European Parliament representation, tracked separately from national assemblies. */
 export interface EuropeanRepresentation {
   meps: number;
   totalCountryMeps?: number; // that country's total MEP allocation, for context
-  europeanGroup?: string; // e.g. "Identité et Démocratie", "ECR", "Patriotes pour l'Europe"
-  source: Source;
+  europeanGroup?: string; // e.g. "Patriotes pour l'Europe (PfE)", or "Non-inscrits"
+  source: CheckedSource; // accessedOn is the date the figure is given for
 }
 
 /** Local/regional footprint: mayors, regional councillors, etc. — "le maillage national". */
@@ -133,7 +152,11 @@ export interface LocalImplantation {
   regionalCouncillorsOf?: number;
   /** Source of the totals, when it is not `source`. */
   totalsSource?: Source;
+  /** What the mayors' count covers, when it is wider than the party itself (its allies). */
+  mayorsNote?: string;
   source: Source;
+  /** Further sources for `summary`, when one page does not cover it all (lot 10). */
+  moreSources?: Source[];
 }
 
 export interface Party {
@@ -144,6 +167,9 @@ export interface Party {
   electoralStatus: ElectoralStatus;
   electoralStatusDetail: string;
   electoralStatusSource: Source;
+  /** Further sources for electoralStatusDetail, when one page does not cover it all (lot 10). */
+  electoralStatusMoreSources?: Source[];
+  currentSeats?: CurrentSeats[];
   officialWebsite: string;
   socialAccounts: SocialAccount[];
   /** Source justifying inclusion in the directory (Manifesto Project / ParlGov / PopuList / CHES) */
@@ -157,6 +183,8 @@ export interface Party {
   localImplantation?: LocalImplantation;
   founded?: number;
   description: string;
+  /** Pages behind `description` and `founded` (lot 10). */
+  descriptionSources?: Source[];
 }
 
 export type ElectionLevel = 'national' | 'regional' | 'local' | 'partial';
@@ -181,10 +209,12 @@ export interface Election {
    */
   seatsContested?: number;
   source: Source;
+  /** What followed the vote (a government, a recount), when another page says it. */
+  moreSources?: Source[];
 }
 
 export type LegislationLevel = 'national' | 'EU';
-export type LegislationStatus = 'promulguee' | 'en_discussion' | 'invalidee' | 'abrogee' | 'caduque';
+export type LegislationStatus = 'promulguee' | 'en_discussion' | 'rejetee' | 'invalidee' | 'abrogee' | 'caduque';
 
 export interface Legislation {
   id: string;
