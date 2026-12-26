@@ -1,8 +1,7 @@
 import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { pageMetadata } from '@/lib/metadata';
-import { corrections } from '@/data/corrections';
-import { localize } from '@/data/i18n';
+import { getCorrections } from '@/lib/queries';
 import PageHeader from '@/components/PageHeader';
 import SourceCite from '@/components/SourceCite';
 
@@ -19,7 +18,7 @@ export default async function CorrectionsPage({ params }: { params: Promise<{ lo
   const tc = await getTranslations('common');
   const format = await getFormatter();
   const lang = locale === 'en' ? 'en' : 'fr';
-  const sorted = [...corrections].sort((a, b) => b.date.localeCompare(a.date));
+  const sorted = await getCorrections(locale);
 
   return (
     <div className="space-y-8">
@@ -41,7 +40,7 @@ export default async function CorrectionsPage({ params }: { params: Promise<{ lo
                 {c.page}
               </Link>
             </p>
-            {c.source ? <SourceCite source={localize(c.source, locale)} /> : null}
+            {c.source ? <SourceCite source={c.source} /> : null}
           </li>
         ))}
       </ol>

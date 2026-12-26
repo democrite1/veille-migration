@@ -3,7 +3,9 @@ import { parties } from '@/data/parties';
 import { elections } from '@/data/elections';
 import { legislation } from '@/data/legislation';
 import { news } from '@/data/news';
+import { corrections, type Correction } from '@/data/corrections';
 import { localize } from '@/data/i18n';
+import { typesetAll } from './typeset';
 
 /**
  * Data access for every page, read from the repository at build time.
@@ -25,24 +27,43 @@ const sortedParties: Party[] = [...parties]
   .sort((a, b) => a.name.localeCompare(b.name, 'fr'))
   .map((p) => (p.electoralHistory ? { ...p, electoralHistory: [...p.electoralHistory].sort(byDateDesc) } : p));
 
-// Content is French in src/data; locale 'en' swaps in the English translation (P2).
+// Content is French in src/data; locale 'en' swaps in the English translation
+// (P2) and 'fr' gets its no-break spaces (G34). The files never change while
+// the site runs, so each list is prepared once per language.
+function prepared<T>(value: T): (locale?: string) => T {
+  const byLocale = new Map<string, T>();
+  return (locale = 'fr') => {
+    if (!byLocale.has(locale)) byLocale.set(locale, typesetAll(localize(value, locale), locale));
+    return byLocale.get(locale)!;
+  };
+}
+const shownParties = prepared(sortedParties);
+const shownElections = prepared<Election[]>([...elections].sort(byDateDesc));
+const shownLegislation = prepared<Legislation[]>([...legislation].sort(byDateDesc));
+const shownNews = prepared<NewsItem[]>([...news].sort(byDateDesc));
+const shownCorrections = prepared<Correction[]>([...corrections].sort(byDateDesc));
+
 export async function getParties(locale = 'fr'): Promise<Party[]> {
-  return localize(sortedParties, locale);
+  return shownParties(locale);
 }
 
 export async function getPartyBySlug(slug: string, locale = 'fr'): Promise<Party | undefined> {
-  const party = sortedParties.find((p) => p.slug === slug);
-  return party && localize(party, locale);
+  return shownParties(locale).find((p) => p.slug === slug);
 }
 
 export async function getElections(locale = 'fr'): Promise<Election[]> {
-  return localize([...elections].sort(byDateDesc), locale);
+  return shownElections(locale);
 }
 
 export async function getLegislation(locale = 'fr'): Promise<Legislation[]> {
-  return localize([...legislation].sort(byDateDesc), locale);
+  return shownLegislation(locale);
 }
 
 export async function getNews(locale = 'fr'): Promise<NewsItem[]> {
-  return localize([...news].sort(byDateDesc), locale);
+  return shownNews(locale);
+}
+
+/** The corrections journal, newest first; each summary is written in both languages. */
+export async function getCorrections(locale = 'fr'): Promise<Correction[]> {
+  return shownCorrections(locale);
 }
