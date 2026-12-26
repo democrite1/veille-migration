@@ -9,6 +9,7 @@ import { legislation } from '@/data/legislation';
 import { SOURCE_KINDS, sourceBreakdown } from '@/lib/sourceStats';
 import { CONTENT_UPDATED, isoDay, isShownElection, monthStart, UPCOMING_UNTIL } from '@/lib/freshness';
 import PageHeader from '@/components/PageHeader';
+import SearchIcon from '@/components/SearchIcon';
 import Cartogram from '@/components/Cartogram';
 import { DotKey, WindowTimeline } from '@/components/ElectionTimeline';
 import { ActionStatusBadge, IntentionBadge } from '@/components/ClassificationBadges';
@@ -29,6 +30,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 function HomePageInner({ elections }: { elections: Election[] }) {
   const t = useTranslations('home');
   const tm = useTranslations('methodology');
+  const ts = useTranslations('search');
   const format = useFormatter();
 
   const perCountry: Record<string, number> = {};
@@ -68,6 +70,10 @@ function HomePageInner({ elections }: { elections: Election[] }) {
   return (
     <div>
       <PageHeader kicker={t('kicker')} title={t('title')} intro={t('subtitle')}>
+        <Link href="/recherche" className="search-link mx-auto mt-6 max-w-[26rem]">
+          <SearchIcon className="h-5 w-5" />
+          {ts('openLong')}
+        </Link>
         <dl className="mt-7 flex flex-wrap justify-center gap-x-10 gap-y-4">
           {stats.map(([n, label]) => (
             <div key={label} className="flex min-w-[6.5rem] flex-col-reverse">

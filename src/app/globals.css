@@ -240,6 +240,14 @@
   .link {
     @apply text-accent underline underline-offset-2;
   }
+  /* Way in to the search page, drawn as the field that waits there. */
+  .search-link {
+    @apply flex min-h-[2.75rem] items-center gap-3 border border-muted/60 px-4 font-sans text-muted hover:border-ink hover:text-ink;
+  }
+  mark {
+    background: rgb(var(--ochre) / 0.3);
+    color: inherit;
+  }
   .kicker {
     @apply font-text text-muted;
     font-variant-caps: all-small-caps;

@@ -10,6 +10,7 @@ import FlagIcon from '@/components/FlagIcon';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { pageMetadata } from '@/lib/metadata';
 import PageHeader from '@/components/PageHeader';
+import SearchIcon from '@/components/SearchIcon';
 import FilterPanel, { CountryFilter } from '@/components/FilterPanel';
 import { countryName } from '@/lib/scope';
 import { LINE_BG, LINE_BORDER, lineOf } from '@/lib/lines';
@@ -45,6 +46,7 @@ type Parties = Awaited<ReturnType<typeof getParties>>;
 function PartiesPageInner({ filters, allParties }: { filters: PartyFilters; allParties: Parties }) {
   const t = useTranslations('parties');
   const tb = useTranslations('parties.badge');
+  const ts = useTranslations('search');
   const locale = useLocale();
   const filtered = allParties.filter((p) => matches(p, filters));
   const countries = [...new Set(allParties.map((p) => p.countryCode))].map((code) => ({ code }));
@@ -64,6 +66,10 @@ function PartiesPageInner({ filters, allParties }: { filters: PartyFilters; allP
       <PageHeader title={t('title')} />
 
       <div className="space-y-3 sm:space-y-5">
+        <Link href="/recherche" className="search-link sm:max-w-[26rem]">
+          <SearchIcon className="h-5 w-5" />
+          {ts('openLong')}
+        </Link>
         <CountryFilter countries={countries} current={filters.country} href={(country) => ({ pathname: '/partis', query: withFilters(filters, { country }) })} />
 
         <FilterPanel

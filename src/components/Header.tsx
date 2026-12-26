@@ -3,6 +3,7 @@ import { Link } from '@/i18n/navigation';
 import LocaleSwitcher from './LocaleSwitcher';
 import NavLink from './NavLink';
 import Graticule from './Graticule';
+import SearchIcon from './SearchIcon';
 
 const PAGES = [
   ['/partis', 'parties'],
@@ -15,10 +16,11 @@ const PAGES = [
 export default function Header() {
   const t = useTranslations('nav');
   const tm = useTranslations('meta');
+  const ts = useTranslations('search');
 
   // Symmetric, centred masthead over a faint graticule; a double rule below.
-  // On a phone the language stands in the corner and the menu holds in two
-  // rows: the masthead took a third of the screen (lot 13, G38).
+  // On a phone the search and the language stand in the corners and the menu
+  // holds in two rows: the masthead took a third of the screen (lot 13, G38).
   return (
     <header className="relative overflow-hidden border-b-[3px] border-double border-line">
       <Graticule className="pointer-events-none absolute left-1/2 top-1/2 h-[22rem] w-[22rem] -translate-x-1/2 -translate-y-1/2 text-accent opacity-[0.08]" />
@@ -39,6 +41,10 @@ export default function Header() {
               )}
             </NavLink>
           ))}
+          <NavLink href="/recherche" className="inline-flex items-center justify-center gap-2 max-sm:absolute max-sm:left-1 max-sm:top-2 max-sm:h-11 max-sm:w-11 max-sm:text-accent">
+            <SearchIcon />
+            <span className="max-sm:sr-only">{ts('open')}</span>
+          </NavLink>
           <LocaleSwitcher />
         </nav>
       </div>
