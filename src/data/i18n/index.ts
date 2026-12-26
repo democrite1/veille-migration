@@ -3,6 +3,7 @@ import { ELECTIONS_EN } from './en/elections';
 import { LEGISLATION_EN } from './en/legislation';
 import { NEWS_EN } from './en/news';
 import { SOURCE_NAMES_EN } from './en/sourceNames';
+import { PARTY_NAMES_EN } from './en/partyNames';
 
 /**
  * English version of the content (decision 2 of the October 2026 audit:
@@ -26,16 +27,18 @@ export const UNTRANSLATED = new Set([
 // A source's title is mostly the article's own title, in its own language;
 // only the parts the site wrote in French are translated, when a pair exists.
 const SOURCE_NAMES = new Map<string, string>(SOURCE_NAMES_EN);
+// Likewise for the few party names that are French or carry a French gloss.
+const PARTY_NAMES = new Map<string, string>(PARTY_NAMES_EN);
 
 function translate(v: unknown, key?: string): unknown {
   if (typeof v === 'string') return key && UNTRANSLATED.has(key) ? v : (EN.get(v) ?? v);
   if (Array.isArray(v)) return v.map((x) => translate(x, key));
   if (v && typeof v === 'object') {
-    const isSource = 'url' in v;
+    const names = 'url' in v ? SOURCE_NAMES : 'slug' in v ? PARTY_NAMES : null;
     return Object.fromEntries(
       Object.entries(v).map(([k, x]) => [
         k,
-        isSource && k === 'name' && typeof x === 'string' ? (SOURCE_NAMES.get(x) ?? x) : translate(x, k),
+        names && k === 'name' && typeof x === 'string' ? (names.get(x) ?? x) : translate(x, k),
       ]),
     );
   }
@@ -59,3 +62,4 @@ export function translatable(value: unknown, key?: string, out: string[] = []): 
 export const hasEnglish = (fr: string) => EN.has(fr);
 export const englishPairs = (): Pair[] => [...PARTIES_EN, ...ELECTIONS_EN, ...LEGISLATION_EN, ...NEWS_EN];
 export const sourceNamePairs = (): Pair[] => SOURCE_NAMES_EN;
+export const partyNamePairs = (): Pair[] => PARTY_NAMES_EN;

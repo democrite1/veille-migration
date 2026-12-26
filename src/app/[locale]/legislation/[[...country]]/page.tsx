@@ -10,14 +10,15 @@ import { CountryFilter } from '@/components/FilterPanel';
 import { countByCountry, countryName } from '@/lib/scope';
 import { useProse } from '@/lib/prose';
 
-// A rejected, struck-down or repealed text must never read as being in force.
+// A rejected, struck-down or repealed text must never read as being in force:
+// the label fades, and is not struck through, which read as its contrary.
 const STATUS_STYLES: Record<string, string> = {
   promulguee: '',
   en_discussion: 'border-dashed',
-  rejetee: 'text-muted line-through',
-  invalidee: 'text-muted line-through',
-  abrogee: 'text-muted line-through',
-  caduque: 'text-muted line-through',
+  rejetee: 'border-line text-muted',
+  invalidee: 'border-line text-muted',
+  abrogee: 'border-line text-muted',
+  caduque: 'border-line text-muted',
 };
 
 /**
@@ -27,6 +28,14 @@ const STATUS_STYLES: Record<string, string> = {
  */
 type Params = Promise<{ locale: string; country?: string[] }>;
 
+/** Every entry, and those the page shows; a page left without any does not exist. */
+async function entriesOf({ locale, country }: Awaited<Params>) {
+  const sorted = await getLegislation(locale);
+  const shown = country ? sorted.filter((l) => country.length === 1 && l.countryOrLevel === country[0]) : sorted;
+  if (!shown.length) notFound();
+  return { sorted, shown };
+}
+
 export async function generateStaticParams() {
   const codes = new Set((await getLegislation()).map((l) => l.countryOrLevel));
   return [{ country: [] }, ...[...codes].map((code) => ({ country: [code] }))];
@@ -34,6 +43,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Params }) {
   const { locale, country } = await params;
+  await entriesOf({ locale, country });
   const t = await getTranslations({ locale, namespace: 'legislation' });
   const title = country ? `${t('title')} — ${countryName(country[0], locale)}` : t('title');
   return pageMetadata({ locale, path: '/legislation', title, description: t('intro') });
@@ -42,9 +52,7 @@ export async function generateMetadata({ params }: { params: Params }) {
 export default async function LegislationPage({ params }: { params: Params }) {
   const { locale, country } = await params;
   setRequestLocale(locale);
-  const sorted = await getLegislation(locale);
-  const shown = country ? sorted.filter((l) => country.length === 1 && l.countryOrLevel === country[0]) : sorted;
-  if (!shown.length) notFound();
+  const { sorted, shown } = await entriesOf({ locale, country });
   return <LegislationPageInner codes={sorted.map((l) => l.countryOrLevel)} shown={shown} country={country?.[0]} />;
 }
 

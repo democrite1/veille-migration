@@ -17,6 +17,14 @@ import { useProse } from '@/lib/prose';
  */
 type Params = Promise<{ locale: string; country?: string[] }>;
 
+/** Every entry, and those the page shows; a page left without any does not exist. */
+async function entriesOf({ locale, country }: Awaited<Params>) {
+  const sorted = await getNews(locale);
+  const shown = country ? sorted.filter((n) => country.length === 1 && n.countries.includes(country[0])) : sorted;
+  if (!shown.length) notFound();
+  return { sorted, shown };
+}
+
 export async function generateStaticParams() {
   const codes = new Set((await getNews()).flatMap((n) => n.countries));
   return [{ country: [] }, ...[...codes].map((code) => ({ country: [code] }))];
@@ -24,6 +32,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Params }) {
   const { locale, country } = await params;
+  await entriesOf({ locale, country });
   const t = await getTranslations({ locale, namespace: 'news' });
   const title = country ? `${t('title')} — ${countryName(country[0], locale)}` : t('title');
   return pageMetadata({ locale, path: '/actualites', title, description: t('intro') });
@@ -32,9 +41,7 @@ export async function generateMetadata({ params }: { params: Params }) {
 export default async function NewsPage({ params }: { params: Params }) {
   const { locale, country } = await params;
   setRequestLocale(locale);
-  const sorted = await getNews(locale);
-  const shown = country ? sorted.filter((n) => country.length === 1 && n.countries.includes(country[0])) : sorted;
-  if (!shown.length) notFound();
+  const { sorted, shown } = await entriesOf({ locale, country });
   return <NewsPageInner codes={sorted.flatMap((n) => n.countries)} shown={shown} country={country?.[0]} />;
 }
 

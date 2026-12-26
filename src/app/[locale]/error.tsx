@@ -12,14 +12,14 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
   }, [error]);
 
   return (
-    <div className="space-y-4">
+    <div className="page-head">
       <h1 className="h-page">{t('title')}</h1>
-      <p className="text-muted">{t('text')}</p>
-      <div className="flex flex-wrap gap-4">
-        <button type="button" onClick={reset} className="text-accent underline">
+      <p className="mx-auto mt-3 max-w-measure text-[1.05rem]">{t('text')}</p>
+      <div className="mt-6 flex flex-wrap justify-center gap-x-8 gap-y-2">
+        <button type="button" onClick={reset} className="link">
           {t('retry')}
         </button>
-        <Link href="/contact" className="text-accent underline">
+        <Link href="/contact" className="link">
           {t('report')}
         </Link>
       </div>

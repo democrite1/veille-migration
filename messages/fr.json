@@ -52,7 +52,7 @@
     "axis1": "Axe 1 — intention",
     "axis1Text": "Filet simple et repère ocre pour la réduction, filet épais et repère prune pour la remigration ; le libellé, toujours écrit, suffit à les distinguer.",
     "axis2": "Axe 2 — statut d'action",
-    "axis2Text": "Filet pointillé pour un programme, double filet pour un texte adopté ou une mesure en vigueur, barré quand la mesure a été abrogée."
+    "axis2Text": "Filet pointillé pour un programme, double filet pour un texte adopté ou une mesure en vigueur, filet pointillé et lettres grises quand la mesure a été abrogée."
   },
   "parties": {
     "title": "Annuaire des partis",

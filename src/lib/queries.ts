@@ -23,21 +23,21 @@ import { typesetAll } from './typeset';
 
 const byDateDesc = <T extends { date: string }>(a: T, b: T) => b.date.localeCompare(a.date);
 
-const sortedParties: Party[] = [...parties]
-  .sort((a, b) => a.name.localeCompare(b.name, 'fr'))
-  .map((p) => (p.electoralHistory ? { ...p, electoralHistory: [...p.electoralHistory].sort(byDateDesc) } : p));
-
 // Content is French in src/data; locale 'en' swaps in the English translation
 // (P2) and 'fr' gets its no-break spaces (G34). The files never change while
 // the site runs, so each list is prepared once per language.
-function prepared<T>(value: T): (locale?: string) => T {
+function prepared<T>(value: T, arrange: (value: T, locale: string) => T = (v) => v): (locale?: string) => T {
   const byLocale = new Map<string, T>();
   return (locale = 'fr') => {
-    if (!byLocale.has(locale)) byLocale.set(locale, typesetAll(localize(value, locale), locale));
+    if (!byLocale.has(locale)) byLocale.set(locale, arrange(typesetAll(localize(value, locale), locale), locale));
     return byLocale.get(locale)!;
   };
 }
-const shownParties = prepared(sortedParties);
+// Alphabetical in each language: a few names are not the same in both (G42).
+const shownParties = prepared<Party[]>(
+  parties.map((p) => (p.electoralHistory ? { ...p, electoralHistory: [...p.electoralHistory].sort(byDateDesc) } : p)),
+  (list, locale) => [...list].sort((a, b) => a.name.localeCompare(b.name, locale)),
+);
 const shownElections = prepared<Election[]>([...elections].sort(byDateDesc));
 const shownLegislation = prepared<Legislation[]>([...legislation].sort(byDateDesc));
 const shownNews = prepared<NewsItem[]>([...news].sort(byDateDesc));

@@ -52,7 +52,7 @@
     "axis1": "Axis 1 — intention",
     "axis1Text": "Thin rule and ochre marker for reduction, heavy rule and plum marker for remigration; the written label alone is enough to tell them apart.",
     "axis2": "Axis 2 — action status",
-    "axis2Text": "Dotted rule for a programme, double rule for an adopted text or a measure in force, struck through when the measure has been repealed."
+    "axis2Text": "Dotted rule for a programme, double rule for an adopted text or a measure in force, dotted rule and grey lettering when the measure has been repealed."
   },
   "parties": {
     "title": "Party directory",
@@ -93,10 +93,10 @@
       "remigration": "remigration",
       "intentionHelp": "The party's position on immigration, from its texts and its leaders. Full rule in the methodology.",
       "action": "Action",
-      "programme": "platform pledge",
+      "programme": "programme",
       "measures": "concrete measures",
       "measuresRepealed": "measures repealed",
-      "actionHelp": "Platform pledge: commitments with no text adopted. Concrete measures: a law, decree or measure in force adopted while the party governed or backed the government in writing.",
+      "actionHelp": "Programme: commitments with no text adopted. Concrete measures: a law, decree or measure in force adopted while the party governed or backed the government in writing.",
       "status": "Status",
       "power": "in power",
       "opposition": "in opposition",

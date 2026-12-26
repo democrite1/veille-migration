@@ -17,7 +17,7 @@ import { news } from '../src/data/news';
 import { corrections } from '../src/data/corrections';
 import { PUBLISHER, isNamed } from '../src/lib/publisher';
 import { SCOPE, countryName } from '../src/lib/scope';
-import { englishPairs, hasEnglish, sourceNamePairs, translatable } from '../src/data/i18n';
+import { englishPairs, hasEnglish, partyNamePairs, sourceNamePairs, translatable } from '../src/data/i18n';
 import { allSources } from '../src/lib/sourceStats';
 import { usedFlagCodes } from '../src/lib/flags';
 import { REVIEW_AFTER_DAYS, dueForReview } from '../src/lib/freshness';
@@ -442,6 +442,10 @@ const deadNames = sourceNamePairs().filter(([fr]) => !citedNames.has(fr));
 if (deadNames.length) {
   warn('traduction', `${deadNames.length} titre(s) de source traduit(s) mais plus cité(s), dont : « ${deadNames[0][0].slice(0, 90)} »`);
 }
+
+// Party names: the same.
+const deadParties = partyNamePairs().filter(([fr]) => !parties.some((p) => p.name === fr));
+if (deadParties.length) warn('traduction', `nom(s) de parti traduit(s) qui n'existe(nt) plus : ${deadParties.map(([fr]) => fr).join(', ')}`);
 
 const seenFr = new Set<string>();
 for (const [fr] of pairs) {

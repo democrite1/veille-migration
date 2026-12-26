@@ -28,7 +28,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }) {
   const { locale, slug } = await params;
   const party = await getPartyBySlug(slug, locale);
-  if (!party) return {};
+  if (!party) notFound();
   return pageMetadata({
     locale,
     path: `/partis/${slug}`,

@@ -38,6 +38,7 @@ export async function searchIndex(locale: string): Promise<SearchEntry[]> {
       .join('\n');
   const statusLabel = { pouvoir: tb('power'), opposition: tb('opposition'), 'extra-parlementaire': tb('extra') };
 
+  const namesElsewhere = (await Promise.all(others.map((l) => getParties(l)))).flat();
   const [parties, elections, laws, news] = await Promise.all([getParties(locale), getElections(locale), getLegislation(locale), getNews(locale)]);
 
   return [
@@ -47,7 +48,7 @@ export async function searchIndex(locale: string): Promise<SearchEntry[]> {
       title: p.name,
       ...where([p.countryCode]),
       note: p.positioning,
-      alias: [p.slug.replace(/-/g, ' '), elsewhere([p.countryCode]), tb(lineOf(p.intention)), statusLabel[p.electoralStatus]].join(' · '),
+      alias: [p.slug.replace(/-/g, ' '), ...namesElsewhere.filter((x) => x.slug === p.slug).map((x) => x.name), elsewhere([p.countryCode]), tb(lineOf(p.intention)), statusLabel[p.electoralStatus]].join(' · '),
       text: joined([
         p.description,
         p.electoralStatusDetail,
