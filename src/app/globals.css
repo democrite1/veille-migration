@@ -66,7 +66,7 @@
   h3 {
     line-height: 1.2;
     /* No single word left on the last line, where the browser can do it. */
-    text-wrap: balance;
+    text-wrap: pretty;
   }
   time {
     font-family: var(--font-mono), ui-monospace, monospace;
