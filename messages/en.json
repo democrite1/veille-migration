@@ -130,6 +130,7 @@
     "breadcrumb": "Breadcrumb",
     "filterCountries": "Filter by country",
     "filterBadges": "Filter by classification",
+    "filterClass": "Classification",
     "filterCount": "{count, plural, one {# party} other {# parties}} of {total}",
     "filterClear": "Clear filters",
     "mayorsOf": "{count, plural, one {# mayor} other {# mayors}} of {total, number} municipalities ({share})",

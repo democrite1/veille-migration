@@ -130,6 +130,7 @@
     "breadcrumb": "Fil d'Ariane",
     "filterCountries": "Filtrer par pays",
     "filterBadges": "Filtrer par classement",
+    "filterClass": "Classement",
     "filterCount": "{count, plural, one {# parti} other {# partis}} sur {total}",
     "filterClear": "Effacer les filtres",
     "mayorsOf": "{count, plural, one {# maire} other {# maires}} sur {total, number} communes ({share})",

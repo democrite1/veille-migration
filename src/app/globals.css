@@ -170,7 +170,7 @@
   /* Rounded, so the electoral status is not mistaken for a classification
      (and no longer underlined like a link). */
   .badge-status {
-    @apply rounded-full border-ink px-3;
+    @apply shrink-0 whitespace-nowrap rounded-full border-ink px-3;
   }
   /* Neutral labels (country, level) and filters. */
   .tag {
@@ -184,6 +184,37 @@
   }
   .chip-active {
     @apply border-ink bg-ink text-paper hover:border-ink;
+  }
+  /* Filters above a list (components/FilterPanel): always open on a wide
+     screen, folded under a line naming the current choice on a phone. */
+  .filter-choices {
+    @apply flex flex-wrap gap-2 text-sm;
+  }
+  .filter-toggle summary {
+    @apply flex min-h-[2.75rem] cursor-pointer list-none items-center justify-between gap-3 border border-muted/60 px-3 font-sans text-base;
+  }
+  .filter-toggle summary::-webkit-details-marker {
+    display: none;
+  }
+  .filter-toggle summary::after {
+    content: '';
+    @apply mb-1 h-2 w-2 shrink-0 rotate-45 border-b-2 border-r-2 border-accent;
+  }
+  .filter-toggle[open] summary::after {
+    @apply mb-0 mt-1 -rotate-[135deg];
+  }
+  .filter-toggle[open] + .filter-choices {
+    @apply pt-3;
+  }
+  @media (max-width: 639px) {
+    .filter-toggle:not([open]) + .filter-choices {
+      display: none;
+    }
+  }
+  @media (min-width: 640px) {
+    .filter-toggle {
+      display: none;
+    }
   }
   /* A block of a page: separated by a thin rule, no box, no shadow. */
   .card {
