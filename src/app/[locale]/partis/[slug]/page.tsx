@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
 import { Link } from '@/i18n/navigation';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
-import { getPartyBySlug, getParties } from '@/lib/queries';
+import { getElections, getLegislation, getNews, getPartyBySlug, getParties } from '@/lib/queries';
 import type { CurrentSeats, ElectoralResult, Party, ResultLevel, Source } from '@/data/types';
 import {
   ActionStatusBadge,
@@ -12,10 +12,11 @@ import {
 import { LINE_FILL, lineOf } from '@/lib/lines';
 import SourceCite from '@/components/SourceCite';
 import CountryBanner from '@/components/CountryBanner';
+import CountryTracking, { type CountryEntries } from '@/components/CountryTracking';
 import SeatPie from '@/components/SeatPie';
 import { setRequestLocale } from 'next-intl/server';
 import { pageMetadata } from '@/lib/metadata';
-import { isoDay, lastChecked } from '@/lib/freshness';
+import { isoDay, isShownElection, lastChecked } from '@/lib/freshness';
 import { countryName } from '@/lib/scope';
 import { useProse } from '@/lib/prose';
 
@@ -46,7 +47,15 @@ export default async function PartyPage({
   const party = await getPartyBySlug(slug, locale);
   if (!party) notFound();
 
-  return <PartyPageInner party={party} />;
+  const [parties, elections, laws, news] = await Promise.all([getParties(locale), getElections(locale), getLegislation(locale), getNews(locale)]);
+  const code = party.countryCode;
+  const inCountry: CountryEntries = {
+    parties: parties.filter((p) => p.countryCode === code && p.slug !== slug),
+    elections: elections.filter((e) => e.countryCode === code && isShownElection(e)),
+    laws: laws.filter((l) => l.countryOrLevel === code),
+    news: news.filter((n) => n.countries.includes(code)),
+  };
+  return <PartyPageInner party={party} inCountry={inCountry} />;
 }
 
 /** A numbered section: main column, and its sources as margin notes. */
@@ -90,12 +99,13 @@ type NowItem = { key: string; title: string; pie?: { seats: number; total: numbe
  * they are recorded (lot 10) and its latest election otherwise), then what it
  * wants and what it has done (the two axes of the method), its results, its
  * local presence and its identity card (F4). National and European results are
- * kept apart from regional and local ones, which do not compare.
+ * kept apart from regional and local ones, which do not compare. Last comes
+ * what else the site follows in the country (lot 13, G41).
  */
 /** MEPs outside any group: a label of its own, not a group's name. */
 const NON_ATTACHED = /^Non-(inscrits|attached)$/;
 
-function PartyPageInner({ party }: { party: Party }) {
+function PartyPageInner({ party, inCountry }: { party: Party; inCountry: CountryEntries }) {
   const t = useTranslations('parties');
   const format = useFormatter();
   const locale = useLocale();
@@ -480,6 +490,12 @@ function PartyPageInner({ party }: { party: Party }) {
           ) : null}
         </dl>
       </Section>
+
+      {Object.values(inCountry).some((list) => list.length > 0) ? (
+        <Section id="s-country" title={t('sectionCountry', { country: countryName(party.countryCode, locale) })}>
+          <CountryTracking code={party.countryCode} entries={inCountry} />
+        </Section>
+      ) : null}
     </article>
   );
 }

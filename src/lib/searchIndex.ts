@@ -2,7 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import type { Source } from '@/data/types';
 import { routing } from '@/i18n/routing';
 import { getElections, getLegislation, getNews, getParties } from './queries';
-import { isoDay, isShownElection } from './freshness';
+import { electionPath, isoDay, isShownElection } from './freshness';
 import { countryName } from './scope';
 import { lineOf } from './lines';
 import type { SearchEntry } from './search';
@@ -62,7 +62,7 @@ export async function searchIndex(locale: string): Promise<SearchEntry[]> {
     })),
     ...elections.filter(isShownElection).map((e) => ({
       kind: 'election' as const,
-      href: `/elections${e.status === 'a_venir' ? '?show=upcoming' : ''}#${e.id}`,
+      href: electionPath(e),
       title: e.scopeName,
       ...where([e.countryCode]),
       ...when(e.date),

@@ -67,3 +67,5 @@ export const UPCOMING_UNTIL = monthStart(CONTENT_UPDATED, 13);
 export const isShownUpcoming = (e: { status: string; date: string }) => e.status === 'a_venir' && e.date < UPCOMING_UNTIL;
 /** Past elections, plus those of the coming twelve months: what /elections lists and the home page counts. */
 export const isShownElection = (e: { status: string; date: string }) => e.status !== 'a_venir' || isShownUpcoming(e);
+/** Address of an election on /elections, where the upcoming ones have a list of their own. */
+export const electionPath = (e: { id: string; status: string }) => `/elections${e.status === 'a_venir' ? '?show=upcoming' : ''}#${e.id}`;

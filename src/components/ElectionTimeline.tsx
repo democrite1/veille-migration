@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { useFormatter, useLocale } from 'next-intl';
 import type { Election } from '@/data/types';
-import { isoDay, monthStart } from '@/lib/freshness';
+import { electionPath, isoDay, monthStart } from '@/lib/freshness';
 import { countryName } from '@/lib/scope';
 import TimelineScroll from './TimelineScroll';
 
@@ -27,7 +27,7 @@ function DotLink({ e, x, y, children }: { e: Election; x: number; y: number; chi
   const locale = useLocale();
   const name = `${countryName(e.countryCode, locale)} — ${e.scopeName} — ${format.dateTime(isoDay(e.date), { dateStyle: 'long' })}`;
   return (
-    <a href={`/${locale}/elections${e.status === 'a_venir' ? '?show=upcoming' : ''}#${e.id}`} className="timeline-dot">
+    <a href={`/${locale}${electionPath(e)}`} className="timeline-dot">
       <title>{name}</title>
       <circle cx={x} cy={y} r={11} fill="transparent" />
       <Dot x={x} y={y} upcoming={e.status === 'a_venir'} />

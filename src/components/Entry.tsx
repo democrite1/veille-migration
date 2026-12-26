@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
-import { useFormatter, useLocale } from 'next-intl';
+import { useFormatter, useLocale, useTranslations } from 'next-intl';
+import { parties } from '@/data/parties';
+import { Link } from '@/i18n/navigation';
 import { isoDay } from '@/lib/freshness';
 import { countryName } from '@/lib/scope';
 import FlagIcon from './FlagIcon';
@@ -39,13 +41,29 @@ export default function Entry({
   );
 }
 
-/** Flag and name of the countries an entry is about, for the line under its date. */
+const WITH_PARTIES = new Set<string>(parties.map((p) => p.countryCode));
+
+/**
+ * Flag and name of the countries an entry is about, for the line under its
+ * date. The name opens the country's parties, when the site follows any.
+ */
 export function EntryCountries({ codes }: { codes: readonly string[] }) {
+  const t = useTranslations('parties');
   const locale = useLocale();
   return codes.map((code) => (
     <p key={code} className="smallcaps flex items-center gap-1.5 text-muted">
       <FlagIcon countryCode={code} className="h-3 w-auto" />
-      {countryName(code, locale)}
+      {WITH_PARTIES.has(code) ? (
+        <Link
+          href={{ pathname: '/partis', query: { country: code } }}
+          title={t('ofCountry', { country: countryName(code, locale) })}
+          className="underline decoration-line underline-offset-4 hover:text-accent hover:decoration-accent"
+        >
+          {countryName(code, locale)}
+        </Link>
+      ) : (
+        countryName(code, locale)
+      )}
     </p>
   ));
 }
