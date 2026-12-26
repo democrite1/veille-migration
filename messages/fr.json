@@ -2,6 +2,7 @@
   "nav": {
     "home": "Accueil",
     "parties": "Annuaire des partis",
+    "partiesShort": "Partis",
     "elections": "Élections",
     "legislation": "Législation",
     "news": "Actualités",

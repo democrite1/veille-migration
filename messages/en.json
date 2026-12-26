@@ -2,6 +2,7 @@
   "nav": {
     "home": "Home",
     "parties": "Party directory",
+    "partiesShort": "Parties",
     "elections": "Elections",
     "legislation": "Legislation",
     "news": "News",

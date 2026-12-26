@@ -185,6 +185,13 @@
   .chip-active {
     @apply border-ink bg-ink text-paper hover:border-ink;
   }
+  /* Menu links; the page being read is underlined. */
+  .nav-link {
+    @apply py-2 hover:text-accent sm:py-3;
+  }
+  .nav-link[aria-current] {
+    @apply text-accent underline decoration-2 underline-offset-[0.45em];
+  }
   /* Filters above a list (components/FilterPanel): always open on a wide
      screen, folded under a line naming the current choice on a phone. */
   .filter-choices {
