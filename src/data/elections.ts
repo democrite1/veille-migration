@@ -836,7 +836,7 @@ export const elections: Election[] = [
     date: '2026-03-15',
     status: 'resultat_connu',
     result:
-      "Deux tours, les 15 et 22 mars 2026. Le RN et ses alliés de l'UDR remportent 74 mairies, dont 31 dès le premier tour ; le RN en détenait 22 avant le scrutin. Éric Ciotti (UDR) l'emporte à Nice, Christophe Barthès (RN) à Carcassonne et Aurélien Lopez-Liguori (RN) à Agde ; le RN échoue à Toulon et à Marseille. Les décomptes varient selon la façon de classer les listes sans étiquette : d'après les chiffres du ministère de l'Intérieur, l'AFP relève pour le RN et ses alliés 55 communes de plus de 3 500 habitants et 3 006 conseillers municipaux.",
+      "Deux tours, les 15 et 22 mars 2026. Le RN et ses alliés de l'UDR remportent 74 mairies, dont 31 dès le premier tour ; le RN en détenait 22 avant le scrutin. Éric Ciotti (UDR) l'emporte à Nice, Christophe Barthès (RN) à Carcassonne, Florian Azéma (RN) à Castres et Aurélien Lopez-Liguori (RN) à Agde ; le RN échoue à Toulon, à Marseille et à Nîmes. Les décomptes varient selon la façon de classer les listes sans étiquette : d'après les chiffres du ministère de l'Intérieur, l'AFP relève pour le RN et ses alliés 55 communes de plus de 3 500 habitants et 3 006 conseillers municipaux.",
     source: {
       name: "Wikipédia — Élections municipales françaises de 2026",
       url: 'https://fr.wikipedia.org/wiki/%C3%89lections_municipales_fran%C3%A7aises_de_2026',
@@ -847,6 +847,16 @@ export const elections: Election[] = [
         name: "Public Sénat — Municipales 2026 : le RN a « suffisamment de forces vives pour espérer pouvoir constituer un groupe au Sénat »",
         url: 'https://www.publicsenat.fr/actualites/politique/municipales-2026-le-rn-a-suffisamment-de-forces-vives-pour-esperer-pouvoir-constituer-un-groupe-au-senat',
         accessedOn: '2026-12-25',
+      },
+      {
+        name: "Wikipédia — Élections municipales de 2026 dans le Tarn",
+        url: 'https://fr.wikipedia.org/wiki/%C3%89lections_municipales_de_2026_dans_le_Tarn',
+        accessedOn: '2026-12-26',
+      },
+      {
+        name: "Wikipédia — Élections municipales de 2026 à Nîmes",
+        url: 'https://fr.wikipedia.org/wiki/%C3%89lections_municipales_de_2026_%C3%A0_N%C3%AEmes',
+        accessedOn: '2026-12-26',
       },
     ],
   },

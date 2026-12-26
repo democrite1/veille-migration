@@ -215,12 +215,19 @@ export const parties: Party[] = [
     positioning: 'Droite radicale, national-conservateur',
     electoralStatus: 'extra-parlementaire',
     electoralStatusDetail:
-      "Aucun député à l'Assemblée nationale (0,75% des voix au 1er tour, législatives du 30 juin 2024). Une eurodéputée (Sarah Knafo) au Parlement européen.",
+      "Aucun député à l'Assemblée nationale (0,75 % des voix au 1er tour des législatives, le 30 juin 2024). Une eurodéputée, Sarah Knafo, vice-présidente du groupe Europe des nations souveraines depuis juillet 2024.",
     electoralStatusSource: {
       name: "Wikipedia — Reconquête",
       url: "https://en.wikipedia.org/wiki/Reconqu%C3%AAte",
       accessedOn: '2026-12-25',
     },
+    electoralStatusMoreSources: [
+      {
+        name: "Parlement européen, données ouvertes — Sarah Knafo",
+        url: "https://data.europarl.europa.eu/api/v2/meps/256924",
+        accessedOn: '2026-12-26',
+      },
+    ],
     officialWebsite: 'https://parti-reconquete.fr',
     socialAccounts: [
       { platform: 'X', url: 'https://x.com/Reconquete_off' },
