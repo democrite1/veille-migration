@@ -321,7 +321,7 @@
     "title": "Recherche",
     "intro": "Partis, élections, lois et actualités du site. Les résultats s'affichent au fil de la frappe.",
     "open": "Rechercher",
-    "openLong": "Rechercher un parti, un pays, une personne…",
+    "openLong": "Rechercher un parti, un pays…",
     "label": "Un parti, un pays, une personne, un mot :",
     "examples": "Par exemple :",
     "example1": "Autriche",

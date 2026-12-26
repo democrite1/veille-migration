@@ -321,7 +321,7 @@
     "title": "Search",
     "intro": "Parties, elections, laws and news on this site. Results appear as you type.",
     "open": "Search",
-    "openLong": "Search for a party, a country, a person…",
+    "openLong": "Search for a party, a country…",
     "label": "A party, a country, a person, a word:",
     "examples": "For example:",
     "example1": "Austria",
